@@ -1,0 +1,41 @@
+.footerContainer {
+    background-color: #333;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+  }
+/*   
+  .footerContent {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+  }
+  
+  .footerSection {
+    margin: 10px;
+  }
+  
+  .footerSection h3 {
+    color: gold;
+    margin-bottom: 10px;
+  }
+  
+  .footerSection p {
+    margin: 5px 0;
+  }
+  
+  .footerSection a {
+    color: white;
+    text-decoration: none;
+  }
+  
+  .footerSection a:hover {
+    text-decoration: underline;
+  }
+   */
+  .footerBottom {
+    margin-top: 200px;
+    border-top: 1px solid #444;
+    padding-top: 10px;
+  }
+  
