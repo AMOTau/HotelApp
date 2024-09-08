@@ -1,0 +1,36 @@
+.aboutContainer {
+    color: white;
+    padding: 20px;
+    background-color: rgb(58, 58, 58);
+    border: 5px solid gold;
+    margin: 20px;
+    border-radius: 10px;
+    font-family: 'Arial', sans-serif;
+  }
+  
+  .aboutContainer h1 {
+    color: gold;
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+  
+  .aboutContainer h2 {
+    color: gold;
+    margin-top: 20px;
+    font-size: 2rem;
+  }
+  
+  .aboutContainer p, .aboutContainer b {
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+  
+  .aboutContainer b {
+    color: gold;
+  }
+  
+  .aboutContainer br {
+    margin-bottom: 10px;
+  }
+  

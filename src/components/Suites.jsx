@@ -1,0 +1,63 @@
+import React from 'react';
+import family_room from "../assets/family_room.jpg";
+import "./suites.css";
+import { IoStarSharp } from "react-icons/io5";
+
+export default function Suites() {
+  return (
+    <div className="suitesContainer">
+      <h1>Our Luxurious Suites</h1>
+      <p className='paragraph'>
+        Whether you're here for a romantic getaway, a family vacation, or a business trip, each suite is crafted to provide an unparalleled experience of luxury and relaxation.
+      </p>
+      <div className="rooms">
+        <div className="deluxe">
+          <img src={family_room} className="images" alt="Deluxe Family Room" />
+        </div>
+        <div className="double">
+          <img src={family_room} className="images" alt="Double Suite Room" />
+        </div>
+        <div className="single">
+          <img src={family_room} className="images" alt="Single Room" />
+        </div>
+        <div className="superior">
+          <img src={family_room} className="images" alt="Superior Room" />
+        </div>
+      </div>
+      <div className='texts'>
+      <p className='deluxeText'>Deluxe Family Suite</p>
+      <p className='doubleText'>Double Suite</p>
+      <p className='superiorText'>Superior Suite</p>
+      <p className='singleText'>Single Suite</p>
+      </div>
+      <div className="stars1">
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+      </div>
+      <div className="stars2">
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+      </div>
+      <div className="stars3">
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+      </div>
+      <div className="stars4">
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+        <IoStarSharp />
+      </div>
+    </div>
+  );
+}
