@@ -2,11 +2,14 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { doCreateUserWithEmailAndPassword } from "../firebase/auth";
 import "./signUp.css";
+import { db } from "../firebase/firebase";
+import { addDoc, collection } from "firebase/firestore";
 
 export default function SignUp() {
   const [names, setNames] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [isRegistering, setIsRegistering] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -22,7 +25,16 @@ export default function SignUp() {
         setIsRegistering(false);
       }
     }
+
+    const added = await addDoc(dbRef, {Names : names, Email : email, Password : password})
+    if(added){
+      alert("User details stored successfully.")
+    }else{
+      alert("Could not store user details.")
+    }
   };
+
+  const dbRef = collection(db, "Users")
 
   return (
     <div className="signUpContainer">
@@ -54,6 +66,8 @@ export default function SignUp() {
       <input
         type="password"
         placeholder="Confirm Password"
+        value={confirmPassword}
+        onChange={(e) => setConfirmPassword(e.target.value)}
       />
       <br />
       <br />

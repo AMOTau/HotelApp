@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { doSignInWithEmailAndPassword } from "../firebase/auth";
 import { useAuth } from "../context/authContext";
 import "./signIn.css";
@@ -10,6 +10,7 @@ export default function SignIn() {
   const [password, setPassword] = useState("");
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,7 +24,13 @@ export default function SignIn() {
         setIsSigningIn(false);
       }
     }
+
+    navigate("/suites")
   };
+
+  const handleReset =() => {
+    
+  }
 
   return (
     <div className="signInContainer">
@@ -45,6 +52,7 @@ export default function SignIn() {
       <br />
       <br />
       <br />
+      <Link to="/reset">Forgot Password</Link><br/><br/>
       <button onClick={handleSubmit}>Sign-In</button>
       <br />
       {errorMessage && <p className="error">{errorMessage}</p>}
