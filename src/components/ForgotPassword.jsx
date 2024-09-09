@@ -2,15 +2,18 @@ import { useState } from "react";
 import "./forgotPassword.css";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { auth } from "../firebase/firebase";
+import { useNavigate } from "react-router-dom";
 
 export default function ForgotPassword() {
     const [email, setEmail] = useState("");
+    const navigate = useNavigate();
 
     const handleReset = async (e) => {
         e.preventDefault();
         sendPasswordResetEmail(auth, email)
             .then(() => {
                 alert("Check your email.");
+                navigate("/signIn")
             })
             .catch((err) => {
                 alert(err.code);

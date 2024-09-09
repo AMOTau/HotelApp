@@ -1,5 +1,8 @@
 import React from 'react';
 import family_room from "../assets/family_room.jpg";
+import double_suite from "../assets/double_suite.jpg";
+import superior_suite from "../assets/superior_bedroom.jpg";
+import single_suite from "../assets/single_suite.jpg";
 import "./suites.css";
 import { IoStarSharp } from "react-icons/io5";
 
@@ -15,13 +18,13 @@ export default function Suites() {
           <img src={family_room} className="images" alt="Deluxe Family Room" />
         </div>
         <div className="double">
-          <img src={family_room} className="images" alt="Double Suite Room" />
+          <img src={double_suite} className="images" alt="Double Suite Room" />
         </div>
         <div className="single">
-          <img src={family_room} className="images" alt="Single Room" />
+          <img src={superior_suite} className="images" alt="Single Room" />
         </div>
         <div className="superior">
-          <img src={family_room} className="images" alt="Superior Room" />
+          <img src={single_suite} className="images" alt="Superior Room" />
         </div>
       </div>
       <div className='texts'>

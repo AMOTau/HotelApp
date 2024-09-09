@@ -12,11 +12,13 @@
 
 .rooms{
     display: flex;
+    height: 65vh;
 }
 
 .images{
     width: 400px;
     padding-bottom: 30%;
+    height: 52vh;
 }
 
 .deluxe, .double, .single, .superior{
@@ -30,28 +32,28 @@
 
 .deluxeText{
     position: absolute;
-    top: 54%;
+    top: 70%;
     left: 4%;
     font-size: 1.5rem;
 }
 
 .doubleText{
     position: absolute;
-    top: 54%;
+    top: 70%;
     left: 30%;
     font-size: 1.5rem;
 }
 
 .superiorText{
     position: absolute;
-    top: 54%;
+    top: 70%;
     left: 55%;
     font-size: 1.5rem;
 }
 
 .singleText{
     position: absolute;
-    top: 54%;
+    top: 70%;
     left: 81%;
     font-size: 1.5rem;
 }
@@ -60,6 +62,31 @@
     color: gold;
     font-size: 2rem;
     position: absolute;
-    top: 63%;
+    top: 79%;
     left: 15%;
+}
+
+.suitesContainer .stars2{
+    color: gold;
+    font-size: 2rem;
+    position: absolute;
+    top: 79%;
+    left: 40.5%;
+}
+
+
+.suitesContainer .stars3{
+    color: gold;
+    font-size: 2rem;
+    position: absolute;
+    top: 79%;
+    left: 66%;
+}
+
+.suitesContainer .stars4{
+    color: gold;
+    font-size: 2rem;
+    position: absolute;
+    top: 79%;
+    left: 91%;
 }

@@ -10,6 +10,10 @@ import Contact from "./components/Contact";
 import SignUp from "./components/SignUp";
 import SignIn from "./components/SignIn";
 import ForgotPassword from "./components/ForgotPassword";
+import SuperiorRooms from "./components/SuperiorRooms";
+import SingleRooms from "./components/SingleRooms";
+import DoubleRooms from "./components/DoubleRooms";
+import FamilyRooms from "./components/FamilyRooms";
 import { AuthProvider } from "./context/authContext";
 
 function App() {
@@ -24,6 +28,10 @@ function App() {
           <Route path="/signUp" element={<SignUp />} />
           <Route path="/signIn" element={<SignIn />} />
           <Route path="/reset" element={<ForgotPassword />} />
+          <Route path="/superiorRooms" element={<SuperiorRooms />} />
+          <Route path="/singleRooms" element={<SingleRooms />} />
+          <Route path="/doubleRooms" element={<DoubleRooms />} />
+          <Route path="/familyRooms" element={<FamilyRooms />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

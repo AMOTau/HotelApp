@@ -1,0 +1,43 @@
+.superior_rooms_container{
+    color: white;
+    padding: 2%;
+}
+
+.superior_rooms_container img{
+    width: 18vw;
+    height: 20vh;
+}
+
+.superior1, .superior2, .superior3{
+    background-color: rgb(31, 31, 31);
+    margin-bottom: 25px;
+    padding: 1%;
+}
+
+.text1{
+    position: absolute;
+    left: 23%;
+    top: 15%;
+    font-size: 1.2rem;
+}
+
+.text2{
+    position: absolute;
+    left: 23%;
+    top: 43%;
+    font-size: 1.2rem;
+}
+
+.text3{
+    position: absolute;
+    left: 23%;
+    top: 70%;
+    font-size: 1.2rem;
+}
+
+.price1{
+    position: absolute;
+    right: 10%;
+    font-size: 2rem;
+    margin-top: -30px;
+}
