@@ -5,6 +5,7 @@ import superior_suite from "../assets/superior_bedroom.jpg";
 import single_suite from "../assets/single_suite.jpg";
 import "./suites.css";
 import { IoStarSharp } from "react-icons/io5";
+import { Link } from 'react-router-dom';
 
 export default function Suites() {
   return (
@@ -15,16 +16,24 @@ export default function Suites() {
       </p>
       <div className="rooms">
         <div className="deluxe">
+          <Link to="/familyRooms">
           <img src={family_room} className="images" alt="Deluxe Family Room" />
+          </Link>
         </div>
         <div className="double">
+        <Link to="/doubleRooms">
           <img src={double_suite} className="images" alt="Double Suite Room" />
+        </Link>
         </div>
         <div className="single">
+        <Link to="/superiorRooms">
           <img src={superior_suite} className="images" alt="Single Room" />
+        </Link>
         </div>
         <div className="superior">
+        <Link to="/singleRooms">
           <img src={single_suite} className="images" alt="Superior Room" />
+        </Link>
         </div>
       </div>
       <div className='texts'>
