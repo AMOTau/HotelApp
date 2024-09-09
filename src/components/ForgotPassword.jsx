@@ -3,6 +3,7 @@ import "./forgotPassword.css";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { auth } from "../firebase/firebase";
 import { useNavigate } from "react-router-dom";
+import logo from "../assets/logo.png";
 
 export default function ForgotPassword() {
     const [email, setEmail] = useState("");
@@ -22,6 +23,7 @@ export default function ForgotPassword() {
 
     return (
         <div className="forgotContainer">
+            <img src={logo} className="logo" />
             <h1>Forgot Password</h1>
             <form onSubmit={handleReset}>
                 <input

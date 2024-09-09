@@ -6,10 +6,12 @@ import single_suite from "../assets/single_suite.jpg";
 import "./suites.css";
 import { IoStarSharp } from "react-icons/io5";
 import { Link } from 'react-router-dom';
+import logo from "../assets/logo.png";
 
 export default function Suites() {
   return (
     <div className="suitesContainer">
+      <img src={logo} className="logo" />
       <h1>Our Luxurious Suites</h1>
       <p className='paragraph'>
         Whether you're here for a romantic getaway, a family vacation, or a business trip, each suite is crafted to provide an unparalleled experience of luxury and relaxation.

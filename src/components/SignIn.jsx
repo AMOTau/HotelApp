@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { doSignInWithEmailAndPassword } from "../firebase/auth";
 import { useAuth } from "../context/authContext";
 import "./signIn.css";
+import logo from "../assets/logo.png";
 
 export default function SignIn() {
   const { userLoggedIn } = useAuth();
@@ -34,6 +35,7 @@ export default function SignIn() {
 
   return (
     <div className="signInContainer">
+            <img src={logo} className="logo" />
       <h1>Sign In</h1>
       <input
         type="text"

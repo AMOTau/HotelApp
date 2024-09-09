@@ -1,8 +1,11 @@
 import "./about.css";
+import logo from "../assets/logo.png";
 
 export default function About() {
   return (
     <div className="aboutContainer">
+      <img src={logo} className="logo" />
+
       <h1>About Us</h1>
       <p>
         Welcome to Bliss Hotel, where luxury meets comfort in the heart of Pretoria. At Bliss, we are dedicated to providing an exceptional hospitality experience that combines elegance, convenience, and personalized service.

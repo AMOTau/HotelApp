@@ -1,9 +1,12 @@
 import { useState } from "react";
 import "./contact.css";
+import logo from "../assets/logo.png";
 
 export default function Contact() {
   return (
     <div className="contactContainer">
+      <img src={logo} className="logo" />
+
       <div className="contactDetails">
         <h2>Contact Us</h2>
         <p>We'd love to hear from you! Reach out to us using the following details:</p>

@@ -4,10 +4,12 @@ import { TiWiFi } from "react-icons/ti";
 import { FaBowlFood } from "react-icons/fa6";
 import { GiBathtub } from "react-icons/gi";
 import { LiaSmokingSolid } from "react-icons/lia";
+import logo from "../assets/logo.png";
 
 export default function SingleRooms(){
     return(
         <div className="superior_rooms_container">
+            <img src={logo} className="logo" />
             <h1>Single Rooms</h1>
             <div className="superior1">
                 <img src={superior_bedroom} className="image" />
