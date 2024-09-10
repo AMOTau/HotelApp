@@ -26,7 +26,7 @@ export default function SignUp() {
       }
     }
 
-    const added = await addDoc(dbRef, {Names : names, Email : email, Password : password})
+    const added = await addDoc(dbRef, {Names : names, Email : email})
     if(added){
       alert("User details stored successfully.")
     }else{

@@ -1,9 +1,9 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { getFirestore , doc, getDoc } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBReN7Zkwf-hb-4-F9ALBdlJjRQQrQ4Iaw",
+  apiKey: import.meta.env.VITE_APP_API_KEY,
   authDomain: "hotel-app-16a2f.firebaseapp.com",
   projectId: "hotel-app-16a2f",
   storageBucket: "hotel-app-16a2f.appspot.com",
@@ -15,5 +15,9 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+// const docRef = doc(db, "superior_suites", "UQPoO8dy5L66S59c7jeY");
+// const docSnap = await getDoc(docRef);
+// docSnap.data();
 
 export { app, auth, db };
