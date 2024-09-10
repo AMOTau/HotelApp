@@ -4,7 +4,7 @@ import logo from "../assets/logo.png";
 export default function About() {
   return (
     <div className="aboutContainer">
-      <img src={logo} className="logo" />
+      <img src={logo} className="logo" alt="Bliss Hotel Logo" />
 
       <h1>About Us</h1>
       <p>

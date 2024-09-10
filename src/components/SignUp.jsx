@@ -26,15 +26,15 @@ export default function SignUp() {
       }
     }
 
-    const added = await addDoc(dbRef, {Names : names, Email : email})
-    if(added){
-      alert("User details stored successfully.")
-    }else{
-      alert("Could not store user details.")
+    const added = await addDoc(dbRef, { Names: names, Email: email });
+    if (added) {
+      alert("User details stored successfully.");
+    } else {
+      alert("Could not store user details.");
     }
   };
 
-  const dbRef = collection(db, "Users")
+  const dbRef = collection(db, "Users");
 
   return (
     <div className="signUpContainer">
@@ -44,14 +44,16 @@ export default function SignUp() {
         placeholder="Names"
         value={names}
         onChange={(e) => setNames(e.target.value)}
+        className="inputField"
       />
       <br />
       <br />
       <input
         type="text"
-        placeholder="Username(email)"
+        placeholder="Username (email)"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
+        className="inputField"
       />
       <br />
       <br />
@@ -60,6 +62,7 @@ export default function SignUp() {
         placeholder="Password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
+        className="inputField"
       />
       <br />
       <br />
@@ -68,11 +71,14 @@ export default function SignUp() {
         placeholder="Confirm Password"
         value={confirmPassword}
         onChange={(e) => setConfirmPassword(e.target.value)}
+        className="inputField"
       />
       <br />
       <br />
       <br />
-      <button onClick={handleSubmit}>Sign-Up</button>
+      <button onClick={handleSubmit} className="signUpButton">
+        Sign-Up
+      </button>
       <br />
       {errorMessage && <p className="error">{errorMessage}</p>}
       <p>

@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import { getDocs, collection } from "firebase/firestore";
 import "./superiorRooms.css";
 
-
 export default function SuperiorRooms() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
   async function fetchDataFromFireStore() {
@@ -25,10 +24,10 @@ export default function SuperiorRooms() {
     <div className="superior_rooms_container">
       <h1>Superior Suites</h1>
       <div>
-        {userDoubleRooms.map((double_room) => (
-          <div key={double_room.id}>
+        {userDoubleRooms.map((double_room, index) => (
+          <div key={double_room.id} className={`superior${index + 1}`}>
             <h2>{double_room.name}</h2>
-            <img src={double_room.main_image} alt={double_room.name}  />
+            <img src={double_room.main_image} alt={double_room.name} />
             <p>{double_room.description}</p>
             <p>Price: R{double_room.price}</p>
             <p>Available: {double_room.available ? "Yes" : "No"}</p>
@@ -38,6 +37,3 @@ export default function SuperiorRooms() {
     </div>
   );
 }
-
-
-

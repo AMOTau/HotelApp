@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { doSignInWithEmailAndPassword } from "../firebase/auth";
 import { useAuth } from "../context/authContext";
 import "./signIn.css";
@@ -19,29 +19,25 @@ export default function SignIn() {
       setIsSigningIn(true);
       try {
         await doSignInWithEmailAndPassword(email, password);
+        navigate("/suites");
       } catch (error) {
         setErrorMessage(error.message);
       } finally {
         setIsSigningIn(false);
       }
     }
-
-    navigate("/suites")
   };
-
-  const handleReset =() => {
-    
-  }
 
   return (
     <div className="signInContainer">
-            <img src={logo} className="logo" />
+      <img src={logo} className="logo" alt="Logo" />
       <h1>Sign In</h1>
       <input
         type="text"
-        placeholder="Username(email)"
+        placeholder="Username (email)"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
+        className="inputField"
       />
       <br />
       <br />
@@ -50,16 +46,19 @@ export default function SignIn() {
         placeholder="Password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
+        className="inputField"
       />
       <br />
       <br />
       <br />
-      <Link to="/reset">Forgot Password</Link><br/><br/>
-      <button onClick={handleSubmit}>Sign-In</button>
+      <Link to="/reset">Forgot Password</Link>
+      <br />
+      <br />
+      <button onClick={handleSubmit} className="signUpButton">Sign-In</button>
       <br />
       {errorMessage && <p className="error">{errorMessage}</p>}
       <p>
-        Already have an account? <Link to="/signUp">Sign up</Link>
+        Don't have an account? <Link to="/signUp">Sign up</Link>
       </p>
     </div>
   );
