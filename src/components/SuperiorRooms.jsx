@@ -28,9 +28,9 @@ export default function SuperiorRooms() {
         {userDoubleRooms.map((double_room) => (
           <div key={double_room.id}>
             <h2>{double_room.name}</h2>
-            <img src={double_room.main_image} alt={double_room.name} style={{ width: '20%', height: '30vh' }} />
+            <img src={double_room.main_image} alt={double_room.name}  />
             <p>{double_room.description}</p>
-            <p>Price: ${double_room.price}</p>
+            <p>Price: R{double_room.price}</p>
             <p>Available: {double_room.available ? "Yes" : "No"}</p>
           </div>
         ))}
