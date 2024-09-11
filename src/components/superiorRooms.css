@@ -8,10 +8,49 @@
     height: 20vh;
 }
 
+.superior_rooms_container h2{
+    color: gold;
+}
+
+.superior_rooms_container button{
+    border: none;
+    margin-left: 85%;
+    background-color: gold;
+    width: 6%;
+    height: 30px;
+    position: absolute;
+    margin-top: 1%;
+}
+
+.perNight{
+    font-size: 1rem;
+    margin-left: 8%;
+}
+
+.suitesss{
+    margin-left: 30%;
+    margin-top: -11%;
+}
+
+.price{
+    margin-left: 60%;
+    font-size: 1.5rem;
+    position: absolute;
+    margin-top: -3%;
+}
+
+.available{
+    margin-left: 60%;
+    color: gold;
+    position: absolute;
+    margin-top: 1%;
+}
+
 .superior1, .superior2, .superior3{
     background-color: rgb(31, 31, 31);
     margin-bottom: 25px;
     padding: 1%;
+    min-height: 20vh;
 }
 
 .text1{
@@ -19,6 +58,11 @@
     left: 23%;
     top: 15%;
     font-size: 1.2rem;
+}
+
+.image{
+    width: 30vw;
+    height: 20vh;
 }
 
 .text2{

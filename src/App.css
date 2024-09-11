@@ -1,5 +1,5 @@
 body{
-    overflow: hidden;
-    height: 100%;
     margin: 0;
+    background-color: black;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }

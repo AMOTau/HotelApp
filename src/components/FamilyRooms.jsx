@@ -7,7 +7,7 @@ import "./superiorRooms.css";
 export default function FamilyRooms() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
   async function fetchDataFromFireStore() {
-    const querySnapshot = await getDocs(collection(db, "family_suites"));
+    const querySnapshot = await getDocs(collection(db, "family"));
     const data = [];
     querySnapshot.forEach((doc) => {
       data.push({ id: doc.id, ...doc.data() });
@@ -25,13 +25,26 @@ export default function FamilyRooms() {
     <div className="superior_rooms_container">
       <h1>Family Suites</h1>
       <div>
-        {userDoubleRooms.map((double_room) => (
-          <div key={double_room.id}>
-            <h2>{double_room.name}</h2>
-            <img src={double_room.main_image} alt={double_room.name} style={{ width: '20%', height: '30vh' }} />
-            <p>{double_room.description}</p>
-            <p>Price: ${double_room.price}</p>
-            <p>Available: {double_room.available ? "Yes" : "No"}</p>
+        {userDoubleRooms.map((double_room, index) => (
+          <div key={double_room.id} className={`superior${index + 1}`}>
+            <button disabled={!double_room.available}>Reserve</button>
+            <div className="image">
+              <img src={double_room.main_image} alt={double_room.name} />
+            </div>
+            <div className="suitesss">
+              <h2>{double_room.name}</h2>
+              <ul>
+                {double_room.description.split('\n').map((line, index) => (
+                  <li key={index}>{line}</li>
+                ))}
+              </ul>
+              <p className="price">
+                R{double_room.price}
+                <br />
+                <span className="perNight">per night</span>
+              </p>
+              <p className="available">{double_room.available ? "Available" : "Unavailable"}</p>
+            </div>
           </div>
         ))}
       </div>

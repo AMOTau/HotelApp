@@ -12,8 +12,8 @@ export default function Contact() {
         <p>We'd love to hear from you! Reach out to us using the following details:</p>
         <ul>
           <li><strong>Address:</strong> 07 Aubrey Matlala Road, Block L</li><br/>
-          <li><strong>Phone:</strong> +27 12 345 6789</li><br/>
-          <li><strong>Email:</strong> info@theblisshotel.com</li><br/>
+          <li><strong>Phone:</strong> +27 79 280 3423</li><br/>
+          <li><strong>Email:</strong> ogonatau@gmail.com</li><br/>
         </ul>
       </div>
       <div className="mapContainer">
