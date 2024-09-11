@@ -1,0 +1,184 @@
+.formContainer {
+    width: 380px;
+    max-width: 90%;
+    height: auto;
+    position: relative;
+    margin: 6% auto;
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    box-shadow: 0 0 15px #f328c7;
+}
+
+.errors{
+    margin-left: 15%;
+}
+
+.big_container{
+    background-color: #121213;
+    height: 100vh;
+    width: 100vw;
+}
+
+.back_arrow{
+    font-size: 2.5rem;
+}
+
+.login{
+    padding: 2%;
+}
+
+.logoutContainer{
+    width: 380px;
+    max-width: 90%;
+    height: auto;
+    position: relative;
+    margin: 6% auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.button-box{
+    box-shadow: 0 0 20px 9px #3324ff1f;
+    width: 60%;
+    margin: 35px auto;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.chef_icon{
+    font-size: 5rem;
+    margin-left: 35%;
+}
+
+.toggle-btn {
+    flex: 1; 
+    margin-top: 0px;
+    margin-left: 0px;
+    padding: 10px 0; 
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    outline: none;
+    position: relative;
+    transition: background 0.3s ease; 
+    text-align: center; 
+    color: white;
+}
+
+.toggle-btn.active {
+    background: linear-gradient(to right,   #f328c7, #78e5f3);
+    border-radius: 30px;
+}
+
+#btn {
+    top: 0;
+    left: 0;
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right,   #f328c7, #78e5f3);
+    border-radius: 30px;
+    transition: 0.5s;
+    display: none; 
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+    margin-top: 20px;   
+}
+
+.input-field {
+    width: 60%;
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #ddd;
+    background: transparent;
+    outline: none;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    margin-left: 17%;
+    color: white;
+}
+
+.submit-btn, .logout-button, .go-back-button {
+    width: 55%;
+    padding: 10px;
+    cursor: pointer;
+    display: block;
+    margin: 20px auto;
+    background: linear-gradient(to right,  #f328c7, #78e5f3);
+    border: 0;
+    outline: none;
+    border-radius: 30px;
+    color: white;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.submit-btn, .logout-button, .go-back-button:hover {
+    background: linear-gradient(to right, #f328c7, #78e5f3);
+    transform: scale(1.05);
+}
+
+@media (max-width: 1200px) {
+    .formContainer {
+        width: 50%;
+    }
+    .back_arrow {
+        font-size: 2rem;
+    }
+    .chef_icon {
+        font-size: 4rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .formContainer {
+        width: 50%;
+    }
+    .back_arrow {
+        font-size: 1.8rem;
+    }
+    .chef_icon {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .formContainer {
+        width: 50%;
+    }
+    .back_arrow {
+        font-size: 1.5rem;
+    }
+    .chef_icon {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .formContainer {
+        width: 55%;
+        padding: 10px;
+        padding-right: 20px;
+    }
+    .back_arrow {
+        font-size: 1.2rem;
+    }
+    .chef_icon {
+        font-size: 2.5rem;
+    }
+    .input-field {
+        width: 80%;
+        margin-left: 10%;
+    }
+    .submit-btn, .logout-button, .go-back-button {
+        width: 70%;
+    }
+}

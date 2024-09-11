@@ -1,0 +1,119 @@
+.detailedItemContainer {
+    padding: 20px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+
+  }
+
+  .theename{
+    font-size: 2rem;
+  }
+
+  .detailedItemContainer h1{
+    margin-left: 45%;
+  }
+  
+  .itemDetails {
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px #f328c7;
+    width: 30vw;
+    height: 50vh;
+    line-height: 50px;
+    font-style: italic;
+    margin: 6% auto;
+    color: white;
+    background-color: black;
+  }
+
+  .names{
+    font-size: 1.3rem;
+  }
+
+  .list_icon{
+    position: absolute;
+    font-size: 10rem;
+    left: 53%;
+    top:45%;
+
+  }
+
+  @media (max-width: 1200px) {
+    .itemDetails {
+        width: 40vw;
+        height: 45vh;
+    }
+    .list_icon {
+        font-size: 8rem;
+        left: 50%;
+        top: 40%;
+    }
+}
+
+@media (max-width: 992px) {
+    .itemDetails {
+        width: 50vw;
+        height: 40vh;
+    }
+    .list_icon {
+        font-size: 6rem;
+        left: 48%;
+        top: 38%;
+    }
+}
+
+@media (max-width: 768px) {
+    .itemDetails {
+        width: 60vw;
+        height: 50vh;
+    }
+    .list_icon {
+        font-size: 10rem;
+        left: 55%;
+        top: 35%;
+    }
+}
+
+@media (max-width: 576px) {
+    .itemDetails {
+        width: 60vw;
+        height: auto;
+        padding: 10px;
+    }
+    .list_icon {
+        font-size: 6rem;
+        left: 50%;
+        top: 40%;
+    }
+    .detailedItemContainer h1 {
+        margin-left: 35%;
+    }
+    .theename {
+        font-size: 1.5rem;
+    }
+    .names {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 350px) {
+  .itemDetails {
+      width: 60vw;
+      height: auto;
+      padding: 10px;
+      padding-right: 10%;
+  }
+  .list_icon {
+      font-size: 6rem;
+      left: 50%;
+      top: 30%;
+  }
+  .detailedItemContainer h1 {
+      margin-left: 20%;
+  }
+  .theename {
+      font-size: 1.5rem;
+  }
+  .names {
+      font-size: 1rem;
+  }
+}

@@ -1,0 +1,54 @@
+.editContainer {
+    max-width: 400px;
+    margin: 6% auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background-color: #f9f9f9;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  }
+  
+  .editContainer h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .editContainer label {
+    margin-left: 10%;
+  }
+  
+  .input_fields {
+    width: 80%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    margin-left: 10%;
+  }
+
+  .input_fields:focus {
+    border: none;
+    outline:  #f328c7;
+    box-shadow: 0px 0px 5px 0px  #f328c7;
+  }
+  
+  .update_button {
+    margin-left: 10%;
+    width: 80%;
+    padding: 10px;
+    background: linear-gradient(to right,   #f328c7, #78e5f3);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  
+  .update_button:hover {
+    background-color: rgb(174, 0, 255);
+  }
+  

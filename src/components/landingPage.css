@@ -1,117 +1,103 @@
-.image {
-    width: 100vw;
-    height: 60vh;
-  }
-  
-  .logo {
-    position: absolute;
-    left: 0%;
-    height: 100px;
-  }
-  
-  .landingPageContainer h1 {
-    position: absolute;
-    top: 10%;
-    right: 40%;
-    color: gold;
-    font-size: 4rem;
-  }
-  
-  .landingPageContainer .slogan {
-    position: absolute;
-    top: 23%;
-    right: 45%;
-    color: gold;
-  }
-  
-  .landingPageContainer .stars {
-    position: absolute;
-    top: 33%;
-    right: 48%;
-    color: gold;
-    font-size: 2rem;
-  }
-  
-  .landingPageContainer .nav {
-    position: absolute;
-    top: 0%;
-    right: 5%;
+.landing-page{
     color: white;
-    display: flex;
-  }
-  
-  .landingPageContainer .nav-p {
-    justify-content: space-around;
-    padding: 20px;
+    border: 1px solid;
+    margin-top: 15%;
+    width: 50%;
+    margin-left: 5%;
+    padding: 30px;
+    border: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.landing-page h1{
+    font-size: 3.5rem;
     color: white;
-    text-decoration: underline;
-  }
-  
-  .landingPageContainer .nav-p:hover {
-    color: gold;
-    text-decoration: underline;
-  }
-  
-  .landingPageContainer .box {
-    position: absolute;
-    display: flex;
-    top: 57%;
-    color: white;
-    border: 5px solid gold;
-    background-color: rgb(58, 58, 58);
-    width: 90vw;
-    justify-content: center;
-    margin-left: 4%;
-    border-bottom: 0;
-    border-left: 0;
-    border-right: 0;
-  }
-  
-  .innerBox {
-    border: 1px solid grey;
-    padding: 25px;
-    border-bottom: 0;
-    border-left: 0;
-    border-top: 0;
-    padding-right: 150px;
-  }
-  
-  .why_us {
-    position: absolute;
-    top: 70%;
-    width: 100%;
-    color: white;
-    text-align: center;
-  }
-  
-  .why_us h2 {
-    color: gold;
-  }
-  
-  .landingPageContainer button {
-    background-color: gold;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.landing-page p{
+    font-size: 1.5rem;
+}
+
+.landing-page::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/nice_trolley.avif'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(2px); 
+  z-index: -1; 
+}
+
+.landing-page button {
+    background: linear-gradient(to right, #c01fe0, #9ee6f0);
     border: none;
-    position: absolute;
-    right: 6.5%;
-    height: 30px;
-    top: 59.5%;
-    cursor: pointer;
-  }
-  
-  .cardies {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  
-  .cardie {
-    background-color: rgb(58, 58, 58);
-    border: 1px solid gold;
-    padding: 20px;
+    border-radius: 10px;
     color: white;
-    flex: 1;
-    min-width: 200px;
-    text-align: center;
-  }
-  
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+@media (max-width: 1200px) {
+    .landing-page {
+        width: 60%;
+        margin-left: 5%;
+    }
+    .landing-page h1 {
+        font-size: 3rem;
+    }
+    .landing-page p {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .landing-page {
+        width: 70%;
+        margin-left: 5%;
+    }
+    .landing-page h1 {
+        font-size: 2.5rem;
+    }
+    .landing-page p {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .landing-page {
+        width: 80%;
+        margin-left: 5%;
+    }
+    .landing-page h1 {
+        font-size: 2rem;
+    }
+    .landing-page p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .landing-page {
+        width: 90%;
+        margin-left: 5%;
+        padding: 20px;
+    }
+    .landing-page h1 {
+        font-size: 1.5rem;
+    }
+    .landing-page p {
+        font-size: 1rem;
+    }
+    .landing-page button {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}

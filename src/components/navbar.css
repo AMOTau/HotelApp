@@ -1,0 +1,53 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 8vh;
+    padding: 10px;
+    background-color: black;
+    color: white;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  }
+  
+  .navbar .cart {
+    cursor: pointer;
+    color: #78e5f3;
+    font-size: 3rem;
+    margin-left: 2%;
+  }
+   
+  .navbar .cart:hover{
+    cursor: pointer;
+    color: #f328c7;
+    font-size: 3.5rem;
+  }
+
+  .navbar input[type="text"] {
+    padding: 5px;
+    width: 200px;
+    box-shadow: 0px 0px 20px 0px  #78e5f3;
+    border: none;
+    margin-right: 3%;
+  }
+
+  .navbar input[type="text"]:focus {
+    border-color:  #f328c7;
+    outline:  #f328c7;
+    box-shadow: 0px 0px 20px 0px  #f328c7;
+  }
+
+  @media (max-width:352px) {
+    .navbar{
+      width: 100vw;
+    }
+  
+    }
+  
+    @media (max-width:320px) {
+      .navbar{
+        width: 107vw;
+      }
+    
+      }
+  
+  

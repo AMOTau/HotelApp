@@ -1,0 +1,68 @@
+.sidebar {
+    width: 170px;
+    height:83.5vh;
+    max-height: auto;
+    background-color: black;
+    color: white;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .logout-button-nav {
+    margin-top: auto;
+    margin-bottom: 20px;
+    color: white;
+    font-size: 1.5rem;
+  }
+
+  .bottom{
+    margin-top: auto;
+    margin-bottom: 20px;
+  }
+  
+  .sidebar h2 {
+    margin-top: 0;
+    color: #f328c7;
+  }
+  
+  .sidebar ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  .sidebar ul li {
+    padding: 10px;
+    cursor: pointer;
+  }
+  
+  .sidebar ul li:hover {
+    background-color: #f090db;
+  }
+  
+  .mainContent {
+    display: flex;
+  }
+  
+  .itemsContent {
+    flex-grow: 1;
+    padding: 20px;
+  }
+
+  @media (max-width:352px) {
+  .sidebar{
+    height: 90vh;
+  }
+
+  }
+
+  @media (max-width:320px) {
+    .sidebar{
+      height: 100vh;
+    }
+  
+    }
+  

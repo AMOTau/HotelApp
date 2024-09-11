@@ -1,0 +1,77 @@
+  .itemsContent h1 {
+    text-align: left;
+    margin-bottom: 20px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  }
+
+  .itemsList {
+    list-style-type: none;
+    padding: 0;
+    overflow-y: auto;
+    max-height: 70vh;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  }
+  
+  .itemCard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid #f328c7;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    background-color: #fff;
+    cursor: pointer;
+  }
+
+  .itemDetail {
+    flex: 1;
+  }
+  
+  .itemActions {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .deleteButton, .editButton {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .deleteButton {
+    color: black;
+    font-size: 1rem;
+  }
+  
+  .deleteButton:hover {
+    font-size: 1.3rem;
+    color: red;
+  }
+  
+  .editButton {
+    font-size: 1.3rem;
+    color: black;
+  }
+  
+  .editButton:hover {
+    font-size: 1.6rem;
+    color: blue;
+  }
+
+  @media (max-width: 375px) {
+    .itemCard{
+      width: 50%;
+      height: 15vh;
+    }
+
+    .itemActions {
+      margin-top: 80%;
+      margin-left: -90%;
+    }
+  }
+  

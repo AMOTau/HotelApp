@@ -1,38 +1,58 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
+import AddItem from "./components/AddItem";
+import ViewItems from "./components/ViewItems";
+import EditItem from "./components/EditItem";
 import LandingPage from "./components/LandingPage";
-import Suites from "./components/Suites";
+import Login from "./components/Login";
+import ProtectedRoute from "./utils/ProtectedRoute";
+import ItemDetails from "./components/ItemDetails";
+import Logout from "./components/Logout";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import About from "./components/About";
-import Contact from "./components/Contact";
-import SignUp from "./components/SignUp";
-import SignIn from "./components/SignIn";
-import ForgotPassword from "./components/ForgotPassword";
-import SuperiorRooms from "./components/SuperiorRooms";
-import SingleRooms from "./components/SingleRooms";
-import DoubleRooms from "./components/DoubleRooms";
-import FamilyRooms from "./components/FamilyRooms";
-import { AuthProvider } from "./context/authContext";
+import { AuthProvider } from "./utils/AuthContext";
 
 function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/suites" element={<Suites />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/signUp" element={<SignUp />} />
-          <Route path="/signIn" element={<SignIn />} />
-          <Route path="/reset" element={<ForgotPassword />} />
-          <Route path="/superiorRooms" element={<SuperiorRooms />} />
-          <Route path="/singleRooms" element={<SingleRooms />} />
-          <Route path="/doubleRooms" element={<DoubleRooms />} />
-          <Route path="/familyRooms" element={<FamilyRooms />} />
-        </Routes>
+        <div className="App">
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/forms" element={<Login />} />
+            <Route path="/logout" element={<Logout />} />
+            <Route
+              path="/addItems"
+              element={
+                <ProtectedRoute>
+                  <AddItem />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/viewItems"
+              element={
+                <ProtectedRoute>
+                  <ViewItems />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/editItems"
+              element={
+                <ProtectedRoute>
+                  <EditItem />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/itemDetails"
+              element={
+                <ProtectedRoute>
+                  <ItemDetails />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </div>
       </BrowserRouter>
     </AuthProvider>
   );
