@@ -4,7 +4,7 @@ import { getDocs, collection } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
 import "./superiorRooms.css";
 
-export default function FamilyRooms() {
+export default function SuperiorRooms() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
   const navigate = useNavigate();
 

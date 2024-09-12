@@ -17,6 +17,11 @@ import FamilyRooms from "./components/FamilyRooms";
 import BookingDetails from "./components/BookingDetails";
 import TermsAndConditions from "./components/TermsAndConditions";
 import Policy from "./components/Policy";
+import SuitesEdit from "./components/SuitesEdit";
+import SuperiorEdit from "./components/SuperiorEdit";
+import FamilyEdit from "./components/FamilyEdit";
+import SingleEdit from "./components/SingleEdit";
+import DoubleEdit from "./components/DoubleEdit";
 import { AuthProvider } from "./context/authContext";
 
 function App() {
@@ -38,6 +43,11 @@ function App() {
           <Route path="/bookingDetails" element={<BookingDetails />} />
           <Route path="/termsAndConditions" element={<TermsAndConditions />} />
           <Route path="/policy" element={<Policy />}/>
+          <Route path="/suitesEdit" element={<SuitesEdit />}/>
+          <Route path="/superiorEdit" element={<SuperiorEdit />}/>
+          <Route path="/singleEdit" element={<SingleEdit />}/>
+          <Route path="/doubleEdit" element={<DoubleEdit />}/>
+          <Route path="/familyEdit" element={<FamilyEdit />}/>
         </Routes>
       </BrowserRouter>
     </AuthProvider>

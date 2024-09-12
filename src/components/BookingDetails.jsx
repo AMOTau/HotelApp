@@ -6,7 +6,9 @@ import "./bookingDetails.css";
 export default function BookingDetails() {
   const location = useLocation();
   const { room } = location.state || {};
-  const { checkInDate, checkOutDate, visitors } = useSelector((state) => state.booking);
+  const { checkInDate: initialCheckInDate, checkOutDate: initialCheckOutDate, visitors } = useSelector((state) => state.booking);
+  const [checkInDate, setCheckInDate] = useState(initialCheckInDate || '');
+  const [checkOutDate, setCheckOutDate] = useState(initialCheckOutDate || '');
   const [nights, setNights] = useState(1);
   const [totalPrice, setTotalPrice] = useState(room ? room.price : 0);
   const navigate = useNavigate();
@@ -26,6 +28,14 @@ export default function BookingDetails() {
       setTotalPrice(room.price * nights);
     }
   }, [room, nights]);
+
+  const handleCheckInChange = (e) => {
+    setCheckInDate(e.target.value);
+  };
+
+  const handleCheckOutChange = (e) => {
+    setCheckOutDate(e.target.value);
+  };
 
   if (!room) {
     return <div>No room selected</div>;
@@ -56,9 +66,9 @@ export default function BookingDetails() {
         </p>
         <div className="form">
           <label>Check-in:</label>
-          <input type="date" defaultValue={checkInDate} /><br/><br/>
+          <input type="date" value={checkInDate} onChange={handleCheckInChange} /><br/><br/>
           <label>Check-out:</label>
-          <input type="date" defaultValue={checkOutDate} /><br/><br/>
+          <input type="date" value={checkOutDate} onChange={handleCheckOutChange} /><br/><br/>
           <label>Nights:</label>
           <input type="number" value={nights} readOnly /><br/><br/>
           <label>Occupants:</label>

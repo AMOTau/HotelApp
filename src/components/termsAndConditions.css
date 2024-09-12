@@ -1,3 +1,85 @@
-.termsContainer{
+
+.termsContainer {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: white;
+    border: 2px solid gold;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    color: black;
+}
+
+.termsContainer h1 {
+    font-size: 36px;
+    color: gold;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.termsContainer p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: black;
+}
+
+.termsContainer ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.termsContainer li {
+    margin-bottom: 10px;
+    color: black;
+}
+
+.termsContainer h2 {
+    color: gold;
+    margin-top: 20px;
+    font-size: 24px;
+    border-bottom: 1px solid gold;
+    padding-bottom: 5px;
+}
+
+.termsContainer a {
+    color: gold;
+    text-decoration: none;
+}
+
+.termsContainer a:hover {
+    text-decoration: underline;
+}
+
+.termsContainer ol {
+    padding-left: 20px;
+    color: black;
+}
+
+.termsContainer ol li {
+    margin-bottom: 15px;
+    color: black;
+}
+
+.termsContainer {
+    font-family: 'Arial', sans-serif;
+}
+
+.termsContainer {
+    background-color: black;
+    color: white;
+    padding: 30px;
+}
+
+.termsContainer h1 {
+    color: gold;
+}
+
+.termsContainer p, .termsContainer ol, .termsContainer li {
     color: white;
 }
+
+.termsContainer a {
+    color: gold;
+    text-decoration: underline;
+}
+
