@@ -1,0 +1,367 @@
+.addContainer{
+  width: 70vw;
+  text-align: center;
+  margin: 3% auto;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  background: black;
+  padding-left: 5%;
+}
+
+.addBehindContainer{
+  margin-left: 46%;
+  background-color: white;
+  width: 34vw;
+  height: 80vh;
+  border-top-left-radius: 10%;
+  border-bottom-left-radius: 10%;
+  padding: 3%;
+  box-shadow: 0px 0px 5px #f328c7;
+}
+
+.view_link{
+  color:#f328c7;
+  font-size: 1.5rem;
+}
+
+.view_link:hover{
+  font-size: 1.7rem;
+  color: #78e5f3;
+}
+
+.inputFields{
+  background-color: transparent;
+  border: 1px solid;
+  border-top: 0;
+  border-right: 0;
+  width: 50%; 
+  height: 3vh;
+  border-color:#f328c7;
+  margin-bottom: 4%;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.inputFields:focus{
+  outline: none;
+}
+
+.addContainer h1{
+  font-size: 3rem;
+}
+
+.addContainer .behind{
+  position: absolute;
+  margin-top: -30%;
+  width: 20vw;
+  color: white;
+  display: block;
+  font-size: 1.5rem;
+  font-style: italic;
+
+}
+
+.addContainer button{
+  width: 30%;
+  height: 4vh;
+  color: white;
+  background-color: #f328c7;
+  border-radius: 5px;
+  border: 0;
+}
+
+.addContainer button:hover{ 
+  width: 35%;
+  height: 5vh;
+}
+
+@media (max-width: 1200px) {
+  .addContainer {
+      width: 80vw;
+  }
+  .addBehindContainer {
+      width: 40vw;
+      margin-left: 45%;
+  }
+  .addContainer h1 {
+      font-size: 2.5rem;
+  }
+  .addContainer .behind {
+      width: 25vw;
+      margin-top: -40%;
+  }
+}
+
+@media (max-width: 992px) {
+  .addContainer {
+      width: 90vw;
+  }
+  .addBehindContainer {
+      width: 45vw;
+      margin-left: 45%;
+  }
+  .addContainer h1 {
+      font-size: 2rem;
+  }
+  .addContainer .behind {
+      width: 30vw;
+      margin-top: -50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .addContainer {
+      width: 95vw;
+      padding-left: 2%;
+  }
+  .addBehindContainer {
+      width: 50vw;
+      margin-left: 50%;
+  }
+  .addContainer h1 {
+      font-size: 1.8rem;
+  }
+  .addContainer .behind {
+      width: 35vw;
+      margin-top: -60%;
+  }
+  .inputFields {
+      width: 70%;
+  }
+}
+
+@media (max-width: 630px) {
+  .addContainer {
+      width: 95vw;
+      padding-left: 2%;
+  }
+  .addBehindContainer {
+      width: 50vw;
+      margin-left: 50%;
+  }
+  .addContainer h1 {
+      font-size: 1.8rem;
+  }
+  .addContainer .behind {
+      width: 35vw;
+      margin-top: -70%;
+  }
+  .inputFields {
+      width: 70%;
+  }
+}
+
+@media (max-width: 576px) {
+  .addContainer {
+      width: 100vw;
+      padding-left: 1%;
+  }
+  .addBehindContainer {
+      width: 40vw;
+      margin-left: 50%;
+      height: auto;
+  }
+  .addContainer h1 {
+      font-size: 1.5rem;
+  }
+  .addContainer .behind {
+      width: 40vw;
+      margin-top: -50%;
+      font-size: 1.2rem;
+  }
+  .inputFields {
+      width: 80%;
+  }
+  .addContainer button {
+      width: 40%;
+      height: 5vh;
+  }
+  .addContainer button:hover {
+      width: 45%;
+      height: 6vh;
+  }
+}
+
+@media (max-width: 510px) {
+  .addContainer {
+      width: 100vw;
+      padding-left: 1%;
+  }
+  .addBehindContainer {
+      width: 40vw;
+      margin-left: 50%;
+      height: auto;
+  }
+  .addContainer h1 {
+      font-size: 1.5rem;
+  }
+  .addContainer .behind {
+      width: 40vw;
+      margin-top: -60%;
+      font-size: 1.2rem;
+  }
+  .inputFields {
+      width: 80%;
+  }
+  .addContainer button {
+      width: 40%;
+      height: 5vh;
+  }
+  .addContainer button:hover {
+      width: 45%;
+      height: 6vh;
+  }
+}
+
+@media (max-width: 410px) {
+  .addContainer {
+      width: 100vw;
+      padding-left: 1%;
+  }
+  .addBehindContainer {
+      width: 40vw;
+      margin-left: 50%;
+      height: auto;
+  }
+  .addContainer h1 {
+      font-size: 1.5rem;
+  }
+  .addContainer .behind {
+      width: 40vw;
+      margin-top: -70%;
+      font-size: 1rem;
+  }
+  .inputFields {
+      width: 80%;
+  }
+  .addContainer button {
+      width: 40%;
+      height: 5vh;
+  }
+  .addContainer button:hover {
+      width: 45%;
+      height: 6vh;
+  }
+}
+
+@media (max-width: 352px) {
+  .addContainer {
+      width: 100vw;
+      padding-left: 1%;
+  }
+  .addBehindContainer {
+      width: 40vw;
+      margin-left: 50%;
+      height: auto;
+  }
+  .addContainer h1 {
+      font-size: 1.5rem;
+  }
+  .addContainer .behind {
+      width: 40vw;
+      margin-top: -80%;
+      font-size: 1rem;
+  }
+  .inputFields {
+      width: 80%;
+  }
+  .addContainer button {
+      width: 40%;
+      height: 5vh;
+  }
+  .addContainer button:hover {
+      width: 45%;
+      height: 6vh;
+  }
+}
+
+@media (max-width: 425px) {
+  .addContainer {
+      width: 100vw;
+      padding-left: 1%;
+  }
+  .addBehindContainer {
+      width: 40vw;
+      margin-left: 50%;
+      height: auto;
+  }
+  .addContainer h1 {
+      font-size: 1.5rem;
+  }
+  .addContainer .behind {
+      width: 40vw;
+      margin-top: -60%;
+      font-size: 1rem;
+  }
+  .inputFields {
+      width: 80%;
+  }
+  .addContainer button {
+      width: 40%;
+      height: 5vh;
+  }
+  .addContainer button:hover {
+      width: 45%;
+      height: 6vh;
+  }
+}
+
+@media (max-width: 320px) {
+  .addContainer {
+      width: 100vw;
+      padding-left: 1%;
+  }
+  .addBehindContainer {
+      width: 40vw;
+      margin-left: 50%;
+      height: auto;
+  }
+  .addContainer h1 {
+      font-size: 1.5rem;
+  }
+  .addContainer .behind {
+      width: 40vw;
+      margin-top: -100%;
+      font-size: 0.5rem;
+  }
+  .inputFields {
+      width: 80%;
+  }
+  .addContainer button {
+      width: 40%;
+      height: 5vh;
+  }
+  .addContainer button:hover {
+      width: 45%;
+      height: 6vh;
+  }
+}
+
+@media (max-width: 375px) {
+  .addContainer {
+      width: 100vw;
+      padding-left: 1%;
+  }
+  .addBehindContainer {
+      width: 40vw;
+      margin-left: 50%;
+      height: auto;
+  }
+  .addContainer h1 {
+      font-size: 1.5rem;
+  }
+  .addContainer .behind {
+      width: 40vw;
+      margin-top: -70%;
+      font-size: 1rem;
+  }
+  .inputFields {
+      width: 80%;
+  }
+  .addContainer button {
+      width: 40%;
+      height: 5vh;
+  }
+  .addContainer button:hover {
+      width: 45%;
+      height: 6vh;
+  }
+}
