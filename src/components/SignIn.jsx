@@ -19,7 +19,7 @@ export default function SignIn() {
       setIsSigningIn(true);
       try {
         await doSignInWithEmailAndPassword(email, password);
-        navigate("/suites");
+        navigate("/accountHolder");
       } catch (error) {
         setErrorMessage(error.message);
       } finally {

@@ -26,7 +26,7 @@ export default function FamilyEdit() {
   }, []);
 
   const handleReserve = (room) => {
-    navigate('/bookingDetails', { state: { room } });
+    navigate('/accountHolder', { state: { room } });
   };
 
   return (

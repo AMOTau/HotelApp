@@ -4,7 +4,9 @@ const initialState = {
   checkInDate: '',
   checkOutDate: '',
   visitors: 1,
-  suite: ''
+  suite: '',
+  nights: 1,
+  totalPrice: 0,
 };
 
 const bookingSlice = createSlice({
@@ -22,9 +24,18 @@ const bookingSlice = createSlice({
     },
     setSuite: (state, action) => {
       state.suite = action.payload;
-    }
-  }
+    },
+    setNights: (state, action) => {
+      state.nights = action.payload;
+    },
+    setTotalPrice: (state, action) => {
+      state.totalPrice = action.payload;
+    },
+    setBookingDetails: (state, action) => {
+      return { ...state, ...action.payload };
+    },
+  },
 });
 
-export const { setCheckInDate, setCheckOutDate, setVisitors, setSuite } = bookingSlice.actions;
+export const { setCheckInDate, setCheckOutDate, setVisitors, setSuite, setNights, setTotalPrice, setBookingDetails } = bookingSlice.actions;
 export default bookingSlice.reducer;

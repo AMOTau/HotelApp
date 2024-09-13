@@ -22,6 +22,7 @@ import SuperiorEdit from "./components/SuperiorEdit";
 import FamilyEdit from "./components/FamilyEdit";
 import SingleEdit from "./components/SingleEdit";
 import DoubleEdit from "./components/DoubleEdit";
+import AccountHolder from "./components/AccountHolder";
 import { AuthProvider } from "./context/authContext";
 
 function App() {
@@ -48,6 +49,7 @@ function App() {
           <Route path="/singleEdit" element={<SingleEdit />}/>
           <Route path="/doubleEdit" element={<DoubleEdit />}/>
           <Route path="/familyEdit" element={<FamilyEdit />}/>
+          <Route path="/accountHolder" element={<AccountHolder />}/>
         </Routes>
       </BrowserRouter>
     </AuthProvider>

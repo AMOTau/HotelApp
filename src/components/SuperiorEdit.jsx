@@ -26,7 +26,7 @@ export default function SuperiorEdit() {
   }, []);
 
   const handleReserve = (room) => {
-    navigate('/bookingDetails', { state: { room } });
+    navigate('/accountHolder', { state: { room } });
   };
 
   return (

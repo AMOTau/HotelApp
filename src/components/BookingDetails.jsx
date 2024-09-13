@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { setBookingDetails } from '../redux/bookingSlice';
 import "./bookingDetails.css";
 
 export default function BookingDetails() {
   const location = useLocation();
   const { room } = location.state || {};
+  const dispatch = useDispatch();
   const { checkInDate: initialCheckInDate, checkOutDate: initialCheckOutDate, visitors } = useSelector((state) => state.booking);
   const [checkInDate, setCheckInDate] = useState(initialCheckInDate || '');
   const [checkOutDate, setCheckOutDate] = useState(initialCheckOutDate || '');
@@ -42,7 +44,15 @@ export default function BookingDetails() {
   }
 
   const handleSubmit = () => {
-    navigate('/signIn')
+    dispatch(setBookingDetails({
+      checkInDate,
+      checkOutDate,
+      visitors,
+      suite: room.name,
+      nights,
+      totalPrice,
+    }));
+    navigate('/signIn');
   }
 
   return (
