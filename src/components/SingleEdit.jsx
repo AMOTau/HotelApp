@@ -2,11 +2,16 @@ import { db } from "../firebase/firebase";
 import React, { useEffect, useState } from "react";
 import { getDocs, collection } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
-import "./superiorRooms.css";
+import "./doubleEdit.css";
+import { useDispatch } from 'react-redux';
+import { setBookingDetails } from '../redux/bookingSlice'; // Adjust the path as necessary
+import { useSelector } from "react-redux";
 
 export default function SingleEdit() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const nights = useSelector((state) => state.booking.nights);
 
   async function fetchDataFromFireStore() {
     const querySnapshot = await getDocs(collection(db, "single"));
@@ -26,20 +31,26 @@ export default function SingleEdit() {
   }, []);
 
   const handleReserve = (room) => {
-    navigate('/accountHolder', { state: { room } });
+    const bookingDetails = {
+      suite: room.name,
+      totalPrice: room.price * nights, // Calculate total price based on nights
+      // Add other necessary details here
+    };
+    dispatch(setBookingDetails(bookingDetails));
+    navigate('/accountHolder');
   };
 
   return (
-    <div className="superior_rooms_container">
+    <div className="double_rooms_container">
       <h1>Single Suites</h1>
-      <div>
-        {userDoubleRooms.map((double_room, index) => (
-          <div key={double_room.id} className={`superior${index + 1}`}>
+      <div className="rooms">
+        {userDoubleRooms.map((double_room) => (
+          <div key={double_room.id} className="room">
             <button disabled={!double_room.available} onClick={() => handleReserve(double_room)}>Reserve</button>
             <div className="image">
               <img src={double_room.main_image} alt={double_room.name} />
             </div>
-            <div className="suitesss">
+            <div className="details">
               <h2>{double_room.name}</h2>
               <ul>
                 {double_room.description.split('\n').map((line, index) => (
@@ -51,7 +62,9 @@ export default function SingleEdit() {
                 <br />
                 <span className="perNight">per night</span>
               </p>
-              <p className="available">{double_room.available ? "Available" : "Unavailable"}</p>
+              <p className={`availability ${double_room.available ? "available" : "unavailable"}`}>
+                {double_room.available ? "Available" : "Unavailable"}
+              </p>
             </div>
           </div>
         ))}
