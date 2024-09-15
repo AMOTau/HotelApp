@@ -1,0 +1,109 @@
+import React, { useState, useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { useNavigate } from "react-router-dom";
+import { setBookingDetails } from '../redux/bookingSlice'; // Adjust the path as necessary
+import { useAuth } from '../context/authContext';
+import "./accountHolder.css";
+import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js';
+
+export default function AccountHolder() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { checkInDate, checkOutDate, visitors, suite, nights, totalPrice, pricePerNight } = useSelector((state) => state.booking);
+  const { currentUser } = useAuth();
+
+  const [localCheckInDate, setLocalCheckInDate] = useState(checkInDate);
+  const [localCheckOutDate, setLocalCheckOutDate] = useState(checkOutDate);
+  const [localVisitors, setLocalVisitors] = useState(visitors);
+  const [name, setName] = useState("");
+  const [paymentData, setPaymentData] = useState({});
+
+  useEffect(() => {
+    if (currentUser) {
+      setName(currentUser.names);
+    }
+  }, [currentUser]);
+
+  useEffect(() => {
+    dispatch(setBookingDetails({
+      checkInDate: localCheckInDate,
+      checkOutDate: localCheckOutDate,
+      visitors: localVisitors,
+      suite,
+      nights,
+      totalPrice,
+      pricePerNight,
+    }));
+  }, [localVisitors, localCheckInDate, localCheckOutDate, dispatch, suite, nights, totalPrice, pricePerNight]);
+
+  const handleEditSuites = () => {
+    navigate("/suitesEdit");
+  };
+
+  const handleFinish = () => {
+    dispatch(setBookingDetails({
+      checkInDate: localCheckInDate,
+      checkOutDate: localCheckOutDate,
+      visitors: localVisitors,
+      suite,
+      nights,
+      totalPrice,
+      pricePerNight,
+    }));
+  };
+
+  useEffect(() => {
+    const pricePerNight = totalPrice / nights;
+    const calculatedTotalPrice = pricePerNight * nights;
+
+    setPaymentData((prevData) => ({...prevData, amount: calculatedTotalPrice}));
+  }, [totalPrice, nights]);
+
+  const initialOptions = {
+    "client-id": "Afk0ERym3sN_V2tFG8BMyRz_eRZNolk3NN-f4GdPcaIBysgckO08NrHw0W_ZlUDKOHMVL7-H152VUAMm",
+    currency: "USD",
+    intent: "capture"
+  };
+
+  const createOrder = (data, actions) => {
+    return actions.order.create({
+      purchase_units: [
+        {
+          amount: {
+            currency_code: "USD",
+            value: paymentData.amount,
+          },
+        },
+      ],
+    });
+  };
+
+  const onApprove = (data, actions) => {
+    return actions.order.capture().then((details) => {
+      alert("Transaction completed.");
+    });
+  };
+
+  return (
+    <div className="accountHolderContainer">
+      <h1>Account Holder Information</h1>
+      <label>Names:</label>
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <p>Suite: {suite} <button onClick={handleEditSuites}>Edit</button></p>
+      <p>Occupants: {localVisitors}</p>
+      <p>Check-in: {localCheckInDate}</p>
+      <p>Check-out: {localCheckOutDate}</p>
+      <p>Nights: {nights}</p>
+      <p>Total Price: R {paymentData.amount}</p>
+      <button onClick={handleFinish}>Finish</button>
+      <PayPalScriptProvider options={initialOptions}>
+        <PayPalButtons createOrder={(data, actions) => createOrder(data, actions)}
+          onApprove={(data, actions) => onApprove(data, actions)}/>
+      </PayPalScriptProvider>
+    </div>
+  );
+}
