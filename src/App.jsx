@@ -14,7 +14,17 @@ import SuperiorRooms from "./components/SuperiorRooms";
 import SingleRooms from "./components/SingleRooms";
 import DoubleRooms from "./components/DoubleRooms";
 import FamilyRooms from "./components/FamilyRooms";
+import BookingDetails from "./components/BookingDetails";
+import TermsAndConditions from "./components/TermsAndConditions";
+import Policy from "./components/Policy";
+import SuitesEdit from "./components/SuitesEdit";
+import SuperiorEdit from "./components/SuperiorEdit";
+import FamilyEdit from "./components/FamilyEdit";
+import SingleEdit from "./components/SingleEdit";
+import DoubleEdit from "./components/DoubleEdit";
+import AccountHolder from "./components/AccountHolder";
 import { AuthProvider } from "./context/authContext";
+import ProtectedRoute from "./context/authContext/ProtectedRoute";
 
 function App() {
   return (
@@ -32,6 +42,49 @@ function App() {
           <Route path="/singleRooms" element={<SingleRooms />} />
           <Route path="/doubleRooms" element={<DoubleRooms />} />
           <Route path="/familyRooms" element={<FamilyRooms />} />
+          <Route path="/bookingDetails" element={<BookingDetails />} />
+          <Route path="/termsAndConditions" element={<TermsAndConditions />} />
+          <Route path="/policy" element={<Policy />}/>
+          <Route
+            path="/suitesEdit"
+            element={
+              <ProtectedRoute>
+                <SuitesEdit />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/superiorEdit"
+            element={
+              <ProtectedRoute>
+                <SuperiorEdit />
+              </ProtectedRoute>
+            }/>
+          <Route
+            path="/singleEdit"
+            element={
+              <ProtectedRoute>
+                <SingleEdit />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/doubleEdit"
+            element={
+              <ProtectedRoute>
+                <DoubleEdit />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/familyEdit"
+            element={
+              <ProtectedRoute>
+                <FamilyEdit />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/accountHolder" element={<AccountHolder />}/>
         </Routes>
       </BrowserRouter>
     </AuthProvider>

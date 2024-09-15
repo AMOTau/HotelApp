@@ -10,6 +10,25 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
   }
+
+  .contactForm{
+    border: 1px solid black;
+    padding: 2%;
+    width: 50%;
+    height: 20vh;
+  }
+
+  .contactForm button{
+    border: none;
+    width: 30%;
+    height: 3vh;
+    background-color: gold;
+    /* margin-left: 10%; */
+  }
+
+  .contactForm h3{
+    color: gold;
+  }
   
   .contactDetails {
     width: 45%;

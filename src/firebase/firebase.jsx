@@ -16,8 +16,4 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// const docRef = doc(db, "superior_suites", "UQPoO8dy5L66S59c7jeY");
-// const docSnap = await getDoc(docRef);
-// docSnap.data();
-
 export { app, auth, db };

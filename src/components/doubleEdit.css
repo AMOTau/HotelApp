@@ -1,0 +1,96 @@
+.double_rooms_container {
+    color: white;
+    padding: 2%;
+    text-align: center;
+  }
+  
+  .double_rooms_container h1 {
+    color: gold;
+    margin-bottom: 2rem;
+  }
+  
+  .rooms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+  }
+  
+  .room {
+    background-color: rgb(31, 31, 31);
+    padding: 1rem;
+    border-radius: 8px;
+    width: calc(50% - 2rem);
+    box-sizing: border-box;
+    position: relative;
+  }
+  
+  .room img {
+    width: 100%;
+    height: 50vh;
+    border-radius: 8px;
+  }
+  
+  .room button {
+    border: none;
+    background-color: gold;
+    width: 100px;
+    height: 30px;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    cursor: pointer;
+  }
+  
+  .room button:disabled {
+    background-color: grey;
+    cursor: not-allowed;
+  }
+  
+  .details {
+    margin-top: 1rem;
+    display: grid;
+  }
+  
+  .details h2 {
+    color: gold;
+    margin-bottom: 1rem;
+  }
+  
+  .details ul {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+  
+  .details ul li {
+    margin-bottom: 0.5rem;
+  }
+  
+  .price {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .perNight {
+    font-size: 1rem;
+  }
+  
+  .availability {
+    font-size: 1rem;
+  }
+  
+  .available {
+    color: green;
+  }
+  
+  .unavailable {
+    color: red;
+  }
+  
+  @media (max-width: 768px) {
+    .room {
+      width: calc(100% - 2rem);
+    }
+  }
+  

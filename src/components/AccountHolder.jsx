@@ -1,0 +1,71 @@
+import React, { useState, useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { useNavigate } from "react-router-dom";
+import { setBookingDetails } from '../redux/bookingSlice'; // Adjust the path as necessary
+import { useAuth } from '../context/authContext';
+import "./accountHolder.css";
+import { PayPalButtons } from '@paypal/react-paypal-js';
+
+export default function AccountHolder() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { checkInDate, checkOutDate, visitors, suite, nights, totalPrice } = useSelector((state) => state.booking);
+  const { currentUser } = useAuth();
+
+  const [localCheckInDate, setLocalCheckInDate] = useState(checkInDate);
+  const [localCheckOutDate, setLocalCheckOutDate] = useState(checkOutDate);
+  const [localVisitors, setLocalVisitors] = useState(visitors);
+  const [name, setName] = useState("");
+  const [paymentData, setPaymentData] = useState({});
+
+  useEffect(() => {
+
+  }, []);
+
+  useEffect(() => {
+    if (currentUser) {
+      setName(currentUser.names);
+    }
+  }, [currentUser]);
+
+  const handleEditSuites = () => {
+    navigate("/suitesEdit");
+  };
+
+  const handleFinish = () => {
+    dispatch(setBookingDetails({
+      checkInDate: localCheckInDate,
+      checkOutDate: localCheckOutDate,
+      visitors: localVisitors,
+    }));
+  };
+
+  const pricePerNight = totalPrice / nights;
+  const calculatedTotalPrice = pricePerNight * nights;
+
+  const initialOptions = {
+    "client-id": "Afk0ERym3sN_V2tFG8BMyRz_eRZNolk3NN-f4GdPcaIBysgckO08NrHw0W_ZlUDKOHMVL7-H152VUAMm",
+    currency: "ZAR",
+    intent: "capture"
+  }
+  
+
+  return (
+    <div className="accountHolderContainer">
+      <h1>Account Holder Information</h1>
+      <label>Names:</label>
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <p>Suite: {suite} <button onClick={handleEditSuites}>Edit</button></p>
+      <p>Occupants: <input type="number" value={localVisitors} onChange={(e) => setLocalVisitors(e.target.value)} /></p>
+      <p>Check-in: <input type="date" value={localCheckInDate} onChange={(e) => setLocalCheckInDate(e.target.value)} /></p>
+      <p>Check-out: <input type="date" value={localCheckOutDate} onChange={(e) => setLocalCheckOutDate(e.target.value)} /></p>
+      <p>Nights: {nights}</p>
+      <p>Total Price: R {calculatedTotalPrice}</p>
+      <button onClick={handleFinish}>Finish</button>
+    </div>
+  );
+}

@@ -1,11 +1,13 @@
 import { db } from "../firebase/firebase";
 import React, { useEffect, useState } from "react";
 import { getDocs, collection } from "firebase/firestore";
+import { useNavigate } from "react-router-dom";
 import "./superiorRooms.css";
-
 
 export default function SingleRooms() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
+  const navigate = useNavigate();
+
   async function fetchDataFromFireStore() {
     const querySnapshot = await getDocs(collection(db, "single"));
     const data = [];
@@ -14,6 +16,7 @@ export default function SingleRooms() {
     });
     return data;
   }
+
   useEffect(() => {
     async function fetchData() {
       const data = await fetchDataFromFireStore();
@@ -21,13 +24,18 @@ export default function SingleRooms() {
     }
     fetchData();
   }, []);
+
+  const handleReserve = (room) => {
+    navigate('/bookingDetails', { state: { room } });
+  };
+
   return (
     <div className="superior_rooms_container">
       <h1>Single Suites</h1>
       <div>
         {userDoubleRooms.map((double_room, index) => (
           <div key={double_room.id} className={`superior${index + 1}`}>
-            <button disabled={!double_room.available}>Reserve</button>
+            <button disabled={!double_room.available} onClick={() => handleReserve(double_room)}>Reserve</button>
             <div className="image">
               <img src={double_room.main_image} alt={double_room.name} />
             </div>
@@ -51,6 +59,3 @@ export default function SingleRooms() {
     </div>
   );
 }
-
-
-

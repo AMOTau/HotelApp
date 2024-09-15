@@ -1,13 +1,37 @@
-import React from "react";
-import { IoStarSharp } from "react-icons/io5";
-import landingPic from "../assets/landing.jpg";
-import logo from "../assets/logo.png";
-import "./landingPage.css";
-import Suites from "./Suites";
-import Footer from "./Footer";
-import { Link } from "react-router-dom";
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { setCheckInDate, setCheckOutDate, setVisitors, setSuite } from '../redux/bookingSlice';
+import { useNavigate } from 'react-router-dom';
+import { IoStarSharp } from 'react-icons/io5';
+import landingPic from '../assets/landing.jpg';
+import logo from '../assets/logo.png';
+import './landingPage.css';
+import Footer from './Footer';
+import { Link } from 'react-router-dom';
 
 export default function LandingPage() {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { checkInDate, checkOutDate, visitors, suite } = useSelector((state) => state.booking);
+
+  const suiteMapping = {
+    'Superior suite': 'superiorRooms',
+    'Single suite': 'singleRooms',
+    'Double suite': 'doubleRooms',
+    'Family suite': 'familyRooms'
+  };
+
+  const handleCheckRooms = () => {
+    if (suite) {
+      const suitePath = suiteMapping[suite];
+      navigate(`/${suitePath}`, {
+        state: { checkInDate, checkOutDate, visitors, suite }
+      });
+    } else {
+      alert('Please select a suite.');
+    }
+  };
+
   return (
     <div className="landingPageContainer">
       <img src={landingPic} className="lImage" />
@@ -36,28 +60,28 @@ export default function LandingPage() {
       <div className="box">
         <div className="innerBox">
           <label>Check in:</label>
-          <input type="date" />
+          <input type="date" value={checkInDate} onChange={(e) => dispatch(setCheckInDate(e.target.value))} />
         </div>
         <div className="innerBox">
           <label>Check out:</label>
-          <input type="date" />
+          <input type="date" value={checkOutDate} onChange={(e) => dispatch(setCheckOutDate(e.target.value))} />
         </div>
         <div className="innerBox">
           <label>Visitors:</label>
-          <input type="number" />
+          <input type="number" value={visitors} onChange={(e) => dispatch(setVisitors(e.target.value))} />
         </div>
         <div className="innerBox">
           <label>Suites:</label>
-          <select name="suites">
+          <select name="suites" value={suite} onChange={(e) => dispatch(setSuite(e.target.value))}>
             <option value="" hidden>--Select--</option>
             <option value="Superior suite">Superior suite</option>
             <option value="Single suite">Single suite</option>
             <option value="Double suite">Double suite</option>
-            <option value="Deluxe Family suite">Deluxe Family suite</option>
+            <option value="Family suite">Family suite</option>
           </select>
         </div>
       </div>
-      <button>Check Rooms</button>
+      <button onClick={handleCheckRooms}>Check Rooms</button>
 
       <div className="why_us">
         <h2>Why us?</h2>

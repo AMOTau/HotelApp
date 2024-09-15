@@ -11,30 +11,36 @@
     flex-wrap: wrap;
   }
   
-  .footerSection {
+  .footerBottom {
     margin: 10px;
   }
   
-  .footerSection h3 {
+  .footerBottom h3 {
     color: gold;
     margin-bottom: 10px;
   }
   
-  .footerSection p {
+  .footerBottom p {
     margin: 5px 0;
   }
   
-  .footerSection a {
+  .footerBottom a {
     color: white;
     text-decoration: none;
   }
   
-  .footerSection a:hover {
+  .footerBottom a:hover {
     text-decoration: underline;
+  }
+
+  .footerSection{
+    margin-top: 281px;
   }
   
   .footerBottom {
-    margin-top: 281px;
+    display: flex;
+    justify-content: space-around;
+    margin-top: 280px;
     border-top: 1px solid #444;
     padding-top: 10px;
   }

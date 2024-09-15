@@ -9,13 +9,36 @@ export default function Contact() {
 
       <div className="contactDetails">
         <h2>Contact Us</h2>
-        <p>We'd love to hear from you! Reach out to us using the following details:</p>
+        <p>
+          We'd love to hear from you! Reach out to us using the following
+          details:
+        </p>
         <ul>
-          <li><strong>Address:</strong> 07 Aubrey Matlala Road, Block L</li><br/>
-          <li><strong>Phone:</strong> +27 79 280 3423</li><br/>
-          <li><strong>Email:</strong> ogonatau@gmail.com</li><br/>
+          <li>
+            <strong>Address:</strong> 07 Aubrey Matlala Road, Block L
+          </li>
+          <br />
+          <li>
+            <strong>Phone:</strong> +27 79 280 3423
+          </li>
+          <br />
+          <li>
+            <strong>Email:</strong> ogonatau@gmail.com
+          </li>
+          <br />
         </ul>
+        <div className="contactForm">
+          <h3>Send Us A Message</h3>
+          <label>Name:</label>
+          <input type="text" />
+          <br />
+          <br />
+          <label>Message:</label>
+          <input type="text" /><br/><br/>
+          <button>Send</button>
+        </div>
       </div>
+
       <div className="mapContainer">
         <iframe
           width="520"
