@@ -3,11 +3,11 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   checkInDate: localStorage.getItem('checkInDate') || '',
   checkOutDate: localStorage.getItem('checkOutDate') || '',
-  visitors: localStorage.getItem('visitors') || 1,
+  visitors: parseInt(localStorage.getItem('visitors')) || 1, // Ensure it's a number
   suite: localStorage.getItem('suite') || '',
-  nights: localStorage.getItem('nights') || 1,
-  totalPrice: localStorage.getItem('totalPrice') || 0,
-  pricePerNight: localStorage.getItem('pricePerNight') || 0, // Add this line
+  nights: parseInt(localStorage.getItem('nights')) || 1, // Ensure it's a number
+  totalPrice: parseFloat(localStorage.getItem('totalPrice')) || 0, // Ensure it's a number
+  pricePerNight: parseFloat(localStorage.getItem('pricePerNight')) || 0, // Ensure it's a number
 };
 
 const bookingSlice = createSlice({

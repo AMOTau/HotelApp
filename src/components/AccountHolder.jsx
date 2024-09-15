@@ -9,7 +9,7 @@ import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js';
 export default function AccountHolder() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { checkInDate, checkOutDate, visitors, suite, nights, totalPrice } = useSelector((state) => state.booking);
+  const { checkInDate, checkOutDate, visitors, suite, nights, totalPrice, pricePerNight } = useSelector((state) => state.booking);
   const { currentUser } = useAuth();
 
   const [localCheckInDate, setLocalCheckInDate] = useState(checkInDate);
@@ -18,12 +18,23 @@ export default function AccountHolder() {
   const [name, setName] = useState("");
   const [paymentData, setPaymentData] = useState({});
 
-
   useEffect(() => {
     if (currentUser) {
       setName(currentUser.names);
     }
   }, [currentUser]);
+
+  useEffect(() => {
+    dispatch(setBookingDetails({
+      checkInDate: localCheckInDate,
+      checkOutDate: localCheckOutDate,
+      visitors: localVisitors,
+      suite,
+      nights,
+      totalPrice,
+      pricePerNight,
+    }));
+  }, [localVisitors, localCheckInDate, localCheckOutDate, dispatch, suite, nights, totalPrice, pricePerNight]);
 
   const handleEditSuites = () => {
     navigate("/suitesEdit");
@@ -34,6 +45,10 @@ export default function AccountHolder() {
       checkInDate: localCheckInDate,
       checkOutDate: localCheckOutDate,
       visitors: localVisitors,
+      suite,
+      nights,
+      totalPrice,
+      pricePerNight,
     }));
   };
 
@@ -42,21 +57,20 @@ export default function AccountHolder() {
     const calculatedTotalPrice = pricePerNight * nights;
 
     setPaymentData((prevData) => ({...prevData, amount: calculatedTotalPrice}));
-      }, []);
-
+  }, [totalPrice, nights]);
 
   const initialOptions = {
     "client-id": "Afk0ERym3sN_V2tFG8BMyRz_eRZNolk3NN-f4GdPcaIBysgckO08NrHw0W_ZlUDKOHMVL7-H152VUAMm",
-    currency: "ZAR",
+    currency: "USD",
     intent: "capture"
-  }
+  };
 
   const createOrder = (data, actions) => {
     return actions.order.create({
       purchase_units: [
         {
           amount: {
-            currency_code: "ZAR",
+            currency_code: "USD",
             value: paymentData.amount,
           },
         },
@@ -66,9 +80,9 @@ export default function AccountHolder() {
 
   const onApprove = (data, actions) => {
     return actions.order.capture().then((details) => {
-      alert("Transaction completed.")
-    })
-  }
+      alert("Transaction completed.");
+    });
+  };
 
   return (
     <div className="accountHolderContainer">
@@ -80,11 +94,11 @@ export default function AccountHolder() {
         onChange={(e) => setName(e.target.value)}
       />
       <p>Suite: {suite} <button onClick={handleEditSuites}>Edit</button></p>
-      <p>Occupants: <input type="number" value={localVisitors} onChange={(e) => setLocalVisitors(e.target.value)} /></p>
-      <p>Check-in: <input type="date" value={localCheckInDate} onChange={(e) => setLocalCheckInDate(e.target.value)} /></p>
-      <p>Check-out: <input type="date" value={localCheckOutDate} onChange={(e) => setLocalCheckOutDate(e.target.value)} /></p>
+      <p>Occupants: {localVisitors}</p>
+      <p>Check-in: {localCheckInDate}</p>
+      <p>Check-out: {localCheckOutDate}</p>
       <p>Nights: {nights}</p>
-      <p>Total Price: R {calculatedTotalPrice}</p>
+      <p>Total Price: R {paymentData.amount}</p>
       <button onClick={handleFinish}>Finish</button>
       <PayPalScriptProvider options={initialOptions}>
         <PayPalButtons createOrder={(data, actions) => createOrder(data, actions)}

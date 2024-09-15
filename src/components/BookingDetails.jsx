@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from 'react-redux';
 import { setBookingDetails } from '../redux/bookingSlice';
+import CustomModal from './Modal'; // Import the modal component
 import "./bookingDetails.css";
 
 export default function BookingDetails() {
@@ -13,6 +14,7 @@ export default function BookingDetails() {
   const [checkOutDate, setCheckOutDate] = useState(initialCheckOutDate || '');
   const [nights, setNights] = useState(1);
   const [totalPrice, setTotalPrice] = useState(room ? room.price : 0);
+  const [isModalOpen, setIsModalOpen] = useState(false); // State for modal
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -52,8 +54,8 @@ export default function BookingDetails() {
       nights,
       totalPrice,
     }));
-    navigate('/signIn');
-  }
+    setIsModalOpen(true); // Open the modal
+  };
 
   return (
     <div className="bookingDetailsContainer">
@@ -89,6 +91,11 @@ export default function BookingDetails() {
             <button onClick={handleSubmit}>Book Now</button>
         </div>
       </div>
+
+      <CustomModal
+        isOpen={isModalOpen}
+        onRequestClose={() => setIsModalOpen(false)}
+      />
     </div>
   );
 }

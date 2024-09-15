@@ -26,7 +26,7 @@ export default function SuperiorRooms() {
   }, []);
 
   const handleReserve = (room) => {
-    navigate('/bookingDetails', { state: { room } });
+    navigate('/signIn', { state: { room } });
   };
 
   return (

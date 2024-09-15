@@ -26,7 +26,7 @@ export default function SingleRooms() {
   }, []);
 
   const handleReserve = (room) => {
-    navigate('/bookingDetails', { state: { room } });
+    navigate('/signIn', { state: { room } });
   };
 
   return (

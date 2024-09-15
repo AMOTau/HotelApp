@@ -37,7 +37,7 @@ export default function FamilyEdit() {
       // Add other necessary details here
     };
     dispatch(setBookingDetails(bookingDetails));
-    navigate('/accountHolder');
+    navigate('/bookingDetails');
   };
 
   return (

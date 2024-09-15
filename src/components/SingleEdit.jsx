@@ -37,7 +37,7 @@ export default function SingleEdit() {
       // Add other necessary details here
     };
     dispatch(setBookingDetails(bookingDetails));
-    navigate('/accountHolder');
+    navigate('/bookingDetails');
   };
 
   return (

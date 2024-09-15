@@ -3,9 +3,8 @@ import React, { useEffect, useState } from "react";
 import { getDocs, collection } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
 import "./doubleEdit.css";
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { setBookingDetails } from '../redux/bookingSlice'; // Adjust the path as necessary
-import { useSelector } from "react-redux";
 
 export default function DoubleEdit() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
@@ -34,10 +33,11 @@ export default function DoubleEdit() {
     const bookingDetails = {
       suite: room.name,
       totalPrice: room.price * nights, // Calculate total price based on nights
+      pricePerNight: room.price, // Store price per night
       // Add other necessary details here
     };
     dispatch(setBookingDetails(bookingDetails));
-    navigate('/accountHolder');
+    navigate('/bookingDetails');
   };
 
   return (

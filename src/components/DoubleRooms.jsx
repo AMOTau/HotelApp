@@ -26,7 +26,7 @@ export default function   DoubleRooms() {
   }, []);
 
   const handleReserve = (room) => {
-    navigate('/bookingDetails', { state: { room } });
+    navigate('/signIn', { state: { room } });
   };
 
   return (

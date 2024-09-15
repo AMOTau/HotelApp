@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { doSignInWithEmailAndPassword } from "../firebase/auth";
 import { useAuth } from "../context/authContext";
 import "./signIn.css";
@@ -12,15 +12,20 @@ export default function SignIn() {
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+  const { room } = location.state || {};
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!isSigningIn) {
       setIsSigningIn(true);
       try {
+        console.log("Attempting to sign in...");
         await doSignInWithEmailAndPassword(email, password);
-        navigate("/accountHolder");
+        console.log("Sign-in successful, navigating to bookingDetails...");
+        navigate("/bookingDetails", { state: { room } });
       } catch (error) {
+        console.error("Sign-in error:", error);
         setErrorMessage(error.message);
       } finally {
         setIsSigningIn(false);
