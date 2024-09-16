@@ -46,7 +46,7 @@ export default function NavBar() {
                         </span>
                         {dropdownVisible && (
                             <div className="dropdown-menu">
-                                <Link to="/booking-history" className="dropdown-item">
+                                <Link to="/bookingHistory" className="dropdown-item">
                                     Booking History
                                 </Link>
                                 <span className="dropdown-item" onClick={handleSignOut}>

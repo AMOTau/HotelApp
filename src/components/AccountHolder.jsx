@@ -18,7 +18,7 @@ export default function AccountHolder() {
   const [localCheckOutDate, setLocalCheckOutDate] = useState(checkOutDate);
   const [localVisitors, setLocalVisitors] = useState(visitors);
   const [name, setName] = useState("");
-  const [paymentData, setPaymentData] = useState({});
+  const [paymentData, setPaymentData] = useState({ amount: totalPrice || 0 });
 
   useEffect(() => {
     if (currentUser) {
@@ -84,12 +84,11 @@ export default function AccountHolder() {
     }
   };
 
+  // Correct calculation of price per night
   useEffect(() => {
-    const pricePerNight = totalPrice / nights;
-    const calculatedTotalPrice = pricePerNight * nights;
-
-    setPaymentData((prevData) => ({...prevData, amount: calculatedTotalPrice}));
-  }, [totalPrice, nights]);
+    const calculatedTotalPrice = totalPrice || (pricePerNight * nights);
+    setPaymentData({ amount: calculatedTotalPrice });
+  }, [totalPrice, nights, pricePerNight]);
 
   const initialOptions = {
     "client-id": "Afk0ERym3sN_V2tFG8BMyRz_eRZNolk3NN-f4GdPcaIBysgckO08NrHw0W_ZlUDKOHMVL7-H152VUAMm",
@@ -103,17 +102,17 @@ export default function AccountHolder() {
         {
           amount: {
             currency_code: "USD",
-            value: paymentData.amount,
+            value: paymentData.amount.toFixed(2), // Ensure amount is a string with two decimal places
           },
         },
       ],
-    });
+    }).catch(error => console.error('Create order error:', error));
   };
 
   const onApprove = (data, actions) => {
     return actions.order.capture().then((details) => {
       alert("Transaction completed.");
-    });
+    }).catch(error => console.error('Capture order error:', error));
   };
 
   return (
@@ -130,7 +129,7 @@ export default function AccountHolder() {
       <p>Check-in: {localCheckInDate}</p>
       <p>Check-out: {localCheckOutDate}</p>
       <p>Nights: {nights}</p>
-      <p>Total Price: R {paymentData.amount}</p>
+      <p>Total Price: R {paymentData.amount.toFixed(2)}</p>
       <button onClick={handleFinish}>Finish</button>
       <PayPalScriptProvider options={initialOptions}>
         <PayPalButtons createOrder={(data, actions) => createOrder(data, actions)}

@@ -23,6 +23,7 @@ import FamilyEdit from "./components/FamilyEdit";
 import SingleEdit from "./components/SingleEdit";
 import DoubleEdit from "./components/DoubleEdit";
 import AccountHolder from "./components/AccountHolder";
+import BookingHistory from "./components/BookingHistory";
 import { AuthProvider } from "./context/authContext";
 import ProtectedRoute from "./context/authContext/ProtectedRoute";
 
@@ -45,6 +46,7 @@ function App() {
           <Route path="/bookingDetails" element={<BookingDetails />} />
           <Route path="/termsAndConditions" element={<TermsAndConditions />} />
           <Route path="/policy" element={<Policy />}/>
+          <Route path="/bookingHistory" element={<BookingHistory />}/>
           <Route
             path="/suitesEdit"
             element={
