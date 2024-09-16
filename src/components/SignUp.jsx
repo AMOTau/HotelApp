@@ -12,6 +12,8 @@ export default function SignUp() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isRegistering, setIsRegistering] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [confirmPasswordError, setConfirmPasswordError] = useState("");
   const navigate = useNavigate();
 
   const validatePassword = (password) => {
@@ -39,6 +41,23 @@ export default function SignUp() {
     return null;
   };
 
+  const handlePasswordChange = (e) => {
+    const newPassword = e.target.value;
+    setPassword(newPassword);
+    const error = validatePassword(newPassword);
+    setPasswordError(error);
+  };
+
+  const handleConfirmPasswordChange = (e) => {
+    const newConfirmPassword = e.target.value;
+    setConfirmPassword(newConfirmPassword);
+    if (newConfirmPassword !== password) {
+      setConfirmPasswordError("Passwords do not match.");
+    } else {
+      setConfirmPasswordError("");
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -64,7 +83,6 @@ export default function SignUp() {
         const added = await addDoc(dbRef, { Names: names, Email: email });
 
         if (added) {
-          // alert("User details stored successfully.");
           navigate("/signIn");
         } else {
           alert("Could not store user details.");
@@ -115,18 +133,20 @@ export default function SignUp() {
         type="password"
         placeholder="Password"
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        onChange={handlePasswordChange}
         className="inputField"
       />
+      {passwordError && <p className="error">{passwordError}</p>}
       <br />
       <br />
       <input
         type="password"
         placeholder="Confirm Password"
         value={confirmPassword}
-        onChange={(e) => setConfirmPassword(e.target.value)}
+        onChange={handleConfirmPasswordChange}
         className="inputField"
       />
+      {confirmPasswordError && <p className="error">{confirmPasswordError}</p>}
       <br />
       <br />
       <br />

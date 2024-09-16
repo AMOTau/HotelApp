@@ -1,21 +1,66 @@
-import { db } from "../firebase/firebase";
-import React, { useEffect, useState } from "react";
-import { getDocs, collection } from "firebase/firestore";
-import { useNavigate } from "react-router-dom";
-import "./superiorRooms.css";
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { FaRegHeart, FaHeart } from 'react-icons/fa';
+import { getDocs, collection } from 'firebase/firestore';
+import { auth, db } from '../firebase/firebase';  // Ensure correct import
+import { addFavoriteSuite, getFavorites } from '../firebase/auth';  // Import the necessary functions
+import './superiorRooms.css';
 
 export default function SuperiorRooms() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentUser, setCurrentUser] = useState(null);
+  const [favorites, setFavorites] = useState([]);
   const navigate = useNavigate();
 
-  async function fetchDataFromFireStore() {
-    const querySnapshot = await getDocs(collection(db, "superior"));
-    const data = [];
-    querySnapshot.forEach((doc) => {
-      data.push({ id: doc.id, ...doc.data() });
+  useEffect(() => {
+    // Authentication state listener
+    const unsubscribe = auth.onAuthStateChanged((user) => {
+      setCurrentUser(user);
+      if (user) {
+        // Load favorites for the current user
+        loadFavorites(user.uid);
+      }
     });
-    return data;
+
+    // Cleanup listener on component unmount
+    return () => unsubscribe();
+  }, []);
+
+  async function fetchDataFromFireStore() {
+    try {
+      const querySnapshot = await getDocs(collection(db, "superior"));
+      const data = [];
+      querySnapshot.forEach((doc) => {
+        data.push({ id: doc.id, ...doc.data() });
+      });
+      return data;
+    } catch (error) {
+      console.error('Error fetching data:', error);
+    }
+  }
+
+  async function loadFavorites(userId) {
+    try {
+      const userFavorites = await getFavorites(userId);
+      setFavorites(userFavorites);
+    } catch (error) {
+      console.error('Error loading favorites:', error);
+    }
+  }
+
+  async function handleFavorite(roomId) {
+    if (currentUser) {
+      try {
+        await addFavoriteSuite(currentUser.uid, roomId);
+        // Update local state
+        setFavorites([...favorites, roomId]);
+      } catch (error) {
+        console.error('Error adding favorite:', error);
+      }
+    } else {
+      navigate('/signIn');  // Redirect to sign-in if not logged in
+    }
   }
 
   useEffect(() => {
@@ -27,7 +72,11 @@ export default function SuperiorRooms() {
   }, []);
 
   const handleReserve = (room) => {
-    navigate('/signIn', { state: { room } });
+    if (!currentUser) {
+      navigate('/signIn', { state: { room } });
+    } else {
+      navigate('/bookingDetails', { state: { room } });
+    }
   };
 
   const handleSearch = (event) => {
@@ -53,6 +102,9 @@ export default function SuperiorRooms() {
           <div key={double_room.id} className={`superior${index + 1}`}>
             <button disabled={!double_room.available} onClick={() => handleReserve(double_room)}>Reserve</button>
             <div className="image">
+              <span onClick={() => handleFavorite(double_room.id)}>
+                {favorites.includes(double_room.id) ? <FaHeart color="pink" /> : <FaRegHeart />}
+              </span>
               <img src={double_room.main_image} alt={double_room.name} />
             </div>
             <div className="suitesss">

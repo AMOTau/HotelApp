@@ -52,7 +52,6 @@ const bookingSlice = createSlice({
       state.totalPrice = totalPrice;
       state.pricePerNight = pricePerNight;
 
-      // Save to local storage
       localStorage.setItem('checkInDate', checkInDate);
       localStorage.setItem('checkOutDate', checkOutDate);
       localStorage.setItem('visitors', visitors);

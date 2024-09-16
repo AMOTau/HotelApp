@@ -1,29 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 import { setBookingDetails } from '../redux/bookingSlice';
 import { useAuth } from '../context/authContext';
-import "./accountHolder.css";
+import './accountHolder.css';
 import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js';
-import { getFirestore, doc, updateDoc, setDoc } from "firebase/firestore";
-import { FaRegHeart } from "react-icons/fa6";
+import { getFirestore, doc, updateDoc, setDoc } from 'firebase/firestore';
 
 export default function AccountHolder() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { checkInDate, checkOutDate, visitors, suite, nights, totalPrice, pricePerNight } = useSelector((state) => state.booking);
-  const { currentUser } = useAuth();
+  const { currentUser, loading } = useAuth(); // Use loading state from authContext
   const db = getFirestore();
 
   const [localCheckInDate, setLocalCheckInDate] = useState(checkInDate);
   const [localCheckOutDate, setLocalCheckOutDate] = useState(checkOutDate);
   const [localVisitors, setLocalVisitors] = useState(visitors);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(currentUser?.names || ""); // Initialize with currentUser
   const [paymentData, setPaymentData] = useState({ amount: totalPrice || 0 });
 
   useEffect(() => {
     if (currentUser) {
-      setName(currentUser.names);
+      setName(currentUser.names || ""); // Ensure name updates if currentUser changes
     }
   }, [currentUser]);
 
@@ -43,10 +42,6 @@ export default function AccountHolder() {
     navigate("/suitesEdit");
   };
 
-  const sendForm = () => {
-    "service_in5a5gp"
-  }
-
   const handleFinish = async () => {
     dispatch(setBookingDetails({
       checkInDate: localCheckInDate,
@@ -61,9 +56,7 @@ export default function AccountHolder() {
     if (currentUser) {
       try {
         const userDoc = doc(db, "users", currentUser.uid);
-        await updateDoc(userDoc, {
-          names: name,
-        });
+        await updateDoc(userDoc, { names: name });
 
         const bookingDoc = doc(db, "bookings", currentUser.uid);
         await setDoc(bookingDoc, {
@@ -77,14 +70,12 @@ export default function AccountHolder() {
         });
 
         const suiteDoc = doc(db, "suites", suite);
-        await updateDoc(suiteDoc, {
-          available: false,
-        });
+        await updateDoc(suiteDoc, { available: false });
 
         alert("Booking completed successfully.");
       } catch (error) {
         console.error("Error completing booking: ", error);
-        // alert("Failed to complete booking.");
+        alert("Failed to complete booking.");
       }
     }
   };
@@ -106,7 +97,7 @@ export default function AccountHolder() {
         {
           amount: {
             currency_code: "USD",
-            value: paymentData.amount.toFixed(2), 
+            value: paymentData.amount.toFixed(2),
           },
         },
       ],
@@ -118,6 +109,14 @@ export default function AccountHolder() {
       alert("Transaction completed.");
     }).catch(error => console.error('Capture order error:', error));
   };
+
+  if (loading) {
+    return <p>Loading...</p>; // Display a loading message while fetching user data
+  }
+
+  if (!currentUser) {
+    return <p>Please log in to view this page.</p>; // Prompt to log in if user is not logged in
+  }
 
   return (
     <div className="accountHolderContainer">
