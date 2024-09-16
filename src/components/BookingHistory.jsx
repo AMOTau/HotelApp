@@ -1,7 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import { useAuth } from '../context/authContext';
-import { getFirestore, collection, query, where, getDocs } from "firebase/firestore";
-import ReviewForm from './ReviewForm'; // Import the ReviewForm component
+import React, { useState, useEffect } from "react";
+import { useAuth } from "../context/authContext";
+import {
+  getFirestore,
+  collection,
+  query,
+  where,
+  getDocs,
+} from "firebase/firestore";
+import ReviewForm from "./ReviewForm"; // Import the ReviewForm component
 import "./bookingHistory.css";
 
 export default function BookingHistory() {
@@ -14,15 +20,23 @@ export default function BookingHistory() {
     const fetchBookings = async () => {
       if (currentUser) {
         const bookingsCollection = collection(db, "bookings");
-        const q = query(bookingsCollection, where("userId", "==", currentUser.uid));
+        const q = query(
+          bookingsCollection,
+          where("userId", "==", currentUser.uid)
+        );
         const querySnapshot = await getDocs(q);
         const userBookings = await Promise.all(
           querySnapshot.docs.map(async (doc) => {
             const bookingData = doc.data();
             const reviewsCollection = collection(db, "reviews");
-            const reviewsQuery = query(reviewsCollection, where("bookingId", "==", doc.id));
+            const reviewsQuery = query(
+              reviewsCollection,
+              where("bookingId", "==", doc.id)
+            );
             const reviewsSnapshot = await getDocs(reviewsQuery);
-            const reviews = reviewsSnapshot.docs.map(reviewDoc => reviewDoc.data());
+            const reviews = reviewsSnapshot.docs.map((reviewDoc) =>
+              reviewDoc.data()
+            );
             return { ...bookingData, reviews, id: doc.id };
           })
         );
@@ -39,7 +53,7 @@ export default function BookingHistory() {
         booking.id === selectedBookingId
           ? {
               ...booking,
-              reviews: [...booking.reviews, newReview]
+              reviews: [...booking.reviews, newReview],
             }
           : booking
       )
@@ -70,7 +84,9 @@ export default function BookingHistory() {
                       {[1, 2, 3, 4, 5].map((star) => (
                         <span
                           key={star}
-                          className={`star ${star <= review.rating ? 'filled' : ''}`}
+                          className={`star ${
+                            star <= review.rating ? "filled" : ""
+                          }`}
                         >
                           ★
                         </span>
@@ -82,6 +98,7 @@ export default function BookingHistory() {
               ) : (
                 <p>No reviews available.</p>
               )}
+
               {selectedBookingId === booking.id && (
                 <ReviewForm
                   bookingId={booking.id}
@@ -90,7 +107,9 @@ export default function BookingHistory() {
                 />
               )}
               {selectedBookingId !== booking.id && (
-                <button onClick={() => setSelectedBookingId(booking.id)}>Leave a Review</button>
+                <button onClick={() => setSelectedBookingId(booking.id)}>
+                  Leave a Review
+                </button>
               )}
             </div>
           </div>

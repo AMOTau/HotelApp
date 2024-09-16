@@ -29,6 +29,12 @@ export default function ReviewForm({ bookingId, onReviewSubmit, onClose }) {
     }
   };
 
+  const handleCancel = () => {
+    if (onClose) {
+      onClose(); // Call onClose to hide the form
+    }
+  };
+
   return (
     <form onSubmit={handleSubmit} className="reviewForm">
       <label>
@@ -44,7 +50,10 @@ export default function ReviewForm({ bookingId, onReviewSubmit, onClose }) {
         Review:
         <textarea value={review} onChange={(e) => setReview(e.target.value)} required />
       </label>
-      <button type="submit">Submit Review</button>
+      <div className="reviewFormButtons">
+        <button type="submit">Submit Review</button>
+        <button type="button" onClick={handleCancel} className="cancelButton">Cancel</button>
+      </div>
     </form>
   );
 }
