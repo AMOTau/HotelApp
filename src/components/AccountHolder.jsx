@@ -6,6 +6,7 @@ import { useAuth } from '../context/authContext';
 import "./accountHolder.css";
 import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js';
 import { getFirestore, doc, updateDoc, setDoc } from "firebase/firestore";
+import { FaRegHeart } from "react-icons/fa6";
 
 export default function AccountHolder() {
   const navigate = useNavigate();
@@ -41,6 +42,10 @@ export default function AccountHolder() {
   const handleEditSuites = () => {
     navigate("/suitesEdit");
   };
+
+  const sendForm = () => {
+    "service_in5a5gp"
+  }
 
   const handleFinish = async () => {
     dispatch(setBookingDetails({
@@ -79,12 +84,11 @@ export default function AccountHolder() {
         alert("Booking completed successfully.");
       } catch (error) {
         console.error("Error completing booking: ", error);
-        alert("Failed to complete booking.");
+        // alert("Failed to complete booking.");
       }
     }
   };
 
-  // Correct calculation of price per night
   useEffect(() => {
     const calculatedTotalPrice = totalPrice || (pricePerNight * nights);
     setPaymentData({ amount: calculatedTotalPrice });
@@ -102,7 +106,7 @@ export default function AccountHolder() {
         {
           amount: {
             currency_code: "USD",
-            value: paymentData.amount.toFixed(2), // Ensure amount is a string with two decimal places
+            value: paymentData.amount.toFixed(2), 
           },
         },
       ],
