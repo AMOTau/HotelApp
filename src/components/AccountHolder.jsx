@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from "react-router-dom";
-import { setBookingDetails } from '../redux/bookingSlice'; // Adjust the path as necessary
+import { setBookingDetails } from '../redux/bookingSlice';
 import { useAuth } from '../context/authContext';
 import "./accountHolder.css";
 import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js';
+import { getFirestore, doc, updateDoc, setDoc } from "firebase/firestore";
 
 export default function AccountHolder() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { checkInDate, checkOutDate, visitors, suite, nights, totalPrice, pricePerNight } = useSelector((state) => state.booking);
   const { currentUser } = useAuth();
+  const db = getFirestore();
 
   const [localCheckInDate, setLocalCheckInDate] = useState(checkInDate);
   const [localCheckOutDate, setLocalCheckOutDate] = useState(checkOutDate);
@@ -40,7 +42,7 @@ export default function AccountHolder() {
     navigate("/suitesEdit");
   };
 
-  const handleFinish = () => {
+  const handleFinish = async () => {
     dispatch(setBookingDetails({
       checkInDate: localCheckInDate,
       checkOutDate: localCheckOutDate,
@@ -50,6 +52,36 @@ export default function AccountHolder() {
       totalPrice,
       pricePerNight,
     }));
+
+    if (currentUser) {
+      try {
+        const userDoc = doc(db, "users", currentUser.uid);
+        await updateDoc(userDoc, {
+          names: name,
+        });
+
+        const bookingDoc = doc(db, "bookings", currentUser.uid);
+        await setDoc(bookingDoc, {
+          userId: currentUser.uid,
+          email: currentUser.email,
+          suite,
+          checkInDate: localCheckInDate,
+          checkOutDate: localCheckOutDate,
+          visitors: localVisitors,
+          totalPrice,
+        });
+
+        const suiteDoc = doc(db, "suites", suite);
+        await updateDoc(suiteDoc, {
+          available: false,
+        });
+
+        alert("Booking completed successfully.");
+      } catch (error) {
+        console.error("Error completing booking: ", error);
+        alert("Failed to complete booking.");
+      }
+    }
   };
 
   useEffect(() => {

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from 'react-redux';
 import { setBookingDetails } from '../redux/bookingSlice';
 import CustomModal from './Modal'; // Import the modal component
+import NavBar from './NavBar'; // Import the NavBar component
 import "./bookingDetails.css";
 
 export default function BookingDetails() {
@@ -34,12 +35,18 @@ export default function BookingDetails() {
   }, [room, nights]);
 
   const handleCheckInChange = (e) => {
-    setCheckInDate(e.target.value);
-  };
+    const selectedDate = e.target.value;
+    setCheckInDate(selectedDate);
 
-  const handleCheckOutChange = (e) => {
-    setCheckOutDate(e.target.value);
-  };
+    if (checkOutDate && new Date(checkOutDate) < new Date(selectedDate)) {
+        setCheckOutDate('');
+    }
+};
+
+const handleCheckOutChange = (e) => {
+    const selectedDate = e.target.value;
+    setCheckOutDate(selectedDate);
+};
 
   if (!room) {
     return <div>No room selected</div>;
@@ -54,10 +61,14 @@ export default function BookingDetails() {
       nights,
       totalPrice,
     }));
-    setIsModalOpen(true); // Open the modal
+    setIsModalOpen(true);
   };
 
+  const today = new Date().toISOString().split('T')[0];
+
   return (
+    <div>
+      <NavBar /> 
     <div className="bookingDetailsContainer">
       <img src={room.main_image} alt={room.name} />
 
@@ -78,9 +89,9 @@ export default function BookingDetails() {
         </p>
         <div className="form">
           <label>Check-in:</label>
-          <input type="date" value={checkInDate} onChange={handleCheckInChange} /><br/><br/>
+          <input type="date" value={checkInDate} onChange={handleCheckInChange} min={today} /><br/><br/>
           <label>Check-out:</label>
-          <input type="date" value={checkOutDate} onChange={handleCheckOutChange} /><br/><br/>
+          <input type="date" value={checkOutDate} onChange={handleCheckOutChange} min={checkInDate} /><br/><br/>
           <label>Nights:</label>
           <input type="number" value={nights} readOnly /><br/><br/>
           <label>Occupants:</label>
@@ -96,6 +107,7 @@ export default function BookingDetails() {
         isOpen={isModalOpen}
         onRequestClose={() => setIsModalOpen(false)}
       />
+    </div>
     </div>
   );
 }

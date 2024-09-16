@@ -7,11 +7,14 @@ import "./suitesEdit.css";
 import { IoStarSharp } from "react-icons/io5";
 import { Link } from 'react-router-dom';
 import logo from "../assets/logo.png";
+import NavBar from './NavBar';
 
 export default function SuitesEdit() {
   return (
+    <div>
+      <NavBar/>
     <div className="suitesContainer">
-      <img src={logo} className="logo" alt="Logo" />
+      
       <h1>Our Luxurious Suites</h1>
       <p className='paragraph'>
         Whether you're here for a romantic getaway, a family vacation, or a business trip, each suite is crafted to provide an unparalleled experience of luxury and relaxation.
@@ -70,6 +73,7 @@ export default function SuitesEdit() {
           </Link>
         </div>
       </div>
+    </div>
     </div>
   );
 }

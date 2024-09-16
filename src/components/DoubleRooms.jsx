@@ -4,8 +4,9 @@ import { getDocs, collection } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
 import "./superiorRooms.css";
 
-export default function   DoubleRooms() {
+export default function DoubleRooms() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
 
   async function fetchDataFromFireStore() {
@@ -29,11 +30,26 @@ export default function   DoubleRooms() {
     navigate('/signIn', { state: { room } });
   };
 
+  const handleSearch = (event) => {
+    setSearchQuery(event.target.value);
+  };
+
+  const filteredRooms = userDoubleRooms.filter((room) =>
+    room.description.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div className="superior_rooms_container">
       <h1>Double Suites</h1>
+      <input
+        type="text"
+        placeholder="Search rooms..."
+        value={searchQuery}
+        onChange={handleSearch}
+        className="search-bar"
+      />
       <div>
-        {userDoubleRooms.map((double_room, index) => (
+        {filteredRooms.map((double_room, index) => (
           <div key={double_room.id} className={`superior${index + 1}`}>
             <button disabled={!double_room.available} onClick={() => handleReserve(double_room)}>Reserve</button>
             <div className="image">
