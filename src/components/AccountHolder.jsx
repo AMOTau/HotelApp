@@ -6,6 +6,7 @@ import { useAuth } from '../context/authContext';
 import './accountHolder.css';
 import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js';
 import { getFirestore, doc, updateDoc, setDoc } from 'firebase/firestore';
+import emailjs from "emailjs-com";
 
 export default function AccountHolder() {
   const navigate = useNavigate();
@@ -67,12 +68,28 @@ export default function AccountHolder() {
           checkOutDate: localCheckOutDate,
           visitors: localVisitors,
           totalPrice,
+          availableUntil: localCheckOutDate
         });
 
-        const suiteDoc = doc(db, "suites", suite);
-        await updateDoc(suiteDoc, { available: false });
+        // const suiteDoc = doc(db, "suites", suite);
+        // await updateDoc(suiteDoc, { available: false });
+        emailjs.send('service_in5a5gp', 'template_rkuenic', {
+          to_name: name,
+          to_email: currentUser.email,
+          suite: suite,
+          check_in_date: localCheckInDate,
+          check_out_date: localCheckOutDate,
+          total_price: paymentData.amount.toFixed(2),
+        }, 'rd9UFS_NAzBYEnbp2')
+        .then(response => {
+          console.log('Email sent successfully:', response);
+          alert('Booking completed successfully. A confirmation email has been sent.');
+        })
+        .catch(error => {
+          console.error('Error sending email:', error);
+          alert('Failed to complete booking.');
+        });
 
-        alert("Booking completed successfully.");
       } catch (error) {
         console.error("Error completing booking: ", error);
         alert("Failed to complete booking.");
@@ -104,9 +121,20 @@ export default function AccountHolder() {
     }).catch(error => console.error('Create order error:', error));
   };
 
-  const onApprove = (data, actions) => {
-    return actions.order.capture().then((details) => {
-      alert("Transaction completed.");
+  const onApprove = async (data, actions) => {
+    return actions.order.capture().then(async (details) => {
+      try {
+        // Update the booking document to reflect the room's availability
+        const bookingDoc = doc(db, "bookings", currentUser.uid);
+        await updateDoc(bookingDoc, {
+          availableUntil: localCheckOutDate // Mark room unavailable until checkout date
+        });
+
+        alert("Transaction completed successfully.");
+      } catch (error) {
+        console.error('Error updating booking document:', error);
+        alert("Failed to update booking document.");
+      }
     }).catch(error => console.error('Capture order error:', error));
   };
 
