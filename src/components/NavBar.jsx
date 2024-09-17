@@ -55,6 +55,9 @@ export default function NavBar() {
                                 <Link to="/favorites" className="dropdown-item">
                                     Favorites
                                 </Link>
+                                <Link to="/editProfile" className="dropdown-item">
+                                    Edit Profile
+                                </Link>
                                 <span className="dropdown-item" onClick={handleSignOut}>
                                     Sign Out
                                 </span>

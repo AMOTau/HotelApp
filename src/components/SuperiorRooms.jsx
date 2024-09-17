@@ -117,11 +117,11 @@ export default function SuperiorRooms() {
               </div>
               <div className="suitesss">
                 <h2>{double_room.name}</h2>
-                <ul>
+                {/* <ul> */}
                   {double_room.description.split("\n").map((line, index) => (
-                    <li key={index}>{line}</li>
+                    <p key={index}>{line}</p>
                   ))}
-                </ul>
+                {/* </ul> */}
 
                 <div className="text-wrapper">
                   <p className="price">

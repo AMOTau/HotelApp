@@ -122,11 +122,11 @@ export default function SingleRooms() {
             </div>
             <div className="suitesss">
               <h2>{double_room.name}</h2>
-              <ul>
+              {/* <ul> */}
                 {double_room.description.split('\n').map((line, index) => (
-                  <li key={index}>{line}</li>
+                  <p key={index}>{line}</p>
                 ))}
-              </ul>
+              {/* </ul> */}
               <p className="price">
                 R{double_room.price}
                 <br />
