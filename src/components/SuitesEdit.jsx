@@ -12,7 +12,7 @@ import NavBar from './NavBar';
 export default function SuitesEdit() {
   return (
     <div>
-      <NavBar/>
+      {/* <NavBar/> */}
     <div className="suitesContainer">
       
       <h1>Our Luxurious Suites</h1>

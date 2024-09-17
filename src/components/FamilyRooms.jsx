@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaRegHeart, FaHeart } from 'react-icons/fa';
-import { getDocs, collection } from 'firebase/firestore';
-import { auth, db } from '../firebase/firebase';  
-import { addFavoriteSuite, getFavorites } from '../firebase/auth'; 
+import { collection, doc, onSnapshot, updateDoc } from 'firebase/firestore';
+import { auth, db } from '../firebase/firebase'; 
+import { addFavoriteSuite, getFavorites } from '../firebase/auth';
 import './superiorRooms.css';
+import NavBar from './NavBar';
 
-export default function SuperiorRooms() {
+export default function FamilyRooms() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentUser, setCurrentUser] = useState(null);
@@ -14,10 +15,9 @@ export default function SuperiorRooms() {
   const navigate = useNavigate();
 
   useEffect(() => {
-        const unsubscribe = auth.onAuthStateChanged((user) => {
+    const unsubscribe = auth.onAuthStateChanged((user) => {
       setCurrentUser(user);
       if (user) {
-
         loadFavorites(user.uid);
       }
     });
@@ -25,18 +25,6 @@ export default function SuperiorRooms() {
     return () => unsubscribe();
   }, []);
 
-  async function fetchDataFromFireStore() {
-    try {
-      const querySnapshot = await getDocs(collection(db, "family"));
-      const data = [];
-      querySnapshot.forEach((doc) => {
-        data.push({ id: doc.id, ...doc.data() });
-      });
-      return data;
-    } catch (error) {
-      console.error('Error fetching data:', error);
-    }
-  }
 
   async function loadFavorites(userId) {
     try {
@@ -47,33 +35,48 @@ export default function SuperiorRooms() {
     }
   }
 
+ 
+  useEffect(() => {
+    const unsubscribe = onSnapshot(collection(db, "family"), (snapshot) => {
+      const roomsData = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      setUserDoubleRooms(roomsData);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+
   async function handleFavorite(roomId) {
     if (currentUser) {
       try {
         await addFavoriteSuite(currentUser.uid, roomId);
-
         setFavorites([...favorites, roomId]);
       } catch (error) {
         console.error('Error adding favorite:', error);
       }
     } else {
-      navigate('/signIn'); 
+      navigate('/signIn');
     }
   }
 
-  useEffect(() => {
-    async function fetchData() {
-      const data = await fetchDataFromFireStore();
-      setUserDoubleRooms(data);
-    }
-    fetchData();
-  }, []);
-
-  const handleReserve = (room) => {
+  const handleReserve = async (room) => {
     if (!currentUser) {
       navigate('/signIn', { state: { room } });
     } else {
+
       navigate('/bookingDetails', { state: { room } });
+
+      try {
+        const roomRef = doc(db, 'family', room.id);
+        await updateDoc(roomRef, {
+          available: false
+        });
+      } catch (error) {
+        console.error('Error updating room availability:', error);
+      }
     }
   };
 
@@ -86,6 +89,8 @@ export default function SuperiorRooms() {
   );
 
   return (
+    <div>
+      <NavBar/>
     <div className="superior_rooms_container">
       <h1>Family Suites</h1>
       <input
@@ -98,10 +103,20 @@ export default function SuperiorRooms() {
       <div>
         {filteredRooms.map((double_room, index) => (
           <div key={double_room.id} className={`family${index + 1}`}>
-            <button disabled={!double_room.available} onClick={() => handleReserve(double_room)}>Reserve</button>
+          
+            <button
+              disabled={!double_room.available}
+              onClick={() => handleReserve(double_room)}
+            >
+              Reserve
+            </button>
             <div className="image">
               <span onClick={() => handleFavorite(double_room.id)}>
-                {favorites.includes(double_room.id) ? <FaHeart color="pink" /> : <FaRegHeart />}
+                {favorites.includes(double_room.id) ? (
+                  <FaHeart color="pink" />
+                ) : (
+                  <FaRegHeart />
+                )}
               </span>
               <img src={double_room.main_image} alt={double_room.name} />
             </div>
@@ -117,11 +132,14 @@ export default function SuperiorRooms() {
                 <br />
                 <span className="perNight">per night</span>
               </p>
-              <p className="available">{double_room.available ? "Available" : "Unavailable"}</p>
+              <p className="available">
+                {double_room.available ? "Available" : "Unavailable"}
+              </p>
             </div>
           </div>
         ))}
       </div>
+    </div>
     </div>
   );
 }

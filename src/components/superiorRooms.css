@@ -41,7 +41,7 @@
     margin-top: 5px;
   }
   
-  .superior1, .superior2, .superior3 {
+  .superior1, .superior2, .superior3, .double1, .double2, .double3, .family1, .family2, .family3, .single1, .single2, .single3 {
     background-color: rgb(31, 31, 31);
     margin-bottom: 25px;
     padding: 1%;
@@ -61,8 +61,7 @@
     width: 70%;
     padding-left: 20px;
   }
-  
-  /* Media Queries for Responsiveness */
+
   @media (max-width: 1200px) {
     .price {
       font-size: 1.3rem;

@@ -25,6 +25,7 @@ import DoubleEdit from "./components/DoubleEdit";
 import AccountHolder from "./components/AccountHolder";
 import BookingHistory from "./components/BookingHistory";
 import Favorites from "./components/Favorites";
+import ReviewsList from "./components/ReviewsList";
 import { AuthProvider } from "./context/authContext";
 import ProtectedRoute from "./context/authContext/ProtectedRoute";
 
@@ -44,11 +45,33 @@ function App() {
           <Route path="/singleRooms" element={<SingleRooms />} />
           <Route path="/doubleRooms" element={<DoubleRooms />} />
           <Route path="/familyRooms" element={<FamilyRooms />} />
-          <Route path="/bookingDetails" element={<BookingDetails />} />
+          <Route
+            path="/bookingDetails"
+            element={
+              <ProtectedRoute>
+                <BookingDetails />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/termsAndConditions" element={<TermsAndConditions />} />
-          <Route path="/policy" element={<Policy />}/>
-          <Route path="/bookingHistory" element={<BookingHistory />}/>
-          <Route path="/favorites" element={<Favorites />}/>
+          <Route path="/policy" element={<Policy />} />
+          <Route
+            path="/bookingHistory"
+            element={
+              <ProtectedRoute>
+                <BookingHistory />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/favorites"
+            element={
+              <ProtectedRoute>
+                <Favorites />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/reviewsList" element={<ReviewsList />} />
           <Route
             path="/suitesEdit"
             element={
@@ -63,7 +86,8 @@ function App() {
               <ProtectedRoute>
                 <SuperiorEdit />
               </ProtectedRoute>
-            }/>
+            }
+          />
           <Route
             path="/singleEdit"
             element={
@@ -88,7 +112,14 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="/accountHolder" element={<AccountHolder />}/>
+          <Route
+            path="/accountHolder"
+            element={
+              <ProtectedRoute>
+                <AccountHolder />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

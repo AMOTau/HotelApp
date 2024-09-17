@@ -14,6 +14,8 @@ export default function SignUp() {
   const [errorMessage, setErrorMessage] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
   const navigate = useNavigate();
 
   const validatePassword = (password) => {
@@ -57,31 +59,33 @@ export default function SignUp() {
       setConfirmPasswordError("");
     }
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+  
     setErrorMessage("");
-
+    setIsLoading(true); 
+  
     if (password !== confirmPassword) {
       setErrorMessage("Passwords do not match.");
+      setIsLoading(false); 
       return;
     }
-
+  
     const passwordError = validatePassword(password);
     if (passwordError) {
       setErrorMessage(passwordError);
+      setIsLoading(false); 
       return;
     }
-
+  
     if (!isRegistering) {
       setIsRegistering(true);
       try {
         await doCreateUserWithEmailAndPassword(email, password, names);
-
+  
         const dbRef = collection(db, "Users");
         const added = await addDoc(dbRef, { Names: names, Email: email });
-
+  
         if (added) {
           navigate("/signIn");
         } else {
@@ -104,13 +108,16 @@ export default function SignUp() {
         }
       } finally {
         setIsRegistering(false);
+        setIsLoading(false); 
       }
     }
   };
+  
 
   return (
     <div className="signUpContainer">
       <h1>Sign Up</h1>
+      {isLoading && <div className="loadingSpinner"></div>} 
       <input
         type="text"
         placeholder="Names"
@@ -150,7 +157,7 @@ export default function SignUp() {
       <br />
       <br />
       <br />
-      <button onClick={handleSubmit} className="signUpButton">
+      <button onClick={handleSubmit} className="signUpButton" disabled={isLoading}>
         Sign-Up
       </button>
       <br />
@@ -160,4 +167,5 @@ export default function SignUp() {
       </p>
     </div>
   );
+  
 }

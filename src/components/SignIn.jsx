@@ -73,7 +73,7 @@ export default function SignIn() {
 
   return (
     <div className="signInContainer">
-      <img src={logo} className="logo" alt="Logo" />
+      {/* <img src={logo} className="logo" alt="Logo" /> */}
       <h1>Sign In</h1>
       <input
         type="text"

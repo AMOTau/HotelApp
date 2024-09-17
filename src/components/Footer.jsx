@@ -30,6 +30,9 @@ export default function Footer() {
           <p>
             <a href="/contact">Contact</a>
           </p>
+          <p>
+            <a href="/reviewsList">Reviews</a>
+          </p>
         </div>
         <div>
           <h3>Legal</h3>

@@ -46,6 +46,9 @@ export default function LandingPage() {
         <div>
           <Link to="/contact"><p className="nav-p">Contact</p></Link>
         </div>
+        <div>
+          <Link to="/signIn"><p className="nav-p">Sign In</p></Link>
+        </div>
       </div>
       <h1>The Bliss Hotel</h1>
       <p className="slogan">Where Comfort Meets Elegance</p>
