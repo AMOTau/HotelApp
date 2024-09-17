@@ -1,10 +1,9 @@
 import React from 'react';
 import Modal from 'react-modal';
-import AccountHolder from './AccountHolder'; // Adjust the path as necessary
+import AccountHolder from './AccountHolder';
 import "./modal.css";
 
-Modal.setAppElement('#root'); // Set the root element for accessibility
-
+Modal.setAppElement('#root'); 
 export default function CustomModal({ isOpen, onRequestClose }) {
   return (
     <Modal

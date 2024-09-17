@@ -22,7 +22,7 @@ export default function ReviewForm({ bookingId, onReviewSubmit, onClose }) {
         onReviewSubmit({ rating, review });
       }
       if (onClose) {
-        onClose(); // Call onClose to hide the form
+        onClose();
       }
     } catch (error) {
       console.error("Error adding review: ", error);
@@ -31,7 +31,7 @@ export default function ReviewForm({ bookingId, onReviewSubmit, onClose }) {
 
   const handleCancel = () => {
     if (onClose) {
-      onClose(); // Call onClose to hide the form
+      onClose();
     }
   };
 

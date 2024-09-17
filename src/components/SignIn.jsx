@@ -54,13 +54,12 @@ export default function SignIn() {
         console.log("Attempting to sign in...");
         await doSignInWithEmailAndPassword(email, password);
         
-        // Check if a room was passed via location.state
         if (room) {
           console.log("Sign-in successful, navigating to bookingDetails...");
-          navigate("/bookingDetails", { state: { room } });  // Go straight to bookingDetails
+          navigate("/bookingDetails", { state: { room } });  
         } else {
           console.log("Sign-in successful, navigating to suites...");
-          navigate("/suites");  // Go to suites if no room was selected before
+          navigate("/suites");
         }
       } catch (error) {
         console.error("Sign-in error:", error);

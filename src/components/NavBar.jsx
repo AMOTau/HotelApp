@@ -7,10 +7,10 @@ import logo from '../assets/logo.png';
 
 export default function NavBar() {
     const navigate = useNavigate();
-    const { currentUser } = useAuth();  // Access currentUser from context
+    const { currentUser } = useAuth();  
     const [dropdownVisible, setDropdownVisible] = useState(false);
 
-    console.log("Current user:", currentUser);  // Add logging to check user data
+    console.log("Current user:", currentUser);  
 
     const handleSignOut = async () => {
         try {
@@ -43,7 +43,7 @@ export default function NavBar() {
                         </Link>
                     </li>
                     <li className="nav-item">
-                        {/* Display current user's name or 'Guest' if not logged in */}
+                        
                         <span className="nav-links" onClick={toggleDropdown}>
                             {currentUser ? currentUser.names : "Guest"}
                         </span>

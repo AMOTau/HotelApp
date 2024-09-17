@@ -4,7 +4,7 @@ import { getDocs, collection } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
 import "./doubleEdit.css";
 import { useDispatch, useSelector } from 'react-redux';
-import { setBookingDetails } from '../redux/bookingSlice'; // Adjust the path as necessary
+import { setBookingDetails } from '../redux/bookingSlice'; 
 import NavBar from "./NavBar";
 
 export default function DoubleEdit() {

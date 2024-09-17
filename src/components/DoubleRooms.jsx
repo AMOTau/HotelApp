@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaRegHeart, FaHeart } from 'react-icons/fa';
 import { getDocs, collection } from 'firebase/firestore';
-import { auth, db } from '../firebase/firebase';  // Ensure correct import
-import { addFavoriteSuite, getFavorites } from '../firebase/auth';  // Import the necessary functions
+import { auth, db } from '../firebase/firebase';  
+import { addFavoriteSuite, getFavorites } from '../firebase/auth';  
 import './superiorRooms.css';
 
 export default function SuperiorRooms() {
@@ -14,16 +14,16 @@ export default function SuperiorRooms() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Authentication state listener
+
     const unsubscribe = auth.onAuthStateChanged((user) => {
       setCurrentUser(user);
       if (user) {
-        // Load favorites for the current user
+
         loadFavorites(user.uid);
       }
     });
 
-    // Cleanup listener on component unmount
+
     return () => unsubscribe();
   }, []);
 
@@ -53,13 +53,13 @@ export default function SuperiorRooms() {
     if (currentUser) {
       try {
         await addFavoriteSuite(currentUser.uid, roomId);
-        // Update local state
+
         setFavorites([...favorites, roomId]);
       } catch (error) {
         console.error('Error adding favorite:', error);
       }
     } else {
-      navigate('/signIn');  // Redirect to sign-in if not logged in
+      navigate('/signIn');  
     }
   }
 

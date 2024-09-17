@@ -21,7 +21,7 @@ export default function Favorites() {
       const favoriteIds = userDoc.data().favorites || [];
       setFavorites(favoriteIds);
 
-      // Fetch rooms from all suite types
+
       const roomTypes = ["superior", "double", "family", "single"];
       const rooms = await Promise.all(
         roomTypes.map(async (type) => {
@@ -33,7 +33,7 @@ export default function Favorites() {
         })
       );
 
-      // Flatten the array of rooms
+
       const allRooms = rooms.flat();
       setFavoriteRooms(allRooms);
     }

@@ -12,18 +12,18 @@ export default function AccountHolder() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { checkInDate, checkOutDate, visitors, suite, nights, totalPrice, pricePerNight } = useSelector((state) => state.booking);
-  const { currentUser, loading } = useAuth(); // Use loading state from authContext
+  const { currentUser, loading } = useAuth(); 
   const db = getFirestore();
 
   const [localCheckInDate, setLocalCheckInDate] = useState(checkInDate);
   const [localCheckOutDate, setLocalCheckOutDate] = useState(checkOutDate);
   const [localVisitors, setLocalVisitors] = useState(visitors);
-  const [name, setName] = useState(currentUser?.names || ""); // Initialize with currentUser
+  const [name, setName] = useState(currentUser?.names || ""); 
   const [paymentData, setPaymentData] = useState({ amount: totalPrice || 0 });
 
   useEffect(() => {
     if (currentUser) {
-      setName(currentUser.names || ""); // Ensure name updates if currentUser changes
+      setName(currentUser.names || ""); 
     }
   }, [currentUser]);
 
@@ -53,12 +53,12 @@ export default function AccountHolder() {
       totalPrice,
       pricePerNight,
     }));
-
+  
     if (currentUser) {
       try {
         const userDoc = doc(db, "users", currentUser.uid);
         await updateDoc(userDoc, { names: name });
-
+  
         const bookingDoc = doc(db, "bookings", currentUser.uid);
         await setDoc(bookingDoc, {
           userId: currentUser.uid,
@@ -68,11 +68,10 @@ export default function AccountHolder() {
           checkOutDate: localCheckOutDate,
           visitors: localVisitors,
           totalPrice,
-          availableUntil: localCheckOutDate
+          availableUntil: localCheckOutDate,  
+          availabilityStatus: false 
         });
 
-        // const suiteDoc = doc(db, "suites", suite);
-        // await updateDoc(suiteDoc, { available: false });
         emailjs.send('service_in5a5gp', 'template_rkuenic', {
           to_name: name,
           to_email: currentUser.email,
@@ -124,10 +123,11 @@ export default function AccountHolder() {
   const onApprove = async (data, actions) => {
     return actions.order.capture().then(async (details) => {
       try {
-        // Update the booking document to reflect the room's availability
+        
         const bookingDoc = doc(db, "bookings", currentUser.uid);
         await updateDoc(bookingDoc, {
-          availableUntil: localCheckOutDate // Mark room unavailable until checkout date
+          availableUntil: localCheckOutDate,
+          availabilityStatus: false
         });
 
         alert("Transaction completed successfully.");
@@ -139,11 +139,11 @@ export default function AccountHolder() {
   };
 
   if (loading) {
-    return <p>Loading...</p>; // Display a loading message while fetching user data
+    return <p>Loading...</p>; 
   }
 
   if (!currentUser) {
-    return <p>Please log in to view this page.</p>; // Prompt to log in if user is not logged in
+    return <p>Please log in to view this page.</p>; 
   }
 
   return (

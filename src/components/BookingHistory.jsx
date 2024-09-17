@@ -7,7 +7,7 @@ import {
   where,
   getDocs,
 } from "firebase/firestore";
-import ReviewForm from "./ReviewForm"; // Import the ReviewForm component
+import ReviewForm from "./ReviewForm"; 
 import "./bookingHistory.css";
 
 export default function BookingHistory() {
@@ -61,7 +61,7 @@ export default function BookingHistory() {
   };
 
   const handleCloseForm = () => {
-    setSelectedBookingId(null); // Close the review form by setting selectedBookingId to null
+    setSelectedBookingId(null); 
   };
 
   return (
