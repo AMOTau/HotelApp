@@ -35,7 +35,6 @@ export default function LandingPage() {
   return (
     <div className="landingPageContainer">
       <img src={landingPic} className="lImage" />
-      <img src={logo} className="logo" />
       <div className="nav">
         <div>
           <Link to="/suites"><p className="nav-p">Suites</p></Link>
