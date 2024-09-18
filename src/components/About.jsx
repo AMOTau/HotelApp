@@ -1,11 +1,13 @@
 import "./about.css";
 import logo from "../assets/logo.png";
+import { IoArrowBackSharp } from "react-icons/io5";
+import { Link } from "react-router-dom";
 
 export default function About() {
   return (
+    <div>
+      <Link to="/" className="back_arrow"><IoArrowBackSharp /></Link> 
     <div className="aboutContainer">
-      <img src={logo} className="logo" alt="Bliss Hotel Logo" />
-
       <h1>About Us</h1>
       <p>
         Welcome to Bliss Hotel, where luxury meets comfort in the heart of Pretoria. At Bliss, we are dedicated to providing an exceptional hospitality experience that combines elegance, convenience, and personalized service.
@@ -40,6 +42,7 @@ export default function About() {
       <p>
         Experience the epitome of luxury and comfort at Bliss Hotel. Whether you’re here for a relaxing getaway or a productive business trip, we promise to make your stay truly blissful.
       </p>
+    </div>
     </div>
   );
 }

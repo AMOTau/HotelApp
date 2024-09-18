@@ -47,8 +47,8 @@ function App() {
           <Route path="/singleRooms" element={<SingleRooms />} />
           <Route path="/doubleRooms" element={<DoubleRooms />} />
           <Route path="/familyRooms" element={<FamilyRooms />} />
-          <Route path="/editProfile" element={<EditProfile />} />
-          <Route path="/successfulPayment" element={<SuccessfulPayment />} />
+          <Route path="/editProfile" element={<ProtectedRoute><EditProfile /></ProtectedRoute>} />
+          <Route path="/successfulPayment" element={<ProtectedRoute><SuccessfulPayment /></ProtectedRoute>} />
           <Route
             path="/bookingDetails"
             element={

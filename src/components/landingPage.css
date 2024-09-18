@@ -40,6 +40,11 @@
   display: flex;
 }
 
+.landingPageContainer  select, input {
+  width: 10vw;
+  height: 5vh;
+}
+
 .landingPageContainer .nav-p {
   justify-content: space-around;
   padding: 20px;

@@ -18,7 +18,7 @@ export default function Contact() {
 
   return (
     <div className="contactContainer">
-      <img src={logo} className="logo" />
+  
 
       <div className="contactDetails">
         <h2>Contact Us</h2>

@@ -134,6 +134,8 @@ export default function AccountHolder() {
         });
 
         alert("Transaction completed successfully.");
+        navigate("/successfulPayment"); // Navigate to SuccessfulPayment page
+
       } catch (error) {
         console.error('Error updating booking document:', error);
         alert("Failed to update booking document.");
@@ -153,11 +155,6 @@ export default function AccountHolder() {
     <div className="accountHolderContainer">
       <h1>Account Holder Information</h1>
       <p><b>Names:</b>{name}</p>
-      {/* <input
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      /> */}
       <p><b>Suite:</b> {suite} <CiEdit onClick={handleEditSuites} className='edit_icon'>Edit</CiEdit></p>
       <p><b>Occupants:</b> {localVisitors}</p>
       <p><b>Check-in: </b>{localCheckInDate}</p>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setCheckInDate, setCheckOutDate, setVisitors, setSuite } from '../redux/bookingSlice';
 import { useNavigate } from 'react-router-dom';
@@ -20,6 +20,14 @@ export default function LandingPage() {
     'Double suite': 'doubleRooms',
     'Family suite': 'familyRooms'
   };
+
+  const today = new Date().toISOString().split('T')[0];
+
+  useEffect(() => {
+    if (checkInDate && checkOutDate && new Date(checkOutDate) < new Date(checkInDate)) {
+      dispatch(setCheckOutDate(''));
+    }
+  }, [checkInDate, checkOutDate, dispatch]);
 
   const handleCheckRooms = () => {
     if (suite) {
@@ -62,19 +70,33 @@ export default function LandingPage() {
       <div className="box">
         <div className="innerBox">
           <label>Check in:</label>
-          <input type="date" value={checkInDate} onChange={(e) => dispatch(setCheckInDate(e.target.value))} />
+          <input 
+            type="date" 
+            value={checkInDate} 
+            onChange={(e) => dispatch(setCheckInDate(e.target.value))} 
+            min={today}
+          />
         </div>
         <div className="innerBox">
           <label>Check out:</label>
-          <input type="date" value={checkOutDate} onChange={(e) => dispatch(setCheckOutDate(e.target.value))} />
+          <input 
+            type="date" 
+            value={checkOutDate} 
+            onChange={(e) => dispatch(setCheckOutDate(e.target.value))} 
+            min={checkInDate || today}
+          />
         </div>
         <div className="innerBox">
           <label>Visitors:</label>
-          <input type="number" value={visitors} onChange={(e) => dispatch(setVisitors(e.target.value))} />
+          <input 
+            type="number" 
+            value={visitors} 
+            onChange={(e) => dispatch(setVisitors(e.target.value))} 
+          />
         </div>
         <div className="innerBox">
           <label>Suites:</label>
-          <select name="suites" value={suite} onChange={(e) => dispatch(setSuite(e.target.value))}>
+          <select name="suites" value={suite} onChange={(e) => dispatch(setSuite(e.target.value))} required>
             <option value="" hidden>--Select--</option>
             <option value="Superior suite">Superior suite</option>
             <option value="Single suite">Single suite</option>
