@@ -32,14 +32,14 @@ export default function NavBar() {
                     <img src={logo} alt="Logo" className="logo" />
                 </Link>
                 <ul className="nav-menu">
-                    <li className="nav-item">
+                    {/* <li className="nav-item">
                         <Link to="/about" className="nav-links">
                             About
                         </Link>
-                    </li>
+                    </li> */}
                     <li className="nav-item">
                         <Link to="/contact" className="nav-links">
-                            Contact
+                            Contact Us
                         </Link>
                     </li>
                     <li className="nav-item">

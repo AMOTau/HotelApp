@@ -1,137 +1,163 @@
 .bookingDetailsContainer {
-    color: white;
-    padding: 2%;
-    padding-top: 3.5%;
-    border: 1px solid white;
-    width: 60vw;
-    margin: 6% auto;
-    /* min-height: 60vh; */
-    height: auto;
-    padding-bottom: 5%;
-    display: flex;
+  color: white;
+  padding: 2%;
+  padding-top: 3.5%;
+  border: 1px solid white;
+  width: 60vw;
+  margin: 6% auto;
+  height: auto;
+  padding-bottom: 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bookingDetailsContent {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.bookingDetailsContent img {
+  width: 50%;
+  height: auto;
+  max-width: 500px;
+  max-height: 400px;
+  margin-right: 20px;
+}
+
+.bookingDetails {
+  width: 50%;
+  margin-top: -3%;
+}
+
+.bookingDetails h1 {
+  color: gold;
+  margin-bottom: 10px;
+}
+
+.bookingDetails h3 {
+  color: gold;
+}
+
+.bookingDetails ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.bookingDetails ul li {
+  margin-bottom: 10px;
+}
+
+.price2 .perNight, .price2 .total {
+  font-size: 1.3rem;
+}
+
+.form {
+  margin-top: 20px;
+  display: flex;
+  position: relative;
+  right: 35%;
+  flex-direction: column;
+  width: 30%;
+}
+
+.form label {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.form input {
+  height: 30px;
+  margin-bottom: 15px;
+  padding: 5px;
+  font-size: 1rem;
+}
+
+.bookingBottom {
+  text-align: center;
+  position: relative;
+  left: 30%;
+  top: 50%;
+}
+
+.bookingBottom button {
+  background-color: gold;
+  border: none;
+  height: 30px;
+  width: 120px;
+  cursor: pointer;
+}
+
+.bookingBottom button:hover {
+  background-color: darkgoldenrod;
+}
+
+@media (max-width: 768px) {
+  .bookingDetailsContainer {
+    width: 90vw;
+    padding: 5%;
+  }
+
+  .bookingDetailsContent {
     flex-direction: column;
     align-items: center;
   }
-  
-  .bookingDetailsContainer img {
+
+  .bookingDetailsContent img {
     width: 100%;
-    height: auto;
-    max-width: 600px;
-    max-height: 300px;
-    margin-bottom: 20px;
+    max-height: 200px;
+    margin-right: 0;
   }
-  
-  .bookingDetailsContainer h1 {
-    color: gold;
-    text-align: center;
-  }
-  
+
   .bookingDetails {
     width: 100%;
-    max-width: 600px;
-    text-align: left;
-  }
-  
-  .bookingDetails h3 {
-    color: gold;
-  }
-  
-  .bookingDetails ul {
-    list-style-type: none;
-    padding: 0;
-  }
-  
-  .bookingDetails ul li {
-    margin-bottom: 10px;
-  }
-  
-  .price2 .perNight, .price2 .total {
-    font-size: 1.3rem;
-  }
-  
-  .form {
-    margin-top: 20px;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .form label {
-    font-size: 1.2rem;
-    margin-bottom: 5px;
-  }
-  
-  .form input {
-    height: 30px;
-    margin-bottom: 15px;
-    padding: 5px;
-    font-size: 1rem;
-  }
-  
-  .bookingBottom {
-    margin-top: 20px;
     text-align: center;
   }
-  
-  .bookingBottom button {
-    background-color: gold;
-    border: none;
-    height: 30px;
-    width: 100px;
-    cursor: pointer;
+
+  .form label {
+    font-size: 1rem;
   }
-  
-  /* Media Queries for Responsiveness */
-  @media (max-width: 768px) {
-    .bookingDetailsContainer {
-      width: 90vw;
-      padding: 5%;
-    }
-  
-    .bookingDetailsContainer img {
-      max-width: 100%;
-      max-height: 200px;
-    }
-  
-    .bookingDetails {
-      width: 100%;
-    }
-  
-    .form label {
-      font-size: 1rem;
-    }
-  
-    .form input {
-      height: 25px;
-      font-size: 0.9rem;
-    }
-  
-    .price2 .perNight, .price2 .total {
-      font-size: 1.1rem;
-    }
+
+  .form input {
+    height: 25px;
+    font-size: 0.9rem;
   }
-  
-  @media (max-width: 480px) {
-    .bookingDetailsContainer {
-      width: 100vw;
-      padding: 5%;
-    }
-  
-    .bookingDetailsContainer img {
-      max-width: 100%;
-      max-height: 150px;
-    }
-  
-    .form label {
-      font-size: 0.9rem;
-    }
-  
-    .form input {
-      height: 20px;
-      font-size: 0.8rem;
-    }
-  
-    .price2 .perNight, .price2 .total {
-      font-size: 1rem;
-    }
+
+  .price2 .perNight, .price2 .total {
+    font-size: 1.1rem;
   }
-  
+}
+
+@media (max-width: 480px) {
+  .bookingDetailsContainer {
+    width: 100vw;
+    padding: 5%;
+  }
+
+  .bookingDetailsContent {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bookingDetailsContent img {
+    width: 100%;
+    max-height: 150px;
+    margin-right: 0;
+  }
+
+  .form label {
+    font-size: 0.9rem;
+  }
+
+  .form input {
+    height: 20px;
+    font-size: 0.8rem;
+  }
+
+  .price2 .perNight, .price2 .total {
+    font-size: 1rem;
+  }
+}

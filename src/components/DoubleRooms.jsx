@@ -114,7 +114,7 @@ export default function DoubleRooms() {
               <span onClick={() => handleFavorite(double_room.id)}>
                 {favorites.includes(double_room.id) ? (
                   <FaHeart color="pink" />
-                ) : (
+                ) : (  
                   <FaRegHeart />
                 )}
               </span>

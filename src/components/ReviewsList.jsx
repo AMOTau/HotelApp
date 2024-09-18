@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { getFirestore, collection, getDocs } from "firebase/firestore";
+import { getFirestore, collection, getDocs, doc, getDoc } from "firebase/firestore"; // Ensure doc is imported correctly
 import { useNavigate } from 'react-router-dom'; 
 import "./reviewsList.css";
 
@@ -13,7 +13,28 @@ export default function ReviewsList() {
       try {
         const reviewsCollection = collection(db, "reviews");
         const reviewsSnapshot = await getDocs(reviewsCollection);
-        const reviewsList = reviewsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        
+        const reviewsList = await Promise.all(reviewsSnapshot.docs.map(async (reviewDoc) => {
+          const reviewData = reviewDoc.data();
+
+          console.log("Booking ID: ", reviewData.bookingId);
+
+          let suite = "Suite information not available";
+          if (reviewData.bookingId) {
+            try {
+              const bookingDocRef = doc(db, "bookings", reviewData.bookingId);
+              const bookingDoc = await getDoc(bookingDocRef);
+              if (bookingDoc.exists()) {
+                suite= bookingDoc.data().suite || "Suite information not available";
+              }
+            } catch (error) {
+              console.error("Error fetching booking: ", error);
+            }
+          }
+          
+          return { id: reviewDoc.id, suite, ...reviewData };
+        }));
+        
         setReviews(reviewsList);
       } catch (error) {
         console.error("Error fetching reviews: ", error);
@@ -34,7 +55,6 @@ export default function ReviewsList() {
     
     return stars;
   };
-  
 
   const handleBack = () => {
     navigate('/');

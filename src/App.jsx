@@ -27,6 +27,7 @@ import BookingHistory from "./components/BookingHistory";
 import Favorites from "./components/Favorites";
 import ReviewsList from "./components/ReviewsList";
 import EditProfile from "./components/EditProfile";
+import SuccessfulPayment from "./components/SuccessfulPayment";
 import { AuthProvider } from "./context/authContext";
 import ProtectedRoute from "./context/authContext/ProtectedRoute";
 
@@ -47,6 +48,7 @@ function App() {
           <Route path="/doubleRooms" element={<DoubleRooms />} />
           <Route path="/familyRooms" element={<FamilyRooms />} />
           <Route path="/editProfile" element={<EditProfile />} />
+          <Route path="/successfulPayment" element={<SuccessfulPayment />} />
           <Route
             path="/bookingDetails"
             element={

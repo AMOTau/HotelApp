@@ -1,13 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/authContext";
-import {
-  getFirestore,
-  collection,
-  query,
-  where,
-  getDocs,
-} from "firebase/firestore";
-import ReviewForm from "./ReviewForm"; 
+import { getFirestore, collection, query, where, getDocs } from "firebase/firestore";
+import ReviewForm from "./ReviewForm";
 import "./bookingHistory.css";
 
 export default function BookingHistory() {
@@ -19,28 +13,32 @@ export default function BookingHistory() {
   useEffect(() => {
     const fetchBookings = async () => {
       if (currentUser) {
-        const bookingsCollection = collection(db, "bookings");
-        const q = query(
-          bookingsCollection,
-          where("userId", "==", currentUser.uid)
-        );
-        const querySnapshot = await getDocs(q);
-        const userBookings = await Promise.all(
-          querySnapshot.docs.map(async (doc) => {
-            const bookingData = doc.data();
-            const reviewsCollection = collection(db, "reviews");
-            const reviewsQuery = query(
-              reviewsCollection,
-              where("bookingId", "==", doc.id)
-            );
-            const reviewsSnapshot = await getDocs(reviewsQuery);
-            const reviews = reviewsSnapshot.docs.map((reviewDoc) =>
-              reviewDoc.data()
-            );
-            return { ...bookingData, reviews, id: doc.id };
-          })
-        );
-        setBookings(userBookings);
+        try {
+          const bookingsCollection = collection(db, "bookings");
+          const q = query(
+            bookingsCollection,
+            where("userId", "==", currentUser.uid)
+          );
+          const querySnapshot = await getDocs(q);
+          const userBookings = await Promise.all(
+            querySnapshot.docs.map(async (doc) => {
+              const bookingData = doc.data();
+              const reviewsCollection = collection(db, "reviews");
+              const reviewsQuery = query(
+                reviewsCollection,
+                where("bookingId", "==", doc.id)
+              );
+              const reviewsSnapshot = await getDocs(reviewsQuery);
+              const reviews = reviewsSnapshot.docs.map((reviewDoc) =>
+                reviewDoc.data()
+              );
+              return { ...bookingData, reviews, id: doc.id };
+            })
+          );
+          setBookings(userBookings);
+        } catch (error) {
+          console.error("Error fetching bookings:", error);
+        }
       }
     };
 
@@ -61,15 +59,15 @@ export default function BookingHistory() {
   };
 
   const handleCloseForm = () => {
-    setSelectedBookingId(null); 
+    setSelectedBookingId(null);
   };
 
   return (
     <div className="bookingHistoryContainer">
       <h1>Booking History</h1>
       {bookings.length > 0 ? (
-        bookings.map((booking, index) => (
-          <div key={index} className="bookingCard">
+        bookings.map((booking) => (
+          <div key={booking.id} className="bookingCard">
             <p>Suite: {booking.suite}</p>
             <p>Check-in: {booking.checkInDate}</p>
             <p>Check-out: {booking.checkOutDate}</p>
@@ -99,14 +97,13 @@ export default function BookingHistory() {
                 <p>No reviews available.</p>
               )}
 
-              {selectedBookingId === booking.id && (
+              {selectedBookingId === booking.id ? (
                 <ReviewForm
                   bookingId={booking.id}
                   onReviewSubmit={handleReviewSubmit}
                   onClose={handleCloseForm}
                 />
-              )}
-              {selectedBookingId !== booking.id && (
+              ) : (
                 <button onClick={() => setSelectedBookingId(booking.id)}>
                   Leave a Review
                 </button>

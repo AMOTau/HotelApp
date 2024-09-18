@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/authContext';
 import { getFirestore, doc, updateDoc } from 'firebase/firestore';
-import './editProfile.css'; // Import the CSS file
+import './editProfile.css'; 
 
 export default function EditProfile() {
   const { currentUser } = useAuth();
@@ -24,7 +24,7 @@ export default function EditProfile() {
       navigate('/bookingDetails', { state: { room } });
     } catch (error) {
       console.error("Error updating profile: ", error);
-      alert("Failed to update profile.");
+      
     }
   };
 

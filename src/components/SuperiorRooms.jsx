@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
-import { collection, doc, onSnapshot, updateDoc } from "firebase/firestore";
+import { collection, doc, onSnapshot, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
 import { auth, db } from "../firebase/firebase";
 import { addFavoriteSuite, getFavorites } from "../firebase/auth";
 import "./superiorRooms.css";
@@ -49,10 +49,24 @@ export default function SuperiorRooms() {
   async function handleFavorite(roomId) {
     if (currentUser) {
       try {
-        await addFavoriteSuite(currentUser.uid, roomId);
-        setFavorites([...favorites, roomId]);
+        const isFavorite = favorites.includes(roomId);
+        const userRef = doc(db, "users", currentUser.uid);
+
+        if (isFavorite) {
+          // Remove from favorites
+          await updateDoc(userRef, {
+            favorites: arrayRemove(roomId),
+          });
+          setFavorites(favorites.filter(id => id !== roomId));
+        } else {
+          // Add to favorites
+          await updateDoc(userRef, {
+            favorites: arrayUnion(roomId),
+          });
+          setFavorites([...favorites, roomId]);
+        }
       } catch (error) {
-        console.error("Error adding favorite:", error);
+        console.error("Error updating favorites:", error);
       }
     } else {
       navigate("/signIn");
@@ -99,12 +113,6 @@ export default function SuperiorRooms() {
         <div>
           {filteredRooms.map((double_room, index) => (
             <div key={double_room.id} className={`superior${index + 1}`}>
-              {/* <button
-                disabled={!double_room.available}
-                onClick={() => handleReserve(double_room)}
-              >
-                Reserve
-              </button> */}
               <div className="image">
                 <span onClick={() => handleFavorite(double_room.id)}>
                   {favorites.includes(double_room.id) ? (
@@ -117,11 +125,9 @@ export default function SuperiorRooms() {
               </div>
               <div className="suitesss">
                 <h2>{double_room.name}</h2>
-                {/* <ul> */}
-                  {double_room.description.split("\n").map((line, index) => (
-                    <p key={index}>{line}</p>
-                  ))}
-                {/* </ul> */}
+                {double_room.description.split("\n").map((line, index) => (
+                  <p key={index}>{line}</p>
+                ))}
 
                 <div className="text-wrapper">
                   <p className="price">

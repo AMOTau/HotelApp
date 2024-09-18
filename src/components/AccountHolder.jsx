@@ -7,6 +7,8 @@ import './accountHolder.css';
 import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js';
 import { getFirestore, doc, updateDoc, setDoc } from 'firebase/firestore';
 import emailjs from "emailjs-com";
+import { Link } from 'react-router-dom';
+import { CiEdit } from "react-icons/ci";
 
 export default function AccountHolder() {
   const navigate = useNavigate();
@@ -20,6 +22,7 @@ export default function AccountHolder() {
   const [localVisitors, setLocalVisitors] = useState(visitors);
   const [name, setName] = useState(currentUser?.names || ""); 
   const [paymentData, setPaymentData] = useState({ amount: totalPrice || 0 });
+  const [termsAccepted, setTermsAccepted] = useState(false); // State for checkbox
 
   useEffect(() => {
     if (currentUser) {
@@ -149,23 +152,37 @@ export default function AccountHolder() {
   return (
     <div className="accountHolderContainer">
       <h1>Account Holder Information</h1>
-      <label>Names:</label>
-      <input
+      <p><b>Names:</b>{name}</p>
+      {/* <input
         type="text"
         value={name}
         onChange={(e) => setName(e.target.value)}
-      />
-      <p>Suite: {suite} <button onClick={handleEditSuites}>Edit</button></p>
-      <p>Occupants: {localVisitors}</p>
-      <p>Check-in: {localCheckInDate}</p>
-      <p>Check-out: {localCheckOutDate}</p>
-      <p>Nights: {nights}</p>
-      <p>Total Price: R {paymentData.amount.toFixed(2)}</p>
-      <button onClick={handleFinish}>Finish</button>
-      <PayPalScriptProvider options={initialOptions}>
-        <PayPalButtons createOrder={(data, actions) => createOrder(data, actions)}
-          onApprove={(data, actions) => onApprove(data, actions)}/>
-      </PayPalScriptProvider>
+      /> */}
+      <p><b>Suite:</b> {suite} <CiEdit onClick={handleEditSuites} className='edit_icon'>Edit</CiEdit></p>
+      <p><b>Occupants:</b> {localVisitors}</p>
+      <p><b>Check-in: </b>{localCheckInDate}</p>
+      <p><b>Check-out:</b> {localCheckOutDate}</p>
+      <p><b>Nights:</b> {nights}</p>
+      <p><b>Total Price:</b> R {paymentData.amount.toFixed(2)}</p>
+      
+      <div className="termsAndConditions">
+        <input
+          type="checkbox"
+          id="terms"
+          checked={termsAccepted}
+          onChange={(e) => setTermsAccepted(e.target.checked)}
+        />
+        <label htmlFor="terms"> I agree to the <Link to="/termsAndConditions">Terms and Conditions</Link></label>
+      </div>
+      
+      <button onClick={handleFinish} disabled={!termsAccepted}>Finish</button>
+      
+      {termsAccepted && (
+        <PayPalScriptProvider options={initialOptions}>
+          <PayPalButtons createOrder={(data, actions) => createOrder(data, actions)}
+            onApprove={(data, actions) => onApprove(data, actions)} />
+        </PayPalScriptProvider>
+      )}
     </div>
   );
 }
