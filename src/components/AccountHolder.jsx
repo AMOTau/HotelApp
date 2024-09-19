@@ -22,7 +22,7 @@ export default function AccountHolder() {
   const [localVisitors, setLocalVisitors] = useState(visitors);
   const [name, setName] = useState(currentUser?.names || ""); 
   const [paymentData, setPaymentData] = useState({ amount: totalPrice || 0 });
-  const [termsAccepted, setTermsAccepted] = useState(false); // State for checkbox
+  const [termsAccepted, setTermsAccepted] = useState(false); 
 
   useEffect(() => {
     if (currentUser) {
@@ -85,16 +85,14 @@ export default function AccountHolder() {
         }, 'rd9UFS_NAzBYEnbp2')
         .then(response => {
           console.log('Email sent successfully:', response);
-          alert('Booking completed successfully. A confirmation email has been sent.');
         })
         .catch(error => {
           console.error('Error sending email:', error);
-          alert('Failed to complete booking.');
+
         });
 
       } catch (error) {
         console.error("Error completing booking: ", error);
-        alert("Failed to complete booking.");
       }
     }
   };
@@ -133,12 +131,11 @@ export default function AccountHolder() {
           availabilityStatus: false
         });
 
-        alert("Transaction completed successfully.");
-        navigate("/successfulPayment"); // Navigate to SuccessfulPayment page
+
+        navigate("/successfulPayment"); 
 
       } catch (error) {
         console.error('Error updating booking document:', error);
-        alert("Failed to update booking document.");
       }
     }).catch(error => console.error('Capture order error:', error));
   };

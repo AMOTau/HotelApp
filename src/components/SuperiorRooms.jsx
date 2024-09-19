@@ -53,13 +53,11 @@ export default function SuperiorRooms() {
         const userRef = doc(db, "users", currentUser.uid);
 
         if (isFavorite) {
-          // Remove from favorites
           await updateDoc(userRef, {
             favorites: arrayRemove(roomId),
           });
           setFavorites(favorites.filter(id => id !== roomId));
         } else {
-          // Add to favorites
           await updateDoc(userRef, {
             favorites: arrayUnion(roomId),
           });

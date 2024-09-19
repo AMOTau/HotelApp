@@ -13,14 +13,14 @@
     margin-bottom: 20px;
   }
   
-  .rooms {
+  .suiteses {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
   }
   
-  .room {
+  .sui {
     background-color: rgb(58, 58, 58);
     flex: 1 1 300px;
     margin: 10px;
@@ -44,8 +44,7 @@
     font-size: 2rem;
     margin-top: 5px;
   }
-  
-  /* Media Queries for Responsiveness */
+
   @media (max-width: 1200px) {
     .roomText {
       font-size: 1.3rem;

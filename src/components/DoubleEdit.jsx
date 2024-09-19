@@ -55,7 +55,6 @@ export default function DoubleEdit() {
 
   return (
     <div>
-      {/* <NavBar/> */}
       <div className="double_rooms_container">
         <h1>Double Suites</h1>
         <input

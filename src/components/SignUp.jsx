@@ -88,9 +88,7 @@ export default function SignUp() {
   
         if (added) {
           navigate("/signIn");
-        } else {
-          alert("Could not store user details.");
-        }
+        } 
       } catch (error) {
         switch (error.code) {
           case "auth/email-already-in-use":

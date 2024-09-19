@@ -17,8 +17,6 @@ export default function ReviewsList() {
         const reviewsList = await Promise.all(reviewsSnapshot.docs.map(async (reviewDoc) => {
           const reviewData = reviewDoc.data();
 
-          console.log("Booking ID: ", reviewData.bookingId);
-
           let suite = "Suite information not available";
           if (reviewData.bookingId) {
             try {
@@ -70,7 +68,6 @@ export default function ReviewsList() {
         <ul>
           {reviews.map((review) => (
             <li key={review.id}>
-              <p><strong>Suite:</strong> {review.suiteName}</p>
               <p><strong>Rating:</strong> <span className="stars">{renderStars(review.rating)}</span></p>
               <p><strong>Review:</strong> {review.review}</p>
               <p><small><strong>Submitted on:</strong> 

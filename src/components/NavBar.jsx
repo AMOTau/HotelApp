@@ -10,8 +10,6 @@ export default function NavBar() {
     const { currentUser } = useAuth();  
     const [dropdownVisible, setDropdownVisible] = useState(false);
 
-    console.log("Current user:", currentUser);  
-
     const handleSignOut = async () => {
         try {
             await doSignOut();
@@ -32,11 +30,7 @@ export default function NavBar() {
                     <img src={logo} alt="Logo" className="logo" />
                 </Link>
                 <ul className="nav-menu">
-                    {/* <li className="nav-item">
-                        <Link to="/about" className="nav-links">
-                            About
-                        </Link>
-                    </li> */}
+                    
                     <li className="nav-item">
                         <Link to="/contact" className="nav-links">
                             Contact Us

@@ -7,7 +7,7 @@ export default function SuccessfulPayment() {
   const navigate = useNavigate();
 
   const handleDone = () => {
-    navigate('/'); 
+    navigate('/suites'); 
   };
 
   return (

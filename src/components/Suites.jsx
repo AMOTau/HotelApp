@@ -14,13 +14,12 @@ export default function Suites() {
     <div>
       <NavBar/>
     <div className="suitesContainer">
-      {/* <img src={logo} className="logo" alt="Hotel Logo" /> */}
       <h1>Our Luxurious Suites</h1>
       <p className='paragraph'>
         Whether you're here for a romantic getaway, a family vacation, or a business trip, each suite is crafted to provide an unparalleled experience of luxury and relaxation.
       </p>
-      <div className="rooms">
-        <div className="room deluxe">
+      <div className="suiteses">
+        <div className="sui deluxe">
           <Link to="/familyRooms">
             <img src={family_room} className="images" alt="Deluxe Family Room" />
           </Link>
@@ -33,7 +32,7 @@ export default function Suites() {
             <IoStarSharp />
           </div>
         </div>
-        <div className="room double">
+        <div className="sui double">
           <Link to="/doubleRooms">
             <img src={double_suite} className="images" alt="Double Suite Room" />
           </Link>
@@ -46,7 +45,7 @@ export default function Suites() {
             <IoStarSharp />
           </div>
         </div>
-        <div className="room single">
+        <div className="sui single">
           <Link to="/superiorRooms">
             <img src={superior_suite} className="images" alt="Single Room" />
           </Link>
@@ -59,7 +58,7 @@ export default function Suites() {
             <IoStarSharp />
           </div>
         </div>
-        <div className="room superior">
+        <div className="sui superior">
           <Link to="/singleRooms">
             <img src={single_suite} className="images" alt="Superior Room" />
           </Link>

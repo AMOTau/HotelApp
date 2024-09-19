@@ -40,9 +40,8 @@
   display: flex;
 }
 
-.landingPageContainer  select, input {
-  width: 10vw;
-  height: 5vh;
+.landingPageContainer  select {
+  width: 8vw;
 }
 
 .landingPageContainer .nav-p {
@@ -70,6 +69,7 @@
   border-bottom: 0;
   border-left: 0;
   border-right: 0;
+  height: 100px;
 }
 
 .innerBox {
