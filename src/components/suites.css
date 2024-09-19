@@ -1,0 +1,77 @@
+.suitesContainer {
+    padding: 3%;
+  }
+  
+  .suitesContainer h1 {
+    color: gold;
+    text-align: center;
+  }
+  
+  .suitesContainer .paragraph {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .suiteses {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  
+  .sui {
+    background-color: rgb(58, 58, 58);
+    flex: 1 1 300px;
+    margin: 10px;
+    position: relative;
+    text-align: center;
+  }
+  
+  .images {
+    width: 100%;
+    height: auto;
+  }
+  
+  .roomText {
+    color: white;
+    font-size: 1.5rem;
+    margin-top: 10px;
+  }
+  
+  .stars {
+    color: gold;
+    font-size: 2rem;
+    margin-top: 5px;
+  }
+
+  @media (max-width: 1200px) {
+    .roomText {
+      font-size: 1.3rem;
+    }
+  
+    .stars {
+      font-size: 1.8rem;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .roomText {
+      font-size: 1.2rem;
+    }
+  
+    .stars {
+      font-size: 1.6rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .roomText {
+      font-size: 1rem;
+    }
+  
+    .stars {
+      font-size: 1.4rem;
+    }
+  }
+  

@@ -1,0 +1,78 @@
+.accountHolderContainer {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    font-family: 'Arial', sans-serif;
+}
+
+.accountHolderContainer .edit_icon{
+    font-size: 1.5rem;
+    color: goldenrod;
+    cursor: pointer;
+}
+
+.accountHolderContainer h1 {
+    font-size: 32px;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.accountHolderContainer input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.accountHolderContainer p {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #333;
+}
+
+.accountHolderContainer button {
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: gold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 20px;
+}
+
+.accountHolderContainer button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.accountHolderContainer button:hover:not(:disabled) {
+    background-color: gold;
+}
+
+.termsAndConditions {
+    margin: 20px 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.termsAndConditions input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.termsAndConditions a {
+    color: gold;
+    text-decoration: none;
+}
+
+.termsAndConditions a:hover {
+    text-decoration: underline;
+}
