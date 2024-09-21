@@ -144,7 +144,6 @@ export default function LandingPage() {
         <div className="why_us_div">
         
           <div>
-            <img src={why_us} className="why_us_image" />
           </div>
           <div className="cardies">
             <div className="cardie">
