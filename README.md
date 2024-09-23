@@ -4,20 +4,21 @@
 
 ## Features
 
-### User Authentication: Sign up, sign in, and sign out functionalities.
-### Suite Browsing: View different suite types including Superior, Double, Family, and Single suites.
-### Favorites: Add suites to your favorites and view them on the Favorites page.
-### Booking: Reserve suites based on availability.
-### Responsive Design: Ensures a good user experience across different devices.
+#### User Authentication: Sign up, sign in, and sign out functionalities.
+#### Suite Browsing: View different suite types including Superior, Double, Family, and Single suites.
+#### Favorites: Add suites to your favorites and view them on the Favorites page.
+#### Booking: Reserve suites based on availability.
+#### Responsive Design: Ensures a good user experience across different devices.
 
 ## Technologies Used 
 
-### React.js: Frontend framework for building the user interface.
-### Firebase: Authentication and Firestore for user management and data storage.
-### Firestore: NoSQL database used to store suite and user data.
-### FireCMS: Admin panel,  where the admin can create, delete and update rooms, and also manage reservations.
-### CSS: Styling the application with custom styles.
-### React Router: For routing and navigation between different pages.
+#### React.js: Frontend framework for building the user interface.
+#### Firebase: Authentication and Firestore for user management and data storage.
+#### Firestore: NoSQL database used to store suite and user data.
+#### FireCMS: Admin panel,  where the admin can create, delete and update rooms, and also manage reservations.
+#### CSS: Styling the application with custom styles.
+#### React Router: For routing and navigation between different pages.
+#### PayPal: Used PayPal as my payment gateway.
 
 ## Setup and Installation
 ### Clone the Repository 
