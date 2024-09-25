@@ -19,6 +19,8 @@
 #### CSS: Styling the application with custom styles.
 #### React Router: For routing and navigation between different pages.
 #### PayPal: Used PayPal as my payment gateway.
+#### Figma Desktop-Design: https://www.figma.com/design/2BDzuOLxafkVuysbWoi7Xi/Untitled?node-id=0-1&t=Ajn8zqYDynmnbLi0-1
+#### Figma Mobile- Design: https://www.figma.com/design/XK5FGIcuTgMxH5eeGSKdKa/Untitled?t=lq6EGGOb2rMml5Dz-1
 
 ## Setup and Installation
 ### Clone the Repository 
