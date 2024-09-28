@@ -68,7 +68,7 @@
 }
 
 .superior1, .superior2, .superior3, .double1, .double2, .double3, .family1, .family2, .family3, .single1, .single2, .single3 {
-  background-color: rgb(31, 31, 31);
+  background-color: #012f24;
   margin-bottom: 25px;
   padding: 1%;
   min-height: 20vh;

@@ -1,6 +1,6 @@
 .footerContainer {
-  background-color: black;
-  color: white;
+  background-color: white;
+  color: black;
   padding: 20px 0;
   text-align: center;
 }
@@ -25,7 +25,7 @@
 }
 
 .footerBottom a {
-  color: white;
+  color: black;
   text-decoration: none;
 }
 
