@@ -23,7 +23,7 @@ export default function ForgotPassword() {
 
     return (
         <div className="forgotContainer">
-            <img src={logo} className="logo" />
+            
             <h1>Forgot Password</h1>
             <form onSubmit={handleReset}>
                 <input

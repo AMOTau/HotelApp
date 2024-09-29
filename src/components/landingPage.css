@@ -69,7 +69,7 @@
   top: 82%;
   color: white;
   border-top: 5px solid gold;
-  background-color: rgba(0, 0, 0, 0.8);
+  background-color:  #012f24;
   width: 90vw;
   margin-left: 4%;
   height: 80px;
@@ -88,7 +88,7 @@
   color: white;
   text-align: center;
   padding: 20px;
-  background-color: rgba(0, 0, 0, 0.8);
+  background-color: white;
 }
 
 .landingPageContainer .why_us h2 {
@@ -99,14 +99,14 @@
 .landingPageContainer button {
   background-color: gold;
   border: none;
-  position: relative;
-  left: 80%;
   height: 40px;
-  top: 40px;
   cursor: pointer;
   padding: 0 20px;
   font-size: 1rem;
   transition: background-color 0.3s;
+  position: absolute;
+  right: 43%;
+  top: 95%;
 }
 
 .landingPageContainer button:hover {
@@ -135,7 +135,7 @@
 }
 
 .landingPageContainer .cardie {
-  background-color: black;
+  background-color:  #012f24;
   padding: 20px;
   color: white;
   text-align: center;
@@ -147,7 +147,7 @@
 
 .landingPageContainer .cardie:hover {
   transform: scale(1.05);
-  background-color: #333;
+  background-color: #0a6e35;
 }
 
 @media (max-width: 1200px) {
@@ -167,6 +167,25 @@
   .landingPageContainer .box {
     width: 95vw;
     margin-left: 2.5%;
+  }
+
+  .landingPageContainer button {
+    right: 40%;
+    top: 90%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .landingPageContainer button {
+    right: 35%;
+    top: 93%;
+  }
+}
+
+@media (max-width: 992px) {
+  .landingPageContainer button {
+    right: 35%;
+    top: 85%;
   }
 }
 
@@ -194,8 +213,15 @@
   }
 
   .landingPageContainer button {
-    right: 5%;
-    top: 60%;
+    right: 30%;
+    top: 95%;
+  }
+}
+
+@media (max-width: 576px) {
+  .landingPageContainer button {
+    right: 25%;
+    top: 75%;
   }
 }
 
@@ -225,5 +251,93 @@
   .landingPageContainer button {
     right: 4%;
     top: 61%;
+  }
+}
+
+@media (max-width: 425px) {
+  .landingPageContainer h1 {
+    font-size: 1.8rem;
+    right: 18%;
+  }
+
+  .landingPageContainer .slogan {
+    right: 23%;
+  }
+
+  .landingPageContainer .stars {
+    right: 26%;
+  }
+
+  .landingPageContainer .box {
+    width: 100vw;
+    margin-left: 0;
+    
+  }
+
+  .landingPageContainer .innerBox {
+    padding-right: 15px;
+  }
+
+  .landingPageContainer button {
+    right: 3%;
+    top: 60%;
+  }
+}
+
+@media (max-width: 375px) {
+  .landingPageContainer h1 {
+    font-size: 1.6rem;
+    right: 16%;
+  }
+
+  .landingPageContainer .slogan {
+    right: 21%;
+  }
+
+  .landingPageContainer .stars {
+    right: 24%;
+  }
+
+  .landingPageContainer .box {
+    width: 100vw;
+    margin-left: 0;
+  }
+
+  .landingPageContainer .innerBox {
+    padding-right: 10px;
+  }
+
+  .landingPageContainer button {
+    right: 2%;
+    top: 59%;
+  }
+}
+
+@media (max-width: 320px) {
+  .landingPageContainer h1 {
+    font-size: 1.4rem;
+    right: 14%;
+  }
+
+  .landingPageContainer .slogan {
+    right: 19%;
+  }
+
+  .landingPageContainer .stars {
+    right: 22%;
+  }
+
+  .landingPageContainer .box {
+    width: 100vw;
+    margin-left: 0;
+  }
+
+  .landingPageContainer .innerBox {
+    padding-right: 5px;
+  }
+
+  .landingPageContainer button {
+    right: 1%;
+    top: 58%;
   }
 }

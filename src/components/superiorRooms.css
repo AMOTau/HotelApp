@@ -20,7 +20,7 @@
   cursor: pointer;
   position: absolute;
   top: 70%;
-  right: 30px;
+  right: 0px;
   margin-top: 15px;
 }
 
@@ -62,13 +62,13 @@
 .available {
   color: gold;
   text-align: right;
-  margin-left: 63%; 
+  margin-left: 62%; 
   position: absolute;
-  top: 0%;
+  top:3%;
 }
 
 .superior1, .superior2, .superior3, .double1, .double2, .double3, .family1, .family2, .family3, .single1, .single2, .single3 {
-  background-color: rgb(31, 31, 31);
+  background-color: #012f24;
   margin-bottom: 25px;
   padding: 1%;
   min-height: 20vh;

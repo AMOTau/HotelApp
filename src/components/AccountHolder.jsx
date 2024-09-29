@@ -46,57 +46,6 @@ export default function AccountHolder() {
     navigate("/suitesEdit");
   };
 
-  const handleFinish = async () => {
-    dispatch(setBookingDetails({
-      checkInDate: localCheckInDate,
-      checkOutDate: localCheckOutDate,
-      visitors: localVisitors,
-      suite,
-      nights,
-      totalPrice,
-      pricePerNight,
-    }));
-  
-    if (currentUser) {
-      try {
-        const userDoc = doc(db, "users", currentUser.uid);
-        await updateDoc(userDoc, { names: name });
-  
-        const bookingDoc = doc(db, "bookings", currentUser.uid);
-        await setDoc(bookingDoc, {
-          userId: currentUser.uid,
-          email: currentUser.email,
-          suite,
-          checkInDate: localCheckInDate,
-          checkOutDate: localCheckOutDate,
-          visitors: localVisitors,
-          totalPrice,
-          availableUntil: localCheckOutDate,  
-          availabilityStatus: false 
-        });
-
-        emailjs.send('service_in5a5gp', 'template_rkuenic', {
-          to_name: name,
-          to_email: currentUser.email,
-          suite: suite,
-          check_in_date: localCheckInDate,
-          check_out_date: localCheckOutDate,
-          total_price: paymentData.amount.toFixed(2),
-        }, 'rd9UFS_NAzBYEnbp2')
-        .then(response => {
-          console.log('Email sent successfully:', response);
-        })
-        .catch(error => {
-          console.error('Error sending email:', error);
-
-        });
-
-      } catch (error) {
-        console.error("Error completing booking: ", error);
-      }
-    }
-  };
-
   useEffect(() => {
     const calculatedTotalPrice = totalPrice || (pricePerNight * nights);
     setPaymentData({ amount: calculatedTotalPrice });
@@ -124,18 +73,54 @@ export default function AccountHolder() {
   const onApprove = async (data, actions) => {
     return actions.order.capture().then(async (details) => {
       try {
+        // Merge handleFinish functionality here
+        dispatch(setBookingDetails({
+          checkInDate: localCheckInDate,
+          checkOutDate: localCheckOutDate,
+          visitors: localVisitors,
+          suite,
+          nights,
+          totalPrice,
+          pricePerNight,
+        }));
         
-        const bookingDoc = doc(db, "bookings", currentUser.uid);
-        await updateDoc(bookingDoc, {
-          availableUntil: localCheckOutDate,
-          availabilityStatus: false
-        });
+        if (currentUser) {
+          const userDoc = doc(db, "users", currentUser.uid);
+          await updateDoc(userDoc, { names: name });
 
+          const bookingDoc = doc(db, "bookings", currentUser.uid);
+          await setDoc(bookingDoc, {
+            userId: currentUser.uid,
+            email: currentUser.email,
+            suite,
+            checkInDate: localCheckInDate,
+            checkOutDate: localCheckOutDate,
+            visitors: localVisitors,
+            totalPrice,
+            availableUntil: localCheckOutDate,  
+            availabilityStatus: false 
+          });
+
+          emailjs.send('service_in5a5gp', 'template_rkuenic', {
+            to_name: name,
+            to_email: currentUser.email,
+            suite: suite,
+            check_in_date: localCheckInDate,
+            check_out_date: localCheckOutDate,
+            total_price: paymentData.amount.toFixed(2),
+          }, 'rd9UFS_NAzBYEnbp2')
+          .then(response => {
+            console.log('Email sent successfully:', response);
+          })
+          .catch(error => {
+            console.error('Error sending email:', error);
+          });
+        }
 
         navigate("/successfulPayment"); 
 
       } catch (error) {
-        console.error('Error updating booking document:', error);
+        console.error('Error completing booking: ', error);
       }
     }).catch(error => console.error('Capture order error:', error));
   };
@@ -168,8 +153,6 @@ export default function AccountHolder() {
         />
         <label htmlFor="terms"> I agree to the <Link to="/termsAndConditions">Terms and Conditions</Link></label>
       </div>
-      
-      <button onClick={handleFinish} disabled={!termsAccepted}>Finish</button>
       
       {termsAccepted && (
         <PayPalScriptProvider options={initialOptions}>

@@ -1,9 +1,14 @@
-body{
+
+* {
     margin: 0;
-    background-color: black;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
 }
 
-button{
+button {
     cursor: pointer;
 }

@@ -17,7 +17,7 @@
   }
   
   .room {
-    background-color: rgb(31, 31, 31);
+    background-color: #012f24;
     padding: 1rem;
     border-radius: 8px;
     width: calc(50% - 2rem);
