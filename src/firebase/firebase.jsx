@@ -3,7 +3,7 @@ import { getAuth } from "firebase/auth";
 import { getFirestore , doc, getDoc } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_APP_API_KEY,
+  apiKey: "AIzaSyBReN7Zkwf-hb-4-F9ALBdlJjRQQrQ4Iaw",
   authDomain: "hotel-app-16a2f.firebaseapp.com",
   projectId: "hotel-app-16a2f",
   storageBucket: "hotel-app-16a2f.appspot.com",

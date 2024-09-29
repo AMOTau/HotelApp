@@ -137,7 +137,7 @@ export default function LandingPage() {
           </select>
         </div>
       </div>
-      <button onClick={handleCheckRooms}>Check Rooms</button>
+      <button onClick={handleCheckRooms}>Check Availability</button>
 
       <div className="why_us">
       <h2>Why us?</h2>
