@@ -1,343 +1,149 @@
-.landingPageContainer .lImage {
-  width: 100vw;
-  height: 85vh;
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #fff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links.open {
+  display: block;
+}
+
+.hamburger {
+  display: none;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.landing-pic-container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex; 
+  align-items: center; 
+}
+
+.landing-pic-container::before {
+  content: ""; /* Create a pseudo-element */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* Adjust opacity (0.5 for 50% dark) */
+  z-index: 1; /* Ensure it sits above the image */
+}
+
+.landing-pic-container h1 {
+  font-size: 3em;
+  top: 20%; /* Adjust top position */
+}
+
+.landing-pic-container h1,
+.landing-pic-container .slogan,
+.landing-pic-container .stars {
+  position: absolute; 
+  left: 5%; /* Align to the left */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Shadow for visibility */
+  z-index: 2;
+}
+
+
+.lImage {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-.landingPageContainer .logo {
-  position: absolute;
-  left: 0;
-  height: 100px;
-}
-
-.landingPageContainer h1 {
-  position: absolute;
-  top: 10%;
-  right: 40%;
-  color: gold;
-  font-size: 4rem;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.landingPageContainer .slogan,
-.landingPageContainer .stars {
-  position: absolute;
-  color: gold;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-.landingPageContainer .slogan {
-  top: 23%;
-  right: 45%;
-  font-size: 1.5rem;
-}
-
-.landingPageContainer .stars {
-  top: 33%;
-  right: 48%;
-  font-size: 2rem;
-}
-
-.landingPageContainer .nav {
-  position: absolute;
-  top: 0;
-  right: 5%;
+.slogan {
+  font-size: 2em;
+  top: 30%;
   color: white;
-  display: flex;
-  gap: 20px;
 }
 
-.landingPageContainer select {
-  width: 8vw;
-  padding: 5px;
+.stars {
+  top: 35%;
+  color: gold;
 }
 
-.landingPageContainer .nav-p {
+.box {
+  position: absolute; 
+  top: 20%; 
+  right: 5%; 
+  background: rgba(214, 212, 212, 0.9);
   padding: 20px;
-  color: white;
-  text-decoration: underline;
-  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  width: 25vw;
+  z-index: 2;
 }
 
-.landingPageContainer .nav-p:hover {
-  color: gold;
+.box h2{
+  text-align: center;
 }
 
-.landingPageContainer .box {
-  position: absolute;
-  display: flex;
-  top: 82%;
-  color: white;
-  border-top: 5px solid gold;
-  background-color:  #012f24;
-  width: 90vw;
-  margin-left: 4%;
-  height: 80px;
-  align-items: center;
-  justify-content: space-around;
+.innerBox {
+  margin-bottom: 15px;
 }
 
-.landingPageContainer .innerBox {
-  padding: 10px;
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
 }
 
-.landingPageContainer .why_us {
-  position: absolute;
-  top: 100%;
+input,
+select {
   width: 100%;
+  padding: 10px;
+  border-bottom: 1px solid #302f2f;
+  font-size: 1em;
+  background-color:rgba(196, 192, 192, 0.9) ;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+button {
+  background-color: rgb(214, 60, 85);
   color: white;
-  text-align: center;
-  padding: 20px;
-  background-color: white;
-}
-
-.landingPageContainer .why_us h2 {
-  color: gold;
-  margin-bottom: 20px;
-}
-
-.landingPageContainer button {
-  background-color: gold;
+  padding: 10px;
   border: none;
-  height: 40px;
+  border-radius: 5px;
   cursor: pointer;
-  padding: 0 20px;
-  font-size: 1rem;
-  transition: background-color 0.3s;
-  position: absolute;
-  right: 43%;
-  top: 95%;
-}
-
-.landingPageContainer button:hover {
-  background-color: darkgoldenrod;
-}
-
-.landingPageContainer .why_us_div {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 20px;
-  flex-wrap: wrap;
-}
-
-.landingPageContainer .landing_icon {
-  font-size: 2rem;
-  margin-right: 10px;
-}
-
-.landingPageContainer .cardies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  justify-content: center;
-}
-
-.landingPageContainer .cardie {
-  background-color:  #012f24;
-  padding: 20px;
-  color: white;
-  text-align: center;
-  transition: transform 0.3s, background-color 0.3s;
-  border: 1px solid #FFD700;
-  border-radius: 10px;
-  width: 250px;
-}
-
-.landingPageContainer .cardie:hover {
-  transform: scale(1.05);
-  background-color: #0a6e35;
-}
-
-@media (max-width: 1200px) {
-  .landingPageContainer h1 {
-    font-size: 3rem;
-    right: 35%;
-  }
-
-  .landingPageContainer .slogan {
-    right: 40%;
-  }
-
-  .landingPageContainer .stars {
-    right: 43%;
-  }
-
-  .landingPageContainer .box {
-    width: 95vw;
-    margin-left: 2.5%;
-  }
-
-  .landingPageContainer button {
-    right: 40%;
-    top: 90%;
-  }
-}
-
-@media (max-width: 1024px) {
-  .landingPageContainer button {
-    right: 35%;
-    top: 93%;
-  }
-}
-
-@media (max-width: 992px) {
-  .landingPageContainer button {
-    right: 35%;
-    top: 85%;
-  }
+  font-size: 1em;
+  width: 100%;
 }
 
 @media (max-width: 768px) {
-  .landingPageContainer h1 {
-    font-size: 2.5rem;
-    right: 30%;
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background-color: white;
+    z-index: 1;
   }
 
-  .landingPageContainer .slogan {
-    right: 35%;
+  .hamburger {
+    display: block;
   }
 
-  .landingPageContainer .stars {
-    right: 38%;
+  .nav-links.open {
+    display: flex;
   }
 
-  .landingPageContainer .box {
-    width: 100vw;
-    margin-left: 0;
-  }
-
-  .landingPageContainer .innerBox {
-    padding-right: 50px;
-  }
-
-  .landingPageContainer button {
-    right: 30%;
-    top: 95%;
-  }
-}
-
-@media (max-width: 576px) {
-  .landingPageContainer button {
-    right: 25%;
-    top: 75%;
-  }
-}
-
-@media (max-width: 480px) {
-  .landingPageContainer h1 {
-    font-size: 2rem;
-    right: 20%;
-  }
-
-  .landingPageContainer .slogan {
-    right: 25%;
-  }
-
-  .landingPageContainer .stars {
-    right: 28%;
-  }
-
-  .landingPageContainer .box {
-    width: 100vw;
-    margin-left: 0;
-  }
-
-  .landingPageContainer .innerBox {
-    padding-right: 20px;
-  }
-
-  .landingPageContainer button {
-    right: 4%;
-    top: 61%;
-  }
-}
-
-@media (max-width: 425px) {
-  .landingPageContainer h1 {
-    font-size: 1.8rem;
-    right: 18%;
-  }
-
-  .landingPageContainer .slogan {
-    right: 23%;
-  }
-
-  .landingPageContainer .stars {
-    right: 26%;
-  }
-
-  .landingPageContainer .box {
-    width: 100vw;
-    margin-left: 0;
-    
-  }
-
-  .landingPageContainer .innerBox {
-    padding-right: 15px;
-  }
-
-  .landingPageContainer button {
-    right: 3%;
-    top: 60%;
-  }
-}
-
-@media (max-width: 375px) {
-  .landingPageContainer h1 {
-    font-size: 1.6rem;
-    right: 16%;
-  }
-
-  .landingPageContainer .slogan {
-    right: 21%;
-  }
-
-  .landingPageContainer .stars {
-    right: 24%;
-  }
-
-  .landingPageContainer .box {
-    width: 100vw;
-    margin-left: 0;
-  }
-
-  .landingPageContainer .innerBox {
-    padding-right: 10px;
-  }
-
-  .landingPageContainer button {
-    right: 2%;
-    top: 59%;
-  }
-}
-
-@media (max-width: 320px) {
-  .landingPageContainer h1 {
-    font-size: 1.4rem;
-    right: 14%;
-  }
-
-  .landingPageContainer .slogan {
-    right: 19%;
-  }
-
-  .landingPageContainer .stars {
-    right: 22%;
-  }
-
-  .landingPageContainer .box {
-    width: 100vw;
-    margin-left: 0;
-  }
-
-  .landingPageContainer .innerBox {
-    padding-right: 5px;
-  }
-
-  .landingPageContainer button {
-    right: 1%;
-    top: 58%;
+  .nav-p {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
   }
 }
