@@ -2,22 +2,37 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem;
-  background-color: #fff;
+  padding: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 10;
+  height: 7vh;
 }
 
-.nav-links {
+.nav .logo {
   display: flex;
-  gap: 2rem;
+  align-items: center;
+  margin-top: 20px;
+  margin-left: 25px;
+  color: white;
 }
 
-.nav-links.open {
-  display: block;
+.nav .nav-link {
+  color: #d63c55;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.nav .nav-link:hover {
+  color: #000;
 }
 
 .hamburger {
   display: none;
-  font-size: 1.5rem;
+  font-size: 2rem;
   background: none;
   border: none;
   cursor: pointer;
@@ -32,27 +47,28 @@
 }
 
 .landing-pic-container::before {
-  content: ""; /* Create a pseudo-element */
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5); /* Adjust opacity (0.5 for 50% dark) */
-  z-index: 1; /* Ensure it sits above the image */
+  background: rgba(0, 0, 0, 0.5); 
+  z-index: 1;
 }
 
 .landing-pic-container h1 {
   font-size: 3em;
-  top: 20%; /* Adjust top position */
+  top: 20%; 
+  color: rgb(214, 60, 85);
 }
 
 .landing-pic-container h1,
 .landing-pic-container .slogan,
 .landing-pic-container .stars {
   position: absolute; 
-  left: 5%; /* Align to the left */
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Shadow for visibility */
+  left: 5%; 
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
   z-index: 2;
 }
 
@@ -69,9 +85,9 @@
   color: white;
 }
 
-.stars {
+.landing-pic-container .stars {
   top: 35%;
-  color: gold;
+  color: rgb(214, 60, 85);
 }
 
 .box {
@@ -99,8 +115,7 @@ label {
   font-weight: bold;
 }
 
-input,
-select {
+.landing-pic-container input {
   width: 100%;
   padding: 10px;
   border-bottom: 1px solid #302f2f;
@@ -111,7 +126,18 @@ select {
   border-right: 0;
 }
 
-button {
+.landing-pic-container select {
+  width: 100%;
+  padding: 10px;
+  border-bottom: 1px solid #302f2f;
+  font-size: 1em;
+  background-color:rgba(196, 192, 192, 0.9) ;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+.landing-pic-container button {
   background-color: rgb(214, 60, 85);
   color: white;
   padding: 10px;
@@ -122,28 +148,197 @@ button {
   width: 100%;
 }
 
+.why_us {
+  text-align: center;
+  padding: 40px 0;
+  background-color: #f5f5f5;
+  border-top: 3px solid rgba(0, 0, 0, 0.1);
+}
+
+.why_us h2 {
+  font-size: 2.5em;
+  font-family: 'Italiana', serif;
+  color: #333;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.why_us_div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0 15px;
+}
+
+.cardies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+
+}
+
+.cardie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 180px;
+  height: 180px;
+  background: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 20px;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  text-align: center;
+  color: #333;
+  cursor: pointer;
+}
+
+.cardie:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.cardie .landing_icon {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+  color: #d63c55; 
+}
+
+.cardie p {
+  font-size: 1.1em;
+  margin: 0;
+  color: #555;
+}
+
+
 @media (max-width: 768px) {
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    position: absolute;
-    top: 60px;
-    left: 0;
-    right: 0;
-    background-color: white;
-    z-index: 1;
+  .nav h1 {
+    font-size: 1.5rem;
   }
 
-  .hamburger {
-    display: block;
+  .nav .logo img {
+    width: 80px;
   }
 
-  .nav-links.open {
-    display: flex;
+  .nav .nav-link {
+    margin: 10px 0;
+    font-size: 1.2em;
   }
 
-  .nav-p {
-    padding: 1rem;
-    border-bottom: 1px solid #eee;
+  .box {
+    width: 90vw;
+    top: 15%;
+    right: 5%;
+    left: 5%;
+  }
+
+  .box h2 {
+    font-size: 1.5em;
+  }
+
+  .innerBox input,
+  .innerBox select,
+  .box button {
+    font-size: 0.9em;
+  }
+
+  .landing-pic-container {
+    height: 90vh; 
+  }
+
+  .landing-pic-container h1 {
+    font-size: 2.5em;
+  }
+
+  .slogan {
+    font-size: 1.5em;
+  }
+
+  .landing-pic-container .stars {
+    font-size: 1.2em;
+  }
+
+  .why_us_div .cardie .landing_icon {
+    font-size: 2em;
+  }
+}
+
+@media (max-width: 576px) {
+  .nav {
+    padding: 10px;
+    height: 6vh;
+  }
+
+  .nav .nav-link {
+    font-size: 1em;
+  }
+
+  .box {
+    width: 90%;
+    top: 25%;
+    left: 5%;
+    right: 5%;
+  }
+
+  .box h2,
+  .box label {
+    font-size: 1.1em;
+  }
+
+  .landing-pic-container h1 {
+    font-size: 2em;
+  }
+
+  .slogan {
+    font-size: 1.3em;
+  }
+
+  .landing-pic-container .stars {
+    font-size: 1em;
+  }
+
+  .innerBox input,
+  .innerBox select {
+    padding: 8px;
+  }
+
+  .why_us_div .cardie .landing_icon {
+    font-size: 1.5em;
+  }
+}
+
+@media (max-width: 420px) {
+  .box {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .innerBox input,
+  .innerBox select {
+    padding: 6px;
+    font-size: 0.85em;
+  }
+
+  .landing-pic-container h1 {
+    font-size: 1.8em;
+  }
+
+  .slogan {
+    font-size: 1.1em;
+  }
+
+  .landing-pic-container .stars {
+    font-size: 0.8em;
+  }
+
+  .why_us_div .cardie .landing_icon {
+    font-size: 1.2em;
+  }
+
+  .box button {
+    font-size: 0.9em;
+    padding: 8px;
   }
 }

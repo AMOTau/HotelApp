@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+.featured-review {
+  position: absolute;
+  top: 50%; 
+  left: 5%;
+  z-index: 3; 
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 15px;
+  border-radius: 10px;
+  width: 30%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: 10%;
+  font-family: 'Dancing Script', cursive; 
+}
+
+
+.review-text {
+    display: flex; 
+    align-items: center;  
+    margin-bottom: 2%;
+  }
+  
+  .rating-label {
+    margin-right: 20px; 
+  }
+  
+  .featured-review .stars {
+    color: rgb(214, 60, 85);;
+    display: inline-flex; 
+    margin-left: 5%;
+    margin-top: -0.5%;
+    font-size: 1.5rem;
+  }
+  
+
+.see-more-button {
+  display: none;
+}
+
+.see-more-link {
+  align-self: flex-end; 
+  color: rgb(214, 60, 85);
+  font-weight: bold;
+  text-decoration: none;
+  margin-top: 10px;
+  cursor: pointer;
+  font-family: 'Dancing Script', cursive; 
+}
+
+.see-more-link:hover {
+  color: rgb(173, 44, 65);
+}

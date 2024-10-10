@@ -31,7 +31,10 @@ import SuccessfulPayment from "./components/SuccessfulPayment";
 import { AuthProvider } from "./context/authContext";
 import ProtectedRoute from "./context/authContext/ProtectedRoute";
 
+
+
 function App() {
+  
   return (
     <AuthProvider>
       <BrowserRouter>
@@ -128,6 +131,7 @@ function App() {
       </BrowserRouter>
     </AuthProvider>
   );
+  
 }
 
 export default App;

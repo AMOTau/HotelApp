@@ -19,6 +19,7 @@ import { IoFastFoodOutline } from "react-icons/io5";
 import { MdLocalDining } from "react-icons/md";
 import { MdOutlineCleaningServices } from "react-icons/md";
 import why_us from "../assets/landing_why_us.jpg";
+import FeaturedReview from "./FeaturedReview";
 
 export default function LandingPage() {
   const dispatch = useDispatch();
@@ -65,90 +66,84 @@ export default function LandingPage() {
 
   return (
     <div className="landingPageContainer">
-      <div className="nav">
-        <div className="logo-landing">
-          {/* <img src={logo} alt="Logo" /> */}
+      <nav className="nav">
+        <div className="logo">
+          
+          <p>The Bliss Hotel</p>
         </div>
         <button className="hamburger" onClick={toggleMenu}>
-          &#9776;
+          ☰
         </button>
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <Link to="/suites">
-            <p className="nav-p">Suites</p>
-          </Link>
-          <Link to="/about">
-            <p className="nav-p">About Us</p>
-          </Link>
-          <Link to="/contact">
-            <p className="nav-p">Contact</p>
-          </Link>
-          <Link to="/signIn">
-            <p className="nav-p">Sign In</p>
-          </Link>
+          <a href="/about" className="nav-link">About</a>
+          <a href="/services" className="nav-link">Services</a>
+          <a href="/contact" className="nav-link">Contact</a>
+          <a href="/signIn" className="nav-link">Sign In</a>
+        </div>
+      </nav>
+
+      <div className="landing-pic-container">
+        <img src={landingPic} className="lImage" alt="Landing" />
+        <h1>The Bliss Hotel</h1>
+        <p className="slogan">Where Comfort Meets Elegance. </p>
+        <div className="stars">
+          <IoStarSharp />
+          <IoStarSharp />
+          <IoStarSharp />
+          <IoStarSharp />
+          <IoStarSharp />
+        </div>
+        <FeaturedReview />
+        <div className="box">
+          <h2>Book Your Stay With Us</h2>
+          <br />
+          <div className="innerBox">
+            <label>Check in:</label>
+            <input
+              type="date"
+              value={checkInDate}
+              onChange={(e) => dispatch(setCheckInDate(e.target.value))}
+              min={today}
+            />
+          </div>
+          <div className="innerBox">
+            <label>Check out:</label>
+            <input
+              type="date"
+              value={checkOutDate}
+              onChange={(e) => dispatch(setCheckOutDate(e.target.value))}
+              min={checkInDate || today}
+            />
+          </div>
+          <div className="innerBox">
+            <label>Visitors:</label>
+            <input
+              type="number"
+              value={visitors}
+              onChange={(e) => dispatch(setVisitors(e.target.value))}
+            />
+          </div>
+          <div className="innerBox">
+            <label>Suites:</label>
+            <select
+              name="suites"
+              value={suite}
+              onChange={(e) => dispatch(setSuite(e.target.value))}
+              required
+            >
+              <option value="" hidden>
+                --Select--
+              </option>
+              <option value="Superior suite">Superior suite</option>
+              <option value="Single suite">Single suite</option>
+              <option value="Double suite">Double suite</option>
+              <option value="Family suite">Family suite</option>
+            </select>
+          </div>
+          <button onClick={handleCheckRooms}>Check Availability</button>
         </div>
       </div>
 
-      <div className="landing-pic-container">
-  <img src={landingPic} className="lImage" />
-  <h1>The Bliss Hotel</h1>
-  <p className="slogan">Where Comfort Meets Elegance</p>
-  <div className="stars">
-    <IoStarSharp />
-    <IoStarSharp />
-    <IoStarSharp />
-    <IoStarSharp />
-    <IoStarSharp />
-  </div>
-  <div className="box">
-    <h2>Book Your Stay With Us</h2><br/>
-    <div className="innerBox">
-      <label>Check in:</label>
-      <input
-        type="date"
-        value={checkInDate}
-        onChange={(e) => dispatch(setCheckInDate(e.target.value))}
-        min={today}
-      />
-    </div>
-    <div className="innerBox">
-      <label>Check out:</label>
-      <input
-        type="date"
-        value={checkOutDate}
-        onChange={(e) => dispatch(setCheckOutDate(e.target.value))}
-        min={checkInDate || today}
-      />
-    </div>
-    <div className="innerBox">
-      <label>Visitors:</label>
-      <input
-        type="number"
-        value={visitors}
-        onChange={(e) => dispatch(setVisitors(e.target.value))}
-      />
-    </div>
-    <div className="innerBox">
-      <label>Suites:</label>
-      <select
-        name="suites"
-        value={suite}
-        onChange={(e) => dispatch(setSuite(e.target.value))}
-        required
-      >
-        <option value="" hidden>
-          --Select--
-        </option>
-        <option value="Superior suite">Superior suite</option>
-        <option value="Single suite">Single suite</option>
-        <option value="Double suite">Double suite</option>
-        <option value="Family suite">Family suite</option>
-      </select>
-    </div>
-    <button onClick={handleCheckRooms}>Check Availability</button>
-  </div>
-
-
-      </div>
       <div className="why_us">
         <h2>Why us?</h2>
         <div className="why_us_div">
