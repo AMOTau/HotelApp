@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 export default function Footer() {
   return (
     <footer className="footerContainer">
-      <div className="footerContent"></div>
       <div className="footerBottom">
         <div>
           <h3>Follow Us</h3>

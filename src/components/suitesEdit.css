@@ -5,11 +5,7 @@
 
   
   .suitesContainer h1 {
-    color: gold;
-  }
-  
-  .suitesContainer .paragraph {
-    color: white;
+    color: rgb(214, 60, 85);
   }
   
   .rooms {
@@ -32,7 +28,7 @@
   }
   
   .roomText {
-    color: white;
+    /* color: white; */
     font-size: 1.5rem;
   }
   

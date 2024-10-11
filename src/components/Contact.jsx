@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./contact.css";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.png"; // Assuming you want to use logo somewhere
+import { FaFacebookF, FaTwitter, FaInstagram, FaWhatsapp } from "react-icons/fa"; // Using react-icons for logos
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", message: "" });
@@ -17,28 +18,37 @@ export default function Contact() {
   };
 
   return (
+    <><div className="head">
+    <h1>Contact Us</h1>
+    <p>Need help, have a question, need more information? Just drop us a line. <br/>We are here for you!</p>
+  </div>
     <div className="contactContainer">
+      
       <div className="contactDetails">
-        <h2>Contact Us</h2>
-        <p>
-          We'd love to hear from you! Reach out to us using the following
-          details:
-        </p>
-        <ul>
-          <li>
-            <strong>Address:</strong> 07 Aubrey Matlala Road, Block L
-          </li>
-          <li>
-            <strong>Phone:</strong> +27 79 280 3423
-          </li>
-          <li>
-            <strong>Email:</strong> ogonatau@gmail.com
-          </li>
-        </ul>
+        <h2>How to find us?</h2>
+        <h3>Location:</h3>
+        <p>07 Aubrey Matlala Road, Block L<br/>Soshanguve<br/>0152</p>
+        <h3>Contact:</h3>
+        <p>(+27) 79 280 3423<br/>ogonatau@gmail.com</p>
+        <h3>Social:</h3>
+        <div className="social-links">
+          <a href="https://www.facebook.com/your-profile" target="_blank" rel="noopener noreferrer">
+            <FaFacebookF />
+          </a>
+          <a href="https://twitter.com/your-profile" target="_blank" rel="noopener noreferrer">
+            <FaTwitter />
+          </a>
+          <a href="https://www.instagram.com/your-profile" target="_blank" rel="noopener noreferrer">
+            <FaInstagram />
+          </a>
+          <a href="https://wa.me/your-phone-number" target="_blank" rel="noopener noreferrer">
+            <FaWhatsapp />
+          </a>
+        </div>
       </div>
 
       <div className="contactForm">
-        <h3>Send Us A Message</h3>
+        <h3>Fill up the form to leave a message or question.</h3>
         <form onSubmit={handleSubmit}>
           <label>Name:</label>
           <input
@@ -47,7 +57,6 @@ export default function Contact() {
             value={formData.name}
             onChange={handleChange}
             required
-            style={{ width: "100%", padding: "10px", margin: "10px 0" }}
           />
           <label>Message:</label>
           <textarea
@@ -55,7 +64,6 @@ export default function Contact() {
             value={formData.message}
             onChange={handleChange}
             required
-            style={{ width: "100%", padding: "10px", margin: "10px 0" }}
           />
           <button type="submit">Send</button>
         </form>
@@ -69,5 +77,6 @@ export default function Contact() {
         ></iframe>
       </div>
     </div>
+    </>
   );
 }

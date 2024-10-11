@@ -22,53 +22,25 @@ export default function Suites() {
             <Link to="/familyRooms">
               <img src={family_room} className="images" alt="Deluxe Family Room" />
             </Link>
-            <p className='roomText'>Deluxe Family Suite</p>
-            <div className="stars">
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-            </div>
+            <p className='roomText'>Deluxe Family Suite<span>Spacious and perfect for families, offering comfort with modern amenities.</span></p>
           </div>
           <div className="sui double">
             <Link to="/doubleRooms">
               <img src={double_suite} className="images" alt="Double Suite Room" />
             </Link>
-            <p className='roomText'>Double Suite</p>
-            <div className="stars">
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-            </div>
+            <p className='roomText'>Double Suite<span> Ideal for couples, featuring elegant decor and a cozy ambiance.</span></p>
           </div>
           <div className="sui single">
             <Link to="/superiorRooms">
               <img src={superior_suite} className="images" alt="Single Room" />
             </Link>
-            <p className='roomText'>Superior Suite</p>
-            <div className="stars">
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-            </div>
+            <p className='roomText'>Superior Suite<span>A luxurious option with premium furnishings and stunning views.</span></p>
           </div>
           <div className="sui superior">
             <Link to="/singleRooms">
               <img src={single_suite} className="images" alt="Superior Room" />
             </Link>
-            <p className='roomText'>Single Suite</p>
-            <div className="stars">
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-            </div>
+            <p className='roomText'>Single Suite<span> Compact yet comfortable, designed for solo travelers seeking tranquility.</span></p>
           </div>
         </div>
       </div>

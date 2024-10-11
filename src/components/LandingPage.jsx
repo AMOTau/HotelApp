@@ -75,8 +75,8 @@ export default function LandingPage() {
           ☰
         </button>
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+          <a href="/suites" className="nav-link">Suites</a>
           <a href="/about" className="nav-link">About</a>
-          <a href="/services" className="nav-link">Services</a>
           <a href="/contact" className="nav-link">Contact</a>
           <a href="/signIn" className="nav-link">Sign In</a>
         </div>
@@ -145,7 +145,7 @@ export default function LandingPage() {
       </div>
 
       <div className="why_us">
-        <h2>Why us?</h2>
+        <h2>Our Hotel Facilities</h2>
         <div className="why_us_div">
           <div className="cardies">
             <div className="cardie">

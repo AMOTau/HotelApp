@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
+
 .nav {
   display: flex;
   justify-content: space-between;
@@ -15,7 +17,7 @@
   display: flex;
   align-items: center;
   margin-top: 20px;
-  margin-left: 25px;
+  margin-left: 80px;
   color: white;
 }
 
@@ -61,13 +63,14 @@
   font-size: 3em;
   top: 20%; 
   color: rgb(214, 60, 85);
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
 .landing-pic-container h1,
 .landing-pic-container .slogan,
 .landing-pic-container .stars {
   position: absolute; 
-  left: 5%; 
+  left: 10%; 
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
   z-index: 2;
 }
@@ -83,11 +86,13 @@
   font-size: 2em;
   top: 30%;
   color: white;
+  font-family: 'Dancing Script', cursive; 
 }
 
 .landing-pic-container .stars {
   top: 35%;
   color: rgb(214, 60, 85);
+  left: 15%; 
 }
 
 .box {
@@ -189,6 +194,7 @@ label {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   border-radius: 10px;
   padding: 20px;
+  margin: 10px;
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   text-align: center;
   color: #333;
