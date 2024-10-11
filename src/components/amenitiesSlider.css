@@ -1,0 +1,24 @@
+.amenities-slider {
+    position: absolute;
+    top: 45%;
+    left: 25%;
+    transform: translateX(-50%);
+    display: flex;
+    overflow-x: auto; 
+    white-space: nowrap; 
+    width: 40%; 
+    height: 20vh;
+    z-index: 5;
+}
+
+.image-container {
+    display: flex;
+}
+
+.amenity-image {
+    width: calc(33.33% - 10px);
+    height: auto;
+    margin: 0 5px;
+    width: 10vw;
+}
+

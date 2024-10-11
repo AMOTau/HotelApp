@@ -1,3 +1,4 @@
+// LandingPage.jsx
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -9,17 +10,20 @@ import {
 import { useNavigate } from "react-router-dom";
 import { IoStarSharp } from "react-icons/io5";
 import landingPic from "../assets/landing.jpg";
-import logo from "../assets/logo.png";
+import pool from "../assets/pool.jpg";
+import bar from "../assets/bar.jpg";
+import gym from "../assets/gym.jpg";
+import jacuzzi from "../assets/jacuzzi.jpg";
+import spa from "../assets/spa.jpg";
 import "./landingPage.css";
 import Footer from "./Footer";
-import { Link } from "react-router-dom";
 import { MdPool } from "react-icons/md";
 import { IoWifiSharp } from "react-icons/io5";
 import { IoFastFoodOutline } from "react-icons/io5";
 import { MdLocalDining } from "react-icons/md";
 import { MdOutlineCleaningServices } from "react-icons/md";
-import why_us from "../assets/landing_why_us.jpg";
 import FeaturedReview from "./FeaturedReview";
+import AmenitiesSlider from "./AmenitiesSlider"; // Import the slider component
 
 export default function LandingPage() {
   const dispatch = useDispatch();
@@ -64,11 +68,19 @@ export default function LandingPage() {
     setMenuOpen(!menuOpen);
   };
 
+  const amenityImages = [
+    pool,
+    spa,
+    gym,
+    bar,
+    jacuzzi,
+  ];
+  
+
   return (
     <div className="landingPageContainer">
       <nav className="nav">
         <div className="logo">
-          
           <p>The Bliss Hotel</p>
         </div>
         <button className="hamburger" onClick={toggleMenu}>
@@ -85,7 +97,7 @@ export default function LandingPage() {
       <div className="landing-pic-container">
         <img src={landingPic} className="lImage" alt="Landing" />
         <h1>The Bliss Hotel</h1>
-        <p className="slogan">Where Comfort Meets Elegance. </p>
+        <p className="slogan">Where Comfort Meets Elegance.</p>
         <div className="stars">
           <IoStarSharp />
           <IoStarSharp />
@@ -93,7 +105,10 @@ export default function LandingPage() {
           <IoStarSharp />
           <IoStarSharp />
         </div>
+        <AmenitiesSlider images={amenityImages} />
+
         <FeaturedReview />
+        
         <div className="box">
           <h2>Book Your Stay With Us</h2>
           <br />
@@ -153,8 +168,8 @@ export default function LandingPage() {
               24/7 in-room dining with a diverse menu.
             </div>
             <div className="cardie">
-              <IoFastFoodOutline className="landing_icon" />A delicious
-              breakfast starts the day.
+              <IoFastFoodOutline className="landing_icon" />
+              A delicious breakfast starts the day.
             </div>
             <div className="cardie">
               <MdPool className="landing_icon" />
@@ -162,15 +177,16 @@ export default function LandingPage() {
             </div>
             <div className="cardie">
               <IoWifiSharp className="landing_icon" />
-              High-speed internet access throughout the property.
+              Complimentary high-speed Wi-Fi throughout the hotel.
             </div>
             <div className="cardie">
               <MdOutlineCleaningServices className="landing_icon" />
-              Daily cleaning and turn-down service.
+              Daily housekeeping service for your comfort.
             </div>
           </div>
         </div>
       </div>
+
       <Footer />
     </div>
   );
