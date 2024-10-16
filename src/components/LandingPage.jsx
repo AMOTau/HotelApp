@@ -1,4 +1,3 @@
-// LandingPage.jsx
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -23,7 +22,8 @@ import { IoFastFoodOutline } from "react-icons/io5";
 import { MdLocalDining } from "react-icons/md";
 import { MdOutlineCleaningServices } from "react-icons/md";
 import FeaturedReview from "./FeaturedReview";
-import AmenitiesSlider from "./AmenitiesSlider"; // Import the slider component
+import AmenitiesSlider from "./AmenitiesSlider"; 
+import Contact from "./Contact"; 
 
 export default function LandingPage() {
   const dispatch = useDispatch();
@@ -68,14 +68,7 @@ export default function LandingPage() {
     setMenuOpen(!menuOpen);
   };
 
-  const amenityImages = [
-    pool,
-    spa,
-    gym,
-    bar,
-    jacuzzi,
-  ];
-  
+  const amenityImages = [pool, spa, gym, bar, jacuzzi];
 
   return (
     <div className="landingPageContainer">
@@ -89,7 +82,7 @@ export default function LandingPage() {
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
           <a href="/suites" className="nav-link">Suites</a>
           <a href="/about" className="nav-link">About</a>
-          <a href="/contact" className="nav-link">Contact</a>
+          <a href="#contact-section" className="nav-link">Contact</a> 
           <a href="/signIn" className="nav-link">Sign In</a>
         </div>
       </nav>
@@ -185,6 +178,10 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div id="contact-section">
+        <Contact />
       </div>
 
       <Footer />

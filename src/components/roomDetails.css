@@ -1,0 +1,23 @@
+.room-details-container {
+    margin: 20px auto;
+    width: 80%;
+    max-width: 800px;
+  }
+  
+  .room-details-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .room-details-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+  
+  .room-details-container p {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+  

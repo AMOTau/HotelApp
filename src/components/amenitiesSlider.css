@@ -4,21 +4,32 @@
     left: 25%;
     transform: translateX(-50%);
     display: flex;
-    overflow-x: auto; 
-    white-space: nowrap; 
+    overflow: hidden;
+    white-space: nowrap;
     width: 40%; 
     height: 20vh;
     z-index: 5;
+    margin: 0 auto;
 }
 
 .image-container {
     display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
 }
 
 .amenity-image {
-    width: calc(33.33% - 10px);
+    width: calc(33.33%);
     height: auto;
     margin: 0 5px;
+    flex-shrink: 0;
     width: 10vw;
+    transition: transform 0.3s ease-in-out;
 }
 
+
+.amenity-image.active {
+    transform: scale(1.2); 
+    z-index: 10; 
+    transition: transform 0.3s ease-in-out;
+}
