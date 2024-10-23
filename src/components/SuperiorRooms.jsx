@@ -1,7 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
-import { collection, doc, onSnapshot, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  onSnapshot,
+  updateDoc,
+  arrayUnion,
+  arrayRemove,
+} from "firebase/firestore";
 import { auth, db } from "../firebase/firebase";
 import { addFavoriteSuite, getFavorites } from "../firebase/auth";
 import "./superiorRooms.css";
@@ -29,6 +36,7 @@ export default function SuperiorRooms() {
     privateGarden: false,
     exclusiveLounge: false,
   });
+  const [priceRange, setPriceRange] = useState({ min: 0, max: 10000 });
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -73,7 +81,7 @@ export default function SuperiorRooms() {
           await updateDoc(userRef, {
             favorites: arrayRemove(roomId),
           });
-          setFavorites(favorites.filter(id => id !== roomId));
+          setFavorites(favorites.filter((id) => id !== roomId));
         } else {
           await updateDoc(userRef, {
             favorites: arrayUnion(roomId),
@@ -116,30 +124,81 @@ export default function SuperiorRooms() {
     });
   };
 
+  const handlePriceChange = (event) => {
+    setPriceRange({
+      ...priceRange,
+      [event.target.name]: event.target.value,
+    });
+  };
+
   const filteredRooms = userDoubleRooms.filter((room) => {
-    const matchesSearch = room.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch = room.description
+      .toLowerCase()
+      .includes(searchQuery.toLowerCase());
+    const matchesPrice =
+      room.price >= priceRange.min && room.price <= priceRange.max;
 
-    const matchesMinibar = !filters.minibar || room.description.toLowerCase().includes("minibar");
-    const matchesSmoking = !filters.smoking || room.description.toLowerCase().includes("smoking");
-    const matchesBreakfast = !filters.breakfast || room.description.toLowerCase().includes("breakfast");
-    const matchesJacuzzi = !filters.jacuzzi || room.description.toLowerCase().includes("jacuzzi");
-    const matchesTV = !filters.tv || room.description.toLowerCase().includes("tv");
-    const matchesKingBed = !filters.kingBed || room.description.toLowerCase().includes("king-sized bed");
-    const matchesPrivateBalcony = !filters.privateBalcony || room.description.toLowerCase().includes("private balcony");
-    const matchesHighSpeedWiFi = !filters.highSpeedWiFi || room.description.toLowerCase().includes("high-speed wi-fi");
-    const matchesPanoramicViews = !filters.panoramicViews || room.description.toLowerCase().includes("panoramic city views");
-    const matchesSpaciousLiving = !filters.spaciousLiving || room.description.toLowerCase().includes("spacious living area");
-    const matchesLuxuriousBathroom = !filters.luxuriousBathroom || room.description.toLowerCase().includes("luxurious bathroom");
-    const matchesEspressoMachine = !filters.espressoMachine || room.description.toLowerCase().includes("espresso machine");
-    const matchesConciergeService = !filters.conciergeService || room.description.toLowerCase().includes("personalized concierge service");
-    const matchesPrivateGarden = !filters.privateGarden || room.description.toLowerCase().includes("private garden terrace");
-    const matchesExclusiveLounge = !filters.exclusiveLounge || room.description.toLowerCase().includes("exclusive lounge");
+    const matchesMinibar =
+      !filters.minibar || room.description.toLowerCase().includes("minibar");
+    const matchesSmoking =
+      !filters.smoking || room.description.toLowerCase().includes("smoking");
+    const matchesBreakfast =
+      !filters.breakfast ||
+      room.description.toLowerCase().includes("breakfast");
+    const matchesJacuzzi =
+      !filters.jacuzzi || room.description.toLowerCase().includes("jacuzzi");
+    const matchesTV =
+      !filters.tv || room.description.toLowerCase().includes("tv");
+    const matchesKingBed =
+      !filters.kingBed ||
+      room.description.toLowerCase().includes("king-sized bed");
+    const matchesPrivateBalcony =
+      !filters.privateBalcony ||
+      room.description.toLowerCase().includes("private balcony");
+    const matchesHighSpeedWiFi =
+      !filters.highSpeedWiFi ||
+      room.description.toLowerCase().includes("high-speed wi-fi");
+    const matchesPanoramicViews =
+      !filters.panoramicViews ||
+      room.description.toLowerCase().includes("panoramic city views");
+    const matchesSpaciousLiving =
+      !filters.spaciousLiving ||
+      room.description.toLowerCase().includes("spacious living area");
+    const matchesLuxuriousBathroom =
+      !filters.luxuriousBathroom ||
+      room.description.toLowerCase().includes("luxurious bathroom");
+    const matchesEspressoMachine =
+      !filters.espressoMachine ||
+      room.description.toLowerCase().includes("espresso machine");
+    const matchesConciergeService =
+      !filters.conciergeService ||
+      room.description.toLowerCase().includes("personalized concierge service");
+    const matchesPrivateGarden =
+      !filters.privateGarden ||
+      room.description.toLowerCase().includes("private garden terrace");
+    const matchesExclusiveLounge =
+      !filters.exclusiveLounge ||
+      room.description.toLowerCase().includes("exclusive lounge");
 
-    return matchesSearch && matchesMinibar && matchesSmoking && matchesBreakfast && matchesJacuzzi &&
-           matchesTV && matchesKingBed && matchesPrivateBalcony && matchesHighSpeedWiFi && 
-           matchesPanoramicViews && matchesSpaciousLiving && matchesLuxuriousBathroom && 
-           matchesEspressoMachine && matchesConciergeService && matchesPrivateGarden && 
-           matchesExclusiveLounge;
+    return (
+      matchesSearch &&
+      matchesPrice &&
+      matchesMinibar &&
+      matchesSmoking &&
+      matchesBreakfast &&
+      matchesJacuzzi &&
+      matchesTV &&
+      matchesKingBed &&
+      matchesPrivateBalcony &&
+      matchesHighSpeedWiFi &&
+      matchesPanoramicViews &&
+      matchesSpaciousLiving &&
+      matchesLuxuriousBathroom &&
+      matchesEspressoMachine &&
+      matchesConciergeService &&
+      matchesPrivateGarden &&
+      matchesExclusiveLounge
+    );
   });
 
   return (
@@ -361,13 +420,40 @@ export default function SuperiorRooms() {
               Exclusive Lounge
             </label>
           </div>
+
+          <h4>Price Range</h4>
+          <div>
+            <label>
+              Min Price:
+              <input
+                type="number"
+                name="min"
+                value={priceRange.min}
+                onChange={handlePriceChange}
+                min="0"
+              />
+            </label>
+          </div>
+
+          <div>
+            <label>
+              Max Price:
+              <input
+                type="number"
+                name="max"
+                value={priceRange.max}
+                onChange={handlePriceChange}
+                min="0"
+              />
+            </label>
+          </div>
         </div>
 
         <div className="superior_rooms_container">
           <h1>Superior Suites</h1>
           <input
             type="text"
-            placeholder="Search rooms..."
+            placeholder="Search room description..."
             value={searchQuery}
             onChange={handleSearch}
             className="search-bar"
