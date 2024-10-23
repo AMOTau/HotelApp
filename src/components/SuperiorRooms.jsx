@@ -148,6 +148,7 @@ export default function SuperiorRooms() {
       <div className="superior_rooms_wrapper">
         <div className="filter_sidebar">
           <h3>Filter By:</h3>
+          <h4>Kitchen</h4>
           <div>
             <label>
               <input
@@ -159,6 +160,75 @@ export default function SuperiorRooms() {
               Minibar
             </label>
           </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="espressoMachine"
+                checked={filters.espressoMachine}
+                onChange={handleFilterChange}
+              />
+              Espresso Machine
+            </label>
+          </div>
+          <h4>Bathroom</h4>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="jacuzzi"
+                checked={filters.jacuzzi}
+                onChange={handleFilterChange}
+              />
+              Jacuzzi
+            </label>
+          </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="luxuriousBathroom"
+                checked={filters.luxuriousBathroom}
+                onChange={handleFilterChange}
+              />
+              Luxurious Bathroom
+            </label>
+          </div>
+          <h4>Outdoors</h4>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="privateBalcony"
+                checked={filters.privateBalcony}
+                onChange={handleFilterChange}
+              />
+              Private Balcony
+            </label>
+          </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="privateGarden"
+                checked={filters.privateGarden}
+                onChange={handleFilterChange}
+              />
+              Private Garden Terrace
+            </label>
+          </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="exclusiveLounge"
+                checked={filters.exclusiveLounge}
+                onChange={handleFilterChange}
+              />
+              Exclusive Lounge
+            </label>
+          </div>
+          <h4>Other</h4>
           <div>
             <label>
               <input
@@ -185,17 +255,6 @@ export default function SuperiorRooms() {
             <label>
               <input
                 type="checkbox"
-                name="jacuzzi"
-                checked={filters.jacuzzi}
-                onChange={handleFilterChange}
-              />
-              Jacuzzi
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
                 name="tv"
                 checked={filters.tv}
                 onChange={handleFilterChange}
@@ -212,17 +271,6 @@ export default function SuperiorRooms() {
                 onChange={handleFilterChange}
               />
               King-sized Bed
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="privateBalcony"
-                checked={filters.privateBalcony}
-                onChange={handleFilterChange}
-              />
-              Private Balcony
             </label>
           </div>
           <div>
