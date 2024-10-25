@@ -71,15 +71,15 @@ const handleCheckOutChange = (e) => {
       <NavBar /> 
     <div className="bookingDetailsContainer">
       <div className="bookingDetailsContent">
+    
         <img src={room.main_image} alt={room.name} />
         <div className="bookingDetails">
-          <h1>Experience Elevated Comfort</h1>
-          <h3>{room.name}</h3>
+          <h2>{room.name}</h2><br/>
           <ul>
             {room.description.split("\n").map((line, index) => (
               <li key={index}>{line}</li>
             ))}
-          </ul>
+          </ul><br/><br/>
           <p className="price2">
             <span className="perNight">Price per night: R {room.price}</span>
             <br />
@@ -90,11 +90,11 @@ const handleCheckOutChange = (e) => {
       </div>
       <div className="form">
         <label>Check-in:</label>
-        <input type="date" value={checkInDate} onChange={handleCheckInChange} min={today} /><br/><br/>
+        <input type="date" value={checkInDate} onChange={handleCheckInChange} min={today} />
         <label>Check-out:</label>
-        <input type="date" value={checkOutDate} onChange={handleCheckOutChange} min={checkInDate} /><br/><br/>
+        <input type="date" value={checkOutDate} onChange={handleCheckOutChange} min={checkInDate} />
         <label>Nights:</label>
-        <input type="number" value={nights} readOnly /><br/><br/>
+        <input type="number" value={nights} readOnly />
         <label>Occupants:</label>
         <input type="number" defaultValue={visitors} />
       </div>
@@ -102,6 +102,7 @@ const handleCheckOutChange = (e) => {
         <p>Book now and elevate your stay with us!</p>
         <button onClick={handleSubmit}>Book Now</button>
       </div>
+     
       <CustomModal
         isOpen={isModalOpen}
         onRequestClose={() => setIsModalOpen(false)}
