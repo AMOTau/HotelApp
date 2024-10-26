@@ -1,7 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
-import { collection, doc, onSnapshot, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  onSnapshot,
+  updateDoc,
+  arrayUnion,
+  arrayRemove,
+} from "firebase/firestore";
 import { auth, db } from "../firebase/firebase";
 import { addFavoriteSuite, getFavorites } from "../firebase/auth";
 import "./superiorRooms.css";
@@ -13,22 +20,23 @@ export default function DoubleRooms() {
   const [currentUser, setCurrentUser] = useState(null);
   const [favorites, setFavorites] = useState([]);
   const [filters, setFilters] = useState({
-    minibar: false,
-    smoking: false,
-    breakfast: false,
-    jacuzzi: false,
-    tv: false,
+    doubleBeds: false,
+    cozySeating: false,
+    enSuiteBathroom: false,
+    flatScreenTV: false,
+    breakfastBuffet: false,
     kingBed: false,
     privateBalcony: false,
-    highSpeedWiFi: false,
-    panoramicViews: false,
-    spaciousLiving: false,
-    luxuriousBathroom: false,
-    espressoMachine: false,
-    conciergeService: false,
-    privateGarden: false,
-    exclusiveLounge: false,
+    doubleVanity: false,
+    romanticLighting: false,
+    champagneChocolates: false,
+    premiumLinens: false,
+    workArea: false,
+    luxuryToiletries: false,
+    highSpeedInternet: false,
+    executiveLounge: false,
   });
+  const [priceRange, setPriceRange] = useState({ min: 0, max: 10000 });
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -73,7 +81,7 @@ export default function DoubleRooms() {
           await updateDoc(userRef, {
             favorites: arrayRemove(roomId),
           });
-          setFavorites(favorites.filter(id => id !== roomId));
+          setFavorites(favorites.filter((id) => id !== roomId));
         } else {
           await updateDoc(userRef, {
             favorites: arrayUnion(roomId),
@@ -95,7 +103,7 @@ export default function DoubleRooms() {
       navigate("/bookingDetails", { state: { room } });
 
       try {
-        const roomRef = doc(db, "superior", room.id);
+        const roomRef = doc(db, "double", room.id);
         await updateDoc(roomRef, {
           available: false,
         });
@@ -116,30 +124,85 @@ export default function DoubleRooms() {
     });
   };
 
+  const handlePriceChange = (event) => {
+    setPriceRange({
+      ...priceRange,
+      [event.target.name]: event.target.value,
+    });
+  };
+
   const filteredRooms = userDoubleRooms.filter((room) => {
-    const matchesSearch = room.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch = room.description
+      .toLowerCase()
+      .includes(searchQuery.toLowerCase());
+    const matchesPrice =
+      room.price >= priceRange.min && room.price <= priceRange.max;
 
-    const matchesMinibar = !filters.minibar || room.description.toLowerCase().includes("minibar");
-    const matchesSmoking = !filters.smoking || room.description.toLowerCase().includes("smoking");
-    const matchesBreakfast = !filters.breakfast || room.description.toLowerCase().includes("breakfast");
-    const matchesJacuzzi = !filters.jacuzzi || room.description.toLowerCase().includes("jacuzzi");
-    const matchesTV = !filters.tv || room.description.toLowerCase().includes("tv");
-    const matchesKingBed = !filters.kingBed || room.description.toLowerCase().includes("king-sized bed");
-    const matchesPrivateBalcony = !filters.privateBalcony || room.description.toLowerCase().includes("private balcony");
-    const matchesHighSpeedWiFi = !filters.highSpeedWiFi || room.description.toLowerCase().includes("high-speed wi-fi");
-    const matchesPanoramicViews = !filters.panoramicViews || room.description.toLowerCase().includes("panoramic city views");
-    const matchesSpaciousLiving = !filters.spaciousLiving || room.description.toLowerCase().includes("spacious living area");
-    const matchesLuxuriousBathroom = !filters.luxuriousBathroom || room.description.toLowerCase().includes("luxurious bathroom");
-    const matchesEspressoMachine = !filters.espressoMachine || room.description.toLowerCase().includes("espresso machine");
-    const matchesConciergeService = !filters.conciergeService || room.description.toLowerCase().includes("personalized concierge service");
-    const matchesPrivateGarden = !filters.privateGarden || room.description.toLowerCase().includes("private garden terrace");
-    const matchesExclusiveLounge = !filters.exclusiveLounge || room.description.toLowerCase().includes("exclusive lounge");
+    const matchesDoubleBeds =
+      !filters.doubleBeds ||
+      room.description.toLowerCase().includes("two double beds");
+    const matchesCozySeating =
+      !filters.cozySeating ||
+      room.description.toLowerCase().includes("cozy seating area");
+    const matchesEnSuiteBathroom =
+      !filters.enSuiteBathroom ||
+      room.description.toLowerCase().includes("en-suite bathroom");
+    const matchesFlatScreenTV =
+      !filters.flatScreenTV ||
+      room.description.toLowerCase().includes("flat-screen tv");
+    const matchesBreakfastBuffet =
+      !filters.breakfastBuffet ||
+      room.description.toLowerCase().includes("complimentary breakfast buffet");
+    const matchesKingBed =
+      !filters.kingBed ||
+      room.description.toLowerCase().includes("king-sized bed");
+    const matchesPrivateBalcony =
+      !filters.privateBalcony ||
+      room.description.toLowerCase().includes("private balcony");
+    const matchesDoubleVanity =
+      !filters.doubleVanity ||
+      room.description.toLowerCase().includes("double vanity");
+    const matchesRomanticLighting =
+      !filters.romanticLighting ||
+      room.description.toLowerCase().includes("romantic lighting");
+    const matchesChampagneChocolates =
+      !filters.champagneChocolates ||
+      room.description.toLowerCase().includes("complimentary champagne and chocolates");
+    const matchesPremiumLinens =
+      !filters.premiumLinens ||
+      room.description.toLowerCase().includes("premium linens");
+    const matchesWorkArea =
+      !filters.workArea ||
+      room.description.toLowerCase().includes("spacious work area");
+    const matchesLuxuryToiletries =
+      !filters.luxuryToiletries ||
+      room.description.toLowerCase().includes("luxury toiletries");
+    const matchesHighSpeedInternet =
+      !filters.highSpeedInternet ||
+      room.description.toLowerCase().includes("high-speed internet");
+    const matchesExecutiveLounge =
+      !filters.executiveLounge ||
+      room.description.toLowerCase().includes("access to executive lounge");
 
-    return matchesSearch && matchesMinibar && matchesSmoking && matchesBreakfast && matchesJacuzzi &&
-           matchesTV && matchesKingBed && matchesPrivateBalcony && matchesHighSpeedWiFi && 
-           matchesPanoramicViews && matchesSpaciousLiving && matchesLuxuriousBathroom && 
-           matchesEspressoMachine && matchesConciergeService && matchesPrivateGarden && 
-           matchesExclusiveLounge;
+    return (
+      matchesSearch &&
+      matchesPrice &&
+      matchesDoubleBeds &&
+      matchesCozySeating &&
+      matchesEnSuiteBathroom &&
+      matchesFlatScreenTV &&
+      matchesBreakfastBuffet &&
+      matchesKingBed &&
+      matchesPrivateBalcony &&
+      matchesDoubleVanity &&
+      matchesRomanticLighting &&
+      matchesChampagneChocolates &&
+      matchesPremiumLinens &&
+      matchesWorkArea &&
+      matchesLuxuryToiletries &&
+      matchesHighSpeedInternet &&
+      matchesExecutiveLounge
+    );
   });
 
   return (
@@ -148,59 +211,60 @@ export default function DoubleRooms() {
       <div className="superior_rooms_wrapper">
         <div className="filter_sidebar">
           <h3>Filter By:</h3>
+          <h4>Room Features</h4>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="minibar"
-                checked={filters.minibar}
+                name="doubleBeds"
+                checked={filters.doubleBeds}
                 onChange={handleFilterChange}
               />
-              Minibar
+              Two Double Beds
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="smoking"
-                checked={filters.smoking}
+                name="cozySeating"
+                checked={filters.cozySeating}
                 onChange={handleFilterChange}
               />
-              Smoking
+              Cozy Seating Area
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="breakfast"
-                checked={filters.breakfast}
+                name="enSuiteBathroom"
+                checked={filters.enSuiteBathroom}
                 onChange={handleFilterChange}
               />
-              Breakfast
+              En-suite Bathroom
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="jacuzzi"
-                checked={filters.jacuzzi}
+                name="flatScreenTV"
+                checked={filters.flatScreenTV}
                 onChange={handleFilterChange}
               />
-              Jacuzzi
+              Flat-screen TV
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="tv"
-                checked={filters.tv}
+                name="breakfastBuffet"
+                checked={filters.breakfastBuffet}
                 onChange={handleFilterChange}
               />
-              TV
+              Complimentary Breakfast Buffet
             </label>
           </div>
           <div>
@@ -229,88 +293,115 @@ export default function DoubleRooms() {
             <label>
               <input
                 type="checkbox"
-                name="highSpeedWiFi"
-                checked={filters.highSpeedWiFi}
+                name="doubleVanity"
+                checked={filters.doubleVanity}
                 onChange={handleFilterChange}
               />
-              High-speed Wi-Fi
+              Double Vanity
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="panoramicViews"
-                checked={filters.panoramicViews}
+                name="romanticLighting"
+                checked={filters.romanticLighting}
                 onChange={handleFilterChange}
               />
-              Panoramic City Views
+              Romantic Lighting
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="spaciousLiving"
-                checked={filters.spaciousLiving}
+                name="champagneChocolates"
+                checked={filters.champagneChocolates}
                 onChange={handleFilterChange}
               />
-              Spacious Living Area
+              Complimentary Champagne and Chocolates
+            </label>
+            </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="premiumLinens"
+                checked={filters.premiumLinens}
+                onChange={handleFilterChange}
+              />
+              Premium Linens
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="luxuriousBathroom"
-                checked={filters.luxuriousBathroom}
+                name="workArea"
+                checked={filters.workArea}
                 onChange={handleFilterChange}
               />
-              Luxurious Bathroom
+              Spacious Work Area
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="espressoMachine"
-                checked={filters.espressoMachine}
+                name="luxuryToiletries"
+                checked={filters.luxuryToiletries}
                 onChange={handleFilterChange}
               />
-              Espresso Machine
+              Luxury Toiletries
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="conciergeService"
-                checked={filters.conciergeService}
+                name="highSpeedInternet"
+                checked={filters.highSpeedInternet}
                 onChange={handleFilterChange}
               />
-              Personalized Concierge Service
+              High-speed Internet
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="privateGarden"
-                checked={filters.privateGarden}
+                name="executiveLounge"
+                checked={filters.executiveLounge}
                 onChange={handleFilterChange}
               />
-              Private Garden Terrace
+              Access to Executive Lounge
             </label>
           </div>
+
+          <h4>Price Range</h4>
           <div>
             <label>
+              Min Price:
               <input
-                type="checkbox"
-                name="exclusiveLounge"
-                checked={filters.exclusiveLounge}
-                onChange={handleFilterChange}
+                type="number"
+                name="min"
+                value={priceRange.min}
+                onChange={handlePriceChange}
+                min="0"
               />
-              Exclusive Lounge
+            </label>
+          </div>
+
+          <div>
+            <label>
+              Max Price:
+              <input
+                type="number"
+                name="max"
+                value={priceRange.max}
+                onChange={handlePriceChange}
+                min="0"
+              />
             </label>
           </div>
         </div>
@@ -319,7 +410,7 @@ export default function DoubleRooms() {
           <h1>Double Suites</h1>
           <input
             type="text"
-            placeholder="Search rooms..."
+            placeholder="Search room description..."
             value={searchQuery}
             onChange={handleSearch}
             className="search-bar"

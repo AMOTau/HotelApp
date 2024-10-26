@@ -1,34 +1,42 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
-import { collection, doc, onSnapshot, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  onSnapshot,
+  updateDoc,
+  arrayUnion,
+  arrayRemove,
+} from "firebase/firestore";
 import { auth, db } from "../firebase/firebase";
 import { addFavoriteSuite, getFavorites } from "../firebase/auth";
 import "./superiorRooms.css";
 import NavBar from "./NavBar";
 
 export default function FamilyRooms() {
-  const [userDoubleRooms, setUserDoubleRooms] = useState([]);
+  const [userFamilyRooms, setUserFamilyRooms] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentUser, setCurrentUser] = useState(null);
   const [favorites, setFavorites] = useState([]);
   const [filters, setFilters] = useState({
-    minibar: false,
-    smoking: false,
-    breakfast: false,
-    jacuzzi: false,
-    tv: false,
-    kingBed: false,
-    privateBalcony: false,
-    highSpeedWiFi: false,
-    panoramicViews: false,
+    queenBeds: false,
+    kidFriendly: false,
     spaciousLiving: false,
-    luxuriousBathroom: false,
-    espressoMachine: false,
-    conciergeService: false,
-    privateGarden: false,
-    exclusiveLounge: false,
+    kitchenette: false,
+    breakfast: false,
+    themedDecor: false,
+    bunkBeds: false,
+    interactiveEntertainment: false,
+    miniKitchenette: false,
+    complimentaryTickets: false,
+    kingBed: false,
+    twinBeds: false,
+    largeLiving: false,
+    twoBathrooms: false,
+    kidsClub: false,
   });
+  const [priceRange, setPriceRange] = useState({ min: 0, max: 10000 });
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -57,7 +65,7 @@ export default function FamilyRooms() {
         id: doc.id,
         ...doc.data(),
       }));
-      setUserDoubleRooms(roomsData);
+      setUserFamilyRooms(roomsData);
     });
 
     return () => unsubscribe();
@@ -73,7 +81,7 @@ export default function FamilyRooms() {
           await updateDoc(userRef, {
             favorites: arrayRemove(roomId),
           });
-          setFavorites(favorites.filter(id => id !== roomId));
+          setFavorites(favorites.filter((id) => id !== roomId));
         } else {
           await updateDoc(userRef, {
             favorites: arrayUnion(roomId),
@@ -95,7 +103,7 @@ export default function FamilyRooms() {
       navigate("/bookingDetails", { state: { room } });
 
       try {
-        const roomRef = doc(db, "superior", room.id);
+        const roomRef = doc(db, "family", room.id);
         await updateDoc(roomRef, {
           available: false,
         });
@@ -116,30 +124,85 @@ export default function FamilyRooms() {
     });
   };
 
-  const filteredRooms = userDoubleRooms.filter((room) => {
-    const matchesSearch = room.description.toLowerCase().includes(searchQuery.toLowerCase());
+  const handlePriceChange = (event) => {
+    setPriceRange({
+      ...priceRange,
+      [event.target.name]: event.target.value,
+    });
+  };
 
-    const matchesMinibar = !filters.minibar || room.description.toLowerCase().includes("minibar");
-    const matchesSmoking = !filters.smoking || room.description.toLowerCase().includes("smoking");
-    const matchesBreakfast = !filters.breakfast || room.description.toLowerCase().includes("breakfast");
-    const matchesJacuzzi = !filters.jacuzzi || room.description.toLowerCase().includes("jacuzzi");
-    const matchesTV = !filters.tv || room.description.toLowerCase().includes("tv");
-    const matchesKingBed = !filters.kingBed || room.description.toLowerCase().includes("king-sized bed");
-    const matchesPrivateBalcony = !filters.privateBalcony || room.description.toLowerCase().includes("private balcony");
-    const matchesHighSpeedWiFi = !filters.highSpeedWiFi || room.description.toLowerCase().includes("high-speed wi-fi");
-    const matchesPanoramicViews = !filters.panoramicViews || room.description.toLowerCase().includes("panoramic city views");
-    const matchesSpaciousLiving = !filters.spaciousLiving || room.description.toLowerCase().includes("spacious living area");
-    const matchesLuxuriousBathroom = !filters.luxuriousBathroom || room.description.toLowerCase().includes("luxurious bathroom");
-    const matchesEspressoMachine = !filters.espressoMachine || room.description.toLowerCase().includes("espresso machine");
-    const matchesConciergeService = !filters.conciergeService || room.description.toLowerCase().includes("personalized concierge service");
-    const matchesPrivateGarden = !filters.privateGarden || room.description.toLowerCase().includes("private garden terrace");
-    const matchesExclusiveLounge = !filters.exclusiveLounge || room.description.toLowerCase().includes("exclusive lounge");
+  const filteredRooms = userFamilyRooms.filter((room) => {
+    const matchesSearch = room.description
+      .toLowerCase()
+      .includes(searchQuery.toLowerCase());
+    const matchesPrice =
+      room.price >= priceRange.min && room.price <= priceRange.max;
 
-    return matchesSearch && matchesMinibar && matchesSmoking && matchesBreakfast && matchesJacuzzi &&
-           matchesTV && matchesKingBed && matchesPrivateBalcony && matchesHighSpeedWiFi && 
-           matchesPanoramicViews && matchesSpaciousLiving && matchesLuxuriousBathroom && 
-           matchesEspressoMachine && matchesConciergeService && matchesPrivateGarden && 
-           matchesExclusiveLounge;
+    const matchesQueenBeds =
+      !filters.queenBeds ||
+      room.description.toLowerCase().includes("queen-sized beds");
+    const matchesKidFriendly =
+      !filters.kidFriendly ||
+      room.description.toLowerCase().includes("kid-friendly decor");
+    const matchesSpaciousLiving =
+      !filters.spaciousLiving ||
+      room.description.toLowerCase().includes("spacious living area");
+    const matchesKitchenette =
+      !filters.kitchenette ||
+      room.description.toLowerCase().includes("kitchenette with microwave and fridge");
+    const matchesBreakfast =
+      !filters.breakfast ||
+      room.description.toLowerCase().includes("complimentary breakfast for the whole family");
+    const matchesThemedDecor =
+      !filters.themedDecor ||
+      room.description.toLowerCase().includes("themed decor");
+    const matchesBunkBeds =
+      !filters.bunkBeds ||
+      room.description.toLowerCase().includes("bunk beds for kids");
+    const matchesInteractiveEntertainment =
+      !filters.interactiveEntertainment ||
+      room.description.toLowerCase().includes("interactive entertainment system");
+    const matchesMiniKitchenette =
+      !filters.miniKitchenette ||
+      room.description.toLowerCase().includes("mini kitchenette with snacks");
+    const matchesComplimentaryTickets =
+      !filters.complimentaryTickets ||
+      room.description.toLowerCase().includes("complimentary tickets to nearby attractions");
+    const matchesKingBed =
+      !filters.kingBed ||
+      room.description.toLowerCase().includes("master bedroom with king-sized bed");
+    const matchesTwinBeds =
+      !filters.twinBeds ||
+      room.description.toLowerCase().includes("second bedroom with twin beds");
+    const matchesLargeLiving =
+      !filters.largeLiving ||
+      room.description.toLowerCase().includes("large living and dining area");
+    const matchesTwoBathrooms =
+      !filters.twoBathrooms ||
+      room.description.toLowerCase().includes("two bathrooms with luxury amenities");
+    const matchesKidsClub =
+      !filters.kidsClub ||
+      room.description.toLowerCase().includes("access to kids’ club and family activities");
+
+    return (
+      matchesSearch &&
+      matchesPrice &&
+      matchesQueenBeds &&
+      matchesKidFriendly &&
+      matchesSpaciousLiving &&
+      matchesKitchenette &&
+      matchesBreakfast &&
+      matchesThemedDecor &&
+      matchesBunkBeds &&
+      matchesInteractiveEntertainment &&
+      matchesMiniKitchenette &&
+      matchesComplimentaryTickets &&
+      matchesKingBed &&
+      matchesTwinBeds &&
+      matchesLargeLiving &&
+      matchesTwoBathrooms &&
+      matchesKidsClub
+    );
   });
 
   return (
@@ -148,103 +211,27 @@ export default function FamilyRooms() {
       <div className="superior_rooms_wrapper">
         <div className="filter_sidebar">
           <h3>Filter By:</h3>
+          <h4>Room Features</h4>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="minibar"
-                checked={filters.minibar}
+                name="queenBeds"
+                checked={filters.queenBeds}
                 onChange={handleFilterChange}
               />
-              Minibar
+              Two Connecting Rooms with Queen-sized Beds
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="smoking"
-                checked={filters.smoking}
+                name="kidFriendly"
+                checked={filters.kidFriendly}
                 onChange={handleFilterChange}
               />
-              Smoking
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="breakfast"
-                checked={filters.breakfast}
-                onChange={handleFilterChange}
-              />
-              Breakfast
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="jacuzzi"
-                checked={filters.jacuzzi}
-                onChange={handleFilterChange}
-              />
-              Jacuzzi
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="tv"
-                checked={filters.tv}
-                onChange={handleFilterChange}
-              />
-              TV
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="kingBed"
-                checked={filters.kingBed}
-                onChange={handleFilterChange}
-              />
-              King-sized Bed
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="privateBalcony"
-                checked={filters.privateBalcony}
-                onChange={handleFilterChange}
-              />
-              Private Balcony
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="highSpeedWiFi"
-                checked={filters.highSpeedWiFi}
-                onChange={handleFilterChange}
-              />
-              High-speed Wi-Fi
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="panoramicViews"
-                checked={filters.panoramicViews}
-                onChange={handleFilterChange}
-              />
-              Panoramic City Views
+              Kid-friendly Decor and Amenities
             </label>
           </div>
           <div>
@@ -255,62 +242,166 @@ export default function FamilyRooms() {
                 checked={filters.spaciousLiving}
                 onChange={handleFilterChange}
               />
-              Spacious Living Area
+              Spacious Living Area with Board Games
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="luxuriousBathroom"
-                checked={filters.luxuriousBathroom}
+                name="kitchenette"
+                checked={filters.kitchenette}
                 onChange={handleFilterChange}
               />
-              Luxurious Bathroom
+              Kitchenette with Microwave and Fridge
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="espressoMachine"
-                checked={filters.espressoMachine}
+                name="breakfast"
+                checked={filters.breakfast}
                 onChange={handleFilterChange}
               />
-              Espresso Machine
+              Complimentary Breakfast for the Whole Family
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="conciergeService"
-                checked={filters.conciergeService}
+                name="themedDecor"
+                checked={filters.themedDecor}
                 onChange={handleFilterChange}
               />
-              Personalized Concierge Service
+              Themed Decor (e.g., Jungle, Space)
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="privateGarden"
-                checked={filters.privateGarden}
+                name="bunkBeds"
+                checked={filters.bunkBeds}
                 onChange={handleFilterChange}
               />
-              Private Garden Terrace
+              Bunk Beds for Kids
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="exclusiveLounge"
-                checked={filters.exclusiveLounge}
+                name="interactiveEntertainment"
+                checked={filters.interactiveEntertainment}
                 onChange={handleFilterChange}
               />
-              Exclusive Lounge
+              Interactive Entertainment System
+            </label>
+          </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="miniKitchenette"
+                checked={filters.miniKitchenette}
+                onChange={handleFilterChange}
+              />
+              Mini Kitchenette with Snacks
+            </label>
+          </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="complimentaryTickets"
+                checked={filters.complimentaryTickets}
+                onChange={handleFilterChange}
+              />
+              Complimentary Tickets to Nearby Attractions
+              </label>
+          </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="kingBed"
+                checked={filters.kingBed}
+                onChange={handleFilterChange}
+              />
+              Master Bedroom with King-sized Bed
+            </label>
+          </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="twinBeds"
+                checked={filters.twinBeds}
+                onChange={handleFilterChange}
+              />
+              Second Bedroom with Twin Beds
+            </label>
+          </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="largeLiving"
+                checked={filters.largeLiving}
+                onChange={handleFilterChange}
+              />
+              Large Living and Dining Area
+            </label>
+          </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="twoBathrooms"
+                checked={filters.twoBathrooms}
+                onChange={handleFilterChange}
+              />
+              Two Bathrooms with Luxury Amenities
+            </label>
+          </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="kidsClub"
+                checked={filters.kidsClub}
+                onChange={handleFilterChange}
+              />
+              Access to Kids’ Club and Family Activities
+            </label>
+          </div>
+
+          <h4>Price Range</h4>
+          <div>
+            <label>
+              Min Price:
+              <input
+                type="number"
+                name="min"
+                value={priceRange.min}
+                onChange={handlePriceChange}
+                min="0"
+              />
+            </label>
+          </div>
+
+          <div>
+            <label>
+              Max Price:
+              <input
+                type="number"
+                name="max"
+                value={priceRange.max}
+                onChange={handlePriceChange}
+                min="0"
+              />
             </label>
           </div>
         </div>
@@ -319,47 +410,47 @@ export default function FamilyRooms() {
           <h1>Family Suites</h1>
           <input
             type="text"
-            placeholder="Search rooms..."
+            placeholder="Search room description..."
             value={searchQuery}
             onChange={handleSearch}
             className="search-bar"
           />
           <div>
-            {filteredRooms.map((double_room, index) => (
-              <div key={double_room.id} className={`superior${index + 1}`}>
+            {filteredRooms.map((family_room, index) => (
+              <div key={family_room.id} className={`superior${index + 1}`}>
                 <div className="image">
-                  <span onClick={() => handleFavorite(double_room.id)}>
-                    {favorites.includes(double_room.id) ? (
+                  <span onClick={() => handleFavorite(family_room.id)}>
+                    {favorites.includes(family_room.id) ? (
                       <FaHeart color="pink" />
                     ) : (
                       <FaRegHeart />
                     )}
                   </span>
-                  <img src={double_room.main_image} alt={double_room.name} />
+                  <img src={family_room.main_image} alt={family_room.name} />
                 </div>
                 <div className="suitesss">
-                  <h2>{double_room.name}</h2>
-                  {double_room.description.split("\n").map((line, index) => (
+                  <h2>{family_room.name}</h2>
+                  {family_room.description.split("\n").map((line, index) => (
                     <p key={index}>{line}</p>
                   ))}
 
                   <div className="text-wrapper">
                     <p className="price">
-                      R{double_room.price}
+                      R{family_room.price}
                       <br />
                       <span className="perNight">per night</span>
                     </p>
                     <p
                       className="available"
-                      style={{ color: double_room.available ? "green" : "red" }}
+                      style={{ color: family_room.available ? "green" : "red" }}
                     >
-                      {double_room.available ? "Available" : "Unavailable"}
+                      {family_room.available ? "Available" : "Unavailable"}
                     </p>
                   </div>
 
                   <button
-                    disabled={!double_room.available}
-                    onClick={() => handleReserve(double_room)}
+                    disabled={!family_room.available}
+                    onClick={() => handleReserve(family_room)}
                   >
                     Reserve
                   </button>
