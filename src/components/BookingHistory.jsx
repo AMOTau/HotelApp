@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/authContext";
 import { getFirestore, collection, query, where, getDocs } from "firebase/firestore";
+import { useNavigate } from "react-router-dom";
 import ReviewForm from "./ReviewForm";
 import "./bookingHistory.css";
 
@@ -9,6 +10,7 @@ export default function BookingHistory() {
   const [bookings, setBookings] = useState([]);
   const [selectedBookingId, setSelectedBookingId] = useState(null);
   const db = getFirestore();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchBookings = async () => {
@@ -62,9 +64,14 @@ export default function BookingHistory() {
     setSelectedBookingId(null);
   };
 
+  const handleBack = () => {
+    navigate(-1);
+  };
+
   return (
     <div className="bookingHistoryContainer">
       <h1>Booking History</h1>
+      <button onClick={handleBack} className="backButton">Back</button>
       {bookings.length > 0 ? (
         bookings.map((booking) => (
           <div key={booking.id} className="bookingCard">

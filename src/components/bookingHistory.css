@@ -2,34 +2,53 @@
 
 .bookingHistoryContainer {
   padding: 20px;
-  /* background-color: #0b0c0e;  */
-  color: #ecf0f1; 
-  border-radius: 12px; 
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+  color: #333; 
+  border-radius: 12px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bookingHistoryContainer h1{
+  color: rgb(214, 60, 85);
+  text-align: center;
 }
 
 .bookingCard {
-  border: 1px solid #333; 
-  padding: 20px; 
-  margin-bottom: 20px; 
-  border-radius: 12px; 
-  background-color: #012f24; 
-  color: #ecf0f1;
+  border: 1px solid #302f2f; 
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  color: #333; 
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); 
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 .bookingCard:hover {
-  transform: translateY(-8px); 
+  transform: translateY(-8px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); 
-  background-color: #363c43; 
+}
+
+.backButton {
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  background-color: rgb(214, 60, 85);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.backButton:hover {
+  background-color: #d63c55;
 }
 
 .bookingCard p {
-  margin: 5px 0; 
+  margin: 5px 0;
+  color: #555; 
 }
 
 .bookingCard h1, .bookingCard h2, .bookingCard h3 {
-  margin: 0 0 10px; 
-  font-weight: 700; 
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: #333; 
 }
