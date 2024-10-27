@@ -24,8 +24,11 @@ export default function EditProfile() {
       navigate('/bookingDetails', { state: { room } });
     } catch (error) {
       console.error("Error updating profile: ", error);
-      
     }
+  };
+
+  const handleBack = () => {
+    navigate(-1);
   };
 
   return (
@@ -38,6 +41,7 @@ export default function EditProfile() {
         onChange={(e) => setName(e.target.value)}
       />
       <button onClick={handleSaveProfile}>Save</button>
+      <button onClick={handleBack} style={{ marginTop: '10px' }}>Back</button>
     </div>
   );
 }

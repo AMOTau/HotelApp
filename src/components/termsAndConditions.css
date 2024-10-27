@@ -1,17 +1,17 @@
-
 .termsContainer {
     max-width: 800px;
     margin: 50px auto;
     padding: 20px;
-    background-color: white;
-    border: 1px solid white;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    color: black;
+    background-color: rgba(214, 212, 212, 0.9);
+    border: 1px solid #302f2f;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    color: #333;
+    font-family: 'Arial', sans-serif;
 }
 
 .termsContainer h1 {
     font-size: 36px;
-    color: white;
+    color: rgb(214, 60, 85);
     text-align: center;
     margin-bottom: 20px;
 }
@@ -19,7 +19,7 @@
 .termsContainer p {
     font-size: 18px;
     line-height: 1.6;
-    color: black;
+    color: #333;
 }
 
 .termsContainer ul {
@@ -29,19 +29,19 @@
 
 .termsContainer li {
     margin-bottom: 10px;
-    color: black;
+    color: #333;
 }
 
 .termsContainer h2 {
-    color: white;
+    color: rgb(214, 60, 85);
     margin-top: 20px;
     font-size: 24px;
-    border-bottom: 1px solid gold;
+    border-bottom: 1px solid rgb(214, 60, 85);
     padding-bottom: 5px;
 }
 
 .termsContainer a {
-    color: gold;
+    color: rgb(214, 60, 85); 
     text-decoration: none;
 }
 
@@ -51,34 +51,10 @@
 
 .termsContainer ol {
     padding-left: 20px;
-    color: black;
+    color: #333;
 }
 
 .termsContainer ol li {
     margin-bottom: 15px;
-    color: black;
+    color: #333; 
 }
-
-.termsContainer {
-    font-family: 'Arial', sans-serif;
-}
-
-.termsContainer {
-    background-color: black;
-    color: white;
-    padding: 30px;
-}
-
-.termsContainer h1 {
-    color: gold;
-}
-
-.termsContainer p, .termsContainer ol, .termsContainer li {
-    color: white;
-}
-
-.termsContainer a {
-    color: gold;
-    text-decoration: underline;
-}
-
