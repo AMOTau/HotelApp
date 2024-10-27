@@ -20,21 +20,16 @@ export default function SingleRooms() {
   const [currentUser, setCurrentUser] = useState(null);
   const [favorites, setFavorites] = useState([]);
   const [filters, setFilters] = useState({
-    minibar: false,
-    smoking: false,
-    breakfast: false,
-    jacuzzi: false,
-    tv: false,
-    kingBed: false,
-    privateBalcony: false,
-    highSpeedWiFi: false,
-    panoramicViews: false,
-    spaciousLiving: false,
-    luxuriousBathroom: false,
-    espressoMachine: false,
-    conciergeService: false,
-    privateGarden: false,
-    exclusiveLounge: false,
+    memoryFoamMattress: false,
+    ergonomicChair: false,
+    walkInShower: false,
+    streamingServices: false,
+    bottledWaterCoffee: false,
+    premiumBedding: false,
+    workDeskSupplies: false,
+    highSpeedInternet: false,
+    luxuryToiletries: false,
+    businessCenterAccess: false,
   });
   const [priceRange, setPriceRange] = useState({ min: 0, max: 10000 });
   const navigate = useNavigate();
@@ -138,66 +133,50 @@ export default function SingleRooms() {
     const matchesPrice =
       room.price >= priceRange.min && room.price <= priceRange.max;
 
-    const matchesMinibar =
-      !filters.minibar || room.description.toLowerCase().includes("minibar");
-    const matchesSmoking =
-      !filters.smoking || room.description.toLowerCase().includes("smoking");
-    const matchesBreakfast =
-      !filters.breakfast ||
-      room.description.toLowerCase().includes("breakfast");
-    const matchesJacuzzi =
-      !filters.jacuzzi || room.description.toLowerCase().includes("jacuzzi");
-    const matchesTV =
-      !filters.tv || room.description.toLowerCase().includes("tv");
-    const matchesKingBed =
-      !filters.kingBed ||
-      room.description.toLowerCase().includes("king-sized bed");
-    const matchesPrivateBalcony =
-      !filters.privateBalcony ||
-      room.description.toLowerCase().includes("private balcony");
-    const matchesHighSpeedWiFi =
-      !filters.highSpeedWiFi ||
-      room.description.toLowerCase().includes("high-speed wi-fi");
-    const matchesPanoramicViews =
-      !filters.panoramicViews ||
-      room.description.toLowerCase().includes("panoramic city views");
-    const matchesSpaciousLiving =
-      !filters.spaciousLiving ||
-      room.description.toLowerCase().includes("spacious living area");
-    const matchesLuxuriousBathroom =
-      !filters.luxuriousBathroom ||
-      room.description.toLowerCase().includes("luxurious bathroom");
-    const matchesEspressoMachine =
-      !filters.espressoMachine ||
-      room.description.toLowerCase().includes("espresso machine");
-    const matchesConciergeService =
-      !filters.conciergeService ||
-      room.description.toLowerCase().includes("personalized concierge service");
-    const matchesPrivateGarden =
-      !filters.privateGarden ||
-      room.description.toLowerCase().includes("private garden terrace");
-    const matchesExclusiveLounge =
-      !filters.exclusiveLounge ||
-      room.description.toLowerCase().includes("exclusive lounge");
+    const matchesMemoryFoamMattress =
+      !filters.memoryFoamMattress ||
+      room.description.toLowerCase().includes("memory foam mattress");
+    const matchesErgonomicChair =
+      !filters.ergonomicChair ||
+      room.description.toLowerCase().includes("ergonomic chair");
+    const matchesWalkInShower =
+      !filters.walkInShower ||
+      room.description.toLowerCase().includes("walk-in shower");
+    const matchesStreamingServices =
+      !filters.streamingServices ||
+      room.description.toLowerCase().includes("streaming services");
+    const matchesBottledWaterCoffee =
+      !filters.bottledWaterCoffee ||
+      room.description.toLowerCase().includes("bottled water and coffee");
+    const matchesPremiumBedding =
+      !filters.premiumBedding ||
+      room.description.toLowerCase().includes("premium bedding");
+    const matchesWorkDeskSupplies =
+      !filters.workDeskSupplies ||
+      room.description.toLowerCase().includes("work desk with office supplies");
+    const matchesHighSpeedInternet =
+      !filters.highSpeedInternet ||
+      room.description.toLowerCase().includes("high-speed internet");
+    const matchesLuxuryToiletries =
+      !filters.luxuryToiletries ||
+      room.description.toLowerCase().includes("luxury toiletries");
+    const matchesBusinessCenterAccess =
+      !filters.businessCenterAccess ||
+      room.description.toLowerCase().includes("access to business center");
 
     return (
       matchesSearch &&
       matchesPrice &&
-      matchesMinibar &&
-      matchesSmoking &&
-      matchesBreakfast &&
-      matchesJacuzzi &&
-      matchesTV &&
-      matchesKingBed &&
-      matchesPrivateBalcony &&
-      matchesHighSpeedWiFi &&
-      matchesPanoramicViews &&
-      matchesSpaciousLiving &&
-      matchesLuxuriousBathroom &&
-      matchesEspressoMachine &&
-      matchesConciergeService &&
-      matchesPrivateGarden &&
-      matchesExclusiveLounge
+      matchesMemoryFoamMattress &&
+      matchesErgonomicChair &&
+      matchesWalkInShower &&
+      matchesStreamingServices &&
+      matchesBottledWaterCoffee &&
+      matchesPremiumBedding &&
+      matchesWorkDeskSupplies &&
+      matchesHighSpeedInternet &&
+      matchesLuxuryToiletries &&
+      matchesBusinessCenterAccess
     );
   });
 
@@ -207,27 +186,50 @@ export default function SingleRooms() {
       <div className="superior_rooms_wrapper">
         <div className="filter_sidebar">
           <h3>Filter By:</h3>
-          <h4>Kitchen</h4>
+          <h4>Bedroom</h4>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="minibar"
-                checked={filters.minibar}
+                name="memoryFoamMattress"
+                checked={filters.memoryFoamMattress}
                 onChange={handleFilterChange}
               />
-              Minibar
+              Memory Foam Mattress
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="espressoMachine"
-                checked={filters.espressoMachine}
+                name="premiumBedding"
+                checked={filters.premiumBedding}
                 onChange={handleFilterChange}
               />
-              Espresso Machine
+              Premium Bedding
+            </label>
+          </div>
+          <h4>Workspace</h4>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="ergonomicChair"
+                checked={filters.ergonomicChair}
+                onChange={handleFilterChange}
+              />
+              Ergonomic Chair
+            </label>
+          </div>
+          <div>
+            <label>
+              <input
+                type="checkbox"
+                name="workDeskSupplies"
+                checked={filters.workDeskSupplies}
+                onChange={handleFilterChange}
+              />
+              Work Desk with Office Supplies
             </label>
           </div>
           <h4>Bathroom</h4>
@@ -235,189 +237,70 @@ export default function SingleRooms() {
             <label>
               <input
                 type="checkbox"
-                name="jacuzzi"
-                checked={filters.jacuzzi}
+                name="walkInShower"
+                checked={filters.walkInShower}
                 onChange={handleFilterChange}
               />
-              Jacuzzi
+              Walk-in Shower
             </label>
           </div>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="luxuriousBathroom"
-                checked={filters.luxuriousBathroom}
+                name="luxuryToiletries"
+                checked={filters.luxuryToiletries}
                 onChange={handleFilterChange}
               />
-              Luxurious Bathroom
+              Luxury Toiletries
             </label>
           </div>
-          <h4>Outdoors</h4>
+          <h4>Entertainment</h4>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="privateBalcony"
-                checked={filters.privateBalcony}
+                name="streamingServices"
+                checked={filters.streamingServices}
                 onChange={handleFilterChange}
               />
-              Private Balcony
+              Streaming Services
             </label>
           </div>
+          <h4>Complimentary</h4>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="privateGarden"
-                checked={filters.privateGarden}
+                name="bottledWaterCoffee"
+                checked={filters.bottledWaterCoffee}
                 onChange={handleFilterChange}
               />
-              Private Garden Terrace
+              Bottled Water and Coffee
             </label>
           </div>
+          <h4>Internet</h4>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="exclusiveLounge"
-                checked={filters.exclusiveLounge}
+                name="highSpeedInternet"
+                checked={filters.highSpeedInternet}
                 onChange={handleFilterChange}
               />
-              Exclusive Lounge
+              High-speed Internet
             </label>
           </div>
-          <h4>Other</h4>
+          <h4>Business</h4>
           <div>
             <label>
               <input
                 type="checkbox"
-                name="smoking"
-                checked={filters.smoking}
+                name="businessCenterAccess"
+                checked={filters.businessCenterAccess}
                 onChange={handleFilterChange}
               />
-              Smoking
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="breakfast"
-                checked={filters.breakfast}
-                onChange={handleFilterChange}
-              />
-              Breakfast
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="tv"
-                checked={filters.tv}
-                onChange={handleFilterChange}
-              />
-              TV
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="kingBed"
-                checked={filters.kingBed}
-                onChange={handleFilterChange}
-              />
-              King-sized Bed
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="highSpeedWiFi"
-                checked={filters.highSpeedWiFi}
-                onChange={handleFilterChange}
-              />
-              High-speed Wi-Fi
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="panoramicViews"
-                checked={filters.panoramicViews}
-                onChange={handleFilterChange}
-              />
-              Panoramic City Views
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="spaciousLiving"
-                checked={filters.spaciousLiving}
-                onChange={handleFilterChange}
-              />
-              Spacious Living Area
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="luxuriousBathroom"
-                checked={filters.luxuriousBathroom}
-                onChange={handleFilterChange}
-              />
-              Luxurious Bathroom
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="espressoMachine"
-                checked={filters.espressoMachine}
-                onChange={handleFilterChange}
-              />
-              Espresso Machine
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="conciergeService"
-                checked={filters.conciergeService}
-                onChange={handleFilterChange}
-              />
-              Personalized Concierge Service
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="privateGarden"
-                checked={filters.privateGarden}
-                onChange={handleFilterChange}
-              />
-              Private Garden Terrace
-            </label>
-          </div>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="exclusiveLounge"
-                checked={filters.exclusiveLounge}
-                onChange={handleFilterChange}
-              />
-              Exclusive Lounge
+              Access to Business Center
             </label>
           </div>
 
@@ -436,7 +319,7 @@ export default function SingleRooms() {
           </div>
 
           <div>
-            <label>
+          <label>
               Max Price:
               <input
                 type="number"
