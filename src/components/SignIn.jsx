@@ -63,13 +63,29 @@ export default function SignIn() {
         }
       } catch (error) {
         console.error("Sign-in error:", error);
-        setErrorMessage(error.message);
+        setErrorMessage(getFriendlyErrorMessage(error.code));
       } finally {
         setIsSigningIn(false);
       }
     }
   };
-  
+
+  const getFriendlyErrorMessage = (errorCode) => {
+    switch (errorCode) {
+      case 'auth/invalid-email':
+        return 'The email address is not valid.';
+      case 'auth/user-disabled':
+        return 'This user has been disabled.';
+      case 'auth/user-not-found':
+        return 'No user found with this email.';
+      case 'auth/wrong-password':
+        return 'Incorrect password. Please try again.';
+      case 'auth/invalid-credential':
+        return 'The credentials provided are invalid. Please check your email and password.';
+      default:
+        return 'An unexpected error occurred. Please try again later.';
+    }
+  };
 
   return (
     <div className="signInContainer">
