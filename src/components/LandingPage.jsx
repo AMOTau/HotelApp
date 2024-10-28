@@ -14,6 +14,9 @@ import bar from "../assets/bar.jpg";
 import gym from "../assets/gym.jpg";
 import jacuzzi from "../assets/jacuzzi.jpg";
 import spa from "../assets/spa.jpg";
+import restaurant from "../assets/restaurant.jpg";
+import gaming from "../assets/gaming.jpg";
+import bathroom from "../assets/bathroom.jpg";
 import "./landingPage.css";
 import Footer from "./Footer";
 import { MdPool } from "react-icons/md";
@@ -68,7 +71,7 @@ export default function LandingPage() {
     setMenuOpen(!menuOpen);
   };
 
-  const amenityImages = [pool, spa, gym, bar, jacuzzi];
+  const amenityImages = [pool, spa, gym, bar, jacuzzi, restaurant, gaming, bathroom];
 
   return (
     <div className="landingPageContainer">
@@ -79,7 +82,7 @@ export default function LandingPage() {
         <button className="hamburger" onClick={toggleMenu}>
           ☰
         </button>
-        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+        <div className={`nav-links ${menuOpen ? "open" : ""}`} id="navss">
           <a href="/suites" className="nav-link">Suites</a>
           <a href="/about" className="nav-link">About</a>
           <a href="#contact-section" className="nav-link">Contact</a> 

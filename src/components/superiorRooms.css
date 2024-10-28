@@ -71,6 +71,7 @@
 .available {
   color: rgb(214, 60, 85);
   text-align: right;
+  margin-right: 2%;
 }
 
 .superior1, .superior2, .superior3, .double1, .double2, .double3, .family1, .family2, .family3, .single1, .single2, .single3 {

@@ -29,7 +29,7 @@
 }
 
 .nav .nav-link:hover {
-  color: #000;
+  color: #fff;
 }
 
 .hamburger {
@@ -99,19 +99,25 @@
   position: absolute; 
   top: 20%; 
   right: 5%; 
-  background: rgba(214, 212, 212, 0.9);
+  background: rgba(0, 0, 0, 0.5);
   padding: 20px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
   width: 25vw;
   z-index: 2;
+  color: rgb(214, 60, 85);
 }
 
 .box h2{
   text-align: center;
+  
 }
 
 .innerBox {
   margin-bottom: 15px;
+}
+
+.innerBox label{
+  color: white;
 }
 
 label {
@@ -123,23 +129,25 @@ label {
 .landing-pic-container input {
   width: 100%;
   padding: 10px;
-  border-bottom: 1px solid #302f2f;
+  border-bottom: 1px solid #686767;
   font-size: 1em;
-  background-color:rgba(196, 192, 192, 0.9) ;
+  background-color:transparent;
   border-top: 0;
   border-left: 0;
   border-right: 0;
+  color: white;
 }
 
 .landing-pic-container select {
   width: 100%;
   padding: 10px;
-  border-bottom: 1px solid #302f2f;
+  border-bottom: 1px solid #686767;
   font-size: 1em;
-  background-color:rgba(196, 192, 192, 0.9) ;
+  background-color:transparent;
   border-top: 0;
   border-left: 0;
   border-right: 0;
+  color: white;
 }
 
 .landing-pic-container button {

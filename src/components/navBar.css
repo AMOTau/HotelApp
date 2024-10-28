@@ -13,7 +13,6 @@
     height: 60px;
     z-index: 1;
     width: 100%;
-    max-width: 1500px;
     padding: 0 24px;
 }
 
@@ -63,7 +62,7 @@
     height: 60px;
 }
 
-.nav-links {
+.nav-linkss {
     color: #333; 
     text-decoration: none;
     padding: 0 1rem;
@@ -72,7 +71,7 @@
     align-items: center;
 }
 
-.nav-links:hover {
+.nav-linkss:hover {
     background-color: rgb(255, 105, 180); 
     color: white;
     border-radius: 4px;
