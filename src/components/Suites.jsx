@@ -22,7 +22,7 @@ export default function Suites() {
             <Link to="/familyRooms">
               <img src={family_room} className="images" alt="Deluxe Family Room" />
             </Link>
-            <p className='roomText'>Deluxe Family Suite<span>Spacious and perfect for families, offering comfort with modern amenities.</span></p>
+            <p className='roomText'>Deluxe Family Suite<span>Spacious and perfect for families, offering extra comfort.</span></p>
           </div>
           <div className="sui double">
             <Link to="/doubleRooms">
