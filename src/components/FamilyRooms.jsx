@@ -37,6 +37,7 @@ export default function FamilyRooms() {
     kidsClub: false,
   });
   const [priceRange, setPriceRange] = useState({ min: 0, max: 10000 });
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -131,6 +132,14 @@ export default function FamilyRooms() {
     });
   };
 
+  const toggleSidebar = () => {
+    setSidebarOpen(!sidebarOpen);
+  };
+
+  const closeSidebar = () => {
+    setSidebarOpen(false);
+  };
+
   const filteredRooms = userFamilyRooms.filter((room) => {
     const matchesSearch = room.description
       .toLowerCase()
@@ -209,7 +218,13 @@ export default function FamilyRooms() {
     <div>
       <NavBar />
       <div className="superior_rooms_wrapper">
-        <div className="filter_sidebar">
+      <div className="hamburger" onClick={toggleSidebar}>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <div className={`overlay ${sidebarOpen ? "open" : ""}`} onClick={closeSidebar}></div>
+        <div className={`filter_sidebar ${sidebarOpen ? "open" : ""}`}>
           <h3>Filter By:</h3>
           <h4>Room Features</h4>
           <div>
