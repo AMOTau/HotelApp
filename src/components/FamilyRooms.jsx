@@ -12,7 +12,7 @@ import {
 import { auth, db } from "../firebase/firebase";
 import { addFavoriteSuite, getFavorites } from "../firebase/auth";
 import "./superiorRooms.css";
-import NavBar from "./NavBar";
+import NavBar from "./Navbar";
 
 export default function FamilyRooms() {
   const [userFamilyRooms, setUserFamilyRooms] = useState([]);
@@ -158,10 +158,14 @@ export default function FamilyRooms() {
       room.description.toLowerCase().includes("spacious living area");
     const matchesKitchenette =
       !filters.kitchenette ||
-      room.description.toLowerCase().includes("kitchenette with microwave and fridge");
+      room.description
+        .toLowerCase()
+        .includes("kitchenette with microwave and fridge");
     const matchesBreakfast =
       !filters.breakfast ||
-      room.description.toLowerCase().includes("complimentary breakfast for the whole family");
+      room.description
+        .toLowerCase()
+        .includes("complimentary breakfast for the whole family");
     const matchesThemedDecor =
       !filters.themedDecor ||
       room.description.toLowerCase().includes("themed decor");
@@ -170,16 +174,22 @@ export default function FamilyRooms() {
       room.description.toLowerCase().includes("bunk beds for kids");
     const matchesInteractiveEntertainment =
       !filters.interactiveEntertainment ||
-      room.description.toLowerCase().includes("interactive entertainment system");
+      room.description
+        .toLowerCase()
+        .includes("interactive entertainment system");
     const matchesMiniKitchenette =
       !filters.miniKitchenette ||
       room.description.toLowerCase().includes("mini kitchenette with snacks");
     const matchesComplimentaryTickets =
       !filters.complimentaryTickets ||
-      room.description.toLowerCase().includes("complimentary tickets to nearby attractions");
+      room.description
+        .toLowerCase()
+        .includes("complimentary tickets to nearby attractions");
     const matchesKingBed =
       !filters.kingBed ||
-      room.description.toLowerCase().includes("master bedroom with king-sized bed");
+      room.description
+        .toLowerCase()
+        .includes("master bedroom with king-sized bed");
     const matchesTwinBeds =
       !filters.twinBeds ||
       room.description.toLowerCase().includes("second bedroom with twin beds");
@@ -188,10 +198,14 @@ export default function FamilyRooms() {
       room.description.toLowerCase().includes("large living and dining area");
     const matchesTwoBathrooms =
       !filters.twoBathrooms ||
-      room.description.toLowerCase().includes("two bathrooms with luxury amenities");
+      room.description
+        .toLowerCase()
+        .includes("two bathrooms with luxury amenities");
     const matchesKidsClub =
       !filters.kidsClub ||
-      room.description.toLowerCase().includes("access to kids’ club and family activities");
+      room.description
+        .toLowerCase()
+        .includes("access to kids’ club and family activities");
 
     return (
       matchesSearch &&
@@ -218,12 +232,15 @@ export default function FamilyRooms() {
     <div>
       <NavBar />
       <div className="superior_rooms_wrapper">
-      <div className="hamburger" onClick={toggleSidebar}>
+        <div className="hamburger" onClick={toggleSidebar}>
           <div></div>
           <div></div>
           <div></div>
         </div>
-        <div className={`overlay ${sidebarOpen ? "open" : ""}`} onClick={closeSidebar}></div>
+        <div
+          className={`overlay ${sidebarOpen ? "open" : ""}`}
+          onClick={closeSidebar}
+        ></div>
         <div className={`filter_sidebar ${sidebarOpen ? "open" : ""}`}>
           <h3>Filter By:</h3>
           <h4>Room Features</h4>
@@ -335,7 +352,7 @@ export default function FamilyRooms() {
                 onChange={handleFilterChange}
               />
               Complimentary Tickets to Nearby Attractions
-              </label>
+            </label>
           </div>
           <div>
             <label>

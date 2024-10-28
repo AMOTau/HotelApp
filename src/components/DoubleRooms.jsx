@@ -12,7 +12,7 @@ import {
 import { auth, db } from "../firebase/firebase";
 import { addFavoriteSuite, getFavorites } from "../firebase/auth";
 import "./superiorRooms.css";
-import NavBar from "./NavBar";
+import NavBar from "./Navbar";
 
 export default function DoubleRooms() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
@@ -176,7 +176,9 @@ export default function DoubleRooms() {
       room.description.toLowerCase().includes("romantic lighting");
     const matchesChampagneChocolates =
       !filters.champagneChocolates ||
-      room.description.toLowerCase().includes("complimentary champagne and chocolates");
+      room.description
+        .toLowerCase()
+        .includes("complimentary champagne and chocolates");
     const matchesPremiumLinens =
       !filters.premiumLinens ||
       room.description.toLowerCase().includes("premium linens");
@@ -218,12 +220,15 @@ export default function DoubleRooms() {
     <div>
       <NavBar />
       <div className="superior_rooms_wrapper">
-      <div className="hamburger" onClick={toggleSidebar}>
+        <div className="hamburger" onClick={toggleSidebar}>
           <div></div>
           <div></div>
           <div></div>
         </div>
-        <div className={`overlay ${sidebarOpen ? "open" : ""}`} onClick={closeSidebar}></div>
+        <div
+          className={`overlay ${sidebarOpen ? "open" : ""}`}
+          onClick={closeSidebar}
+        ></div>
         <div className={`filter_sidebar ${sidebarOpen ? "open" : ""}`}>
           <h3>Filter By:</h3>
           <h4>Room Features</h4>
@@ -336,7 +341,7 @@ export default function DoubleRooms() {
               />
               Complimentary Champagne and Chocolates
             </label>
-            </div>
+          </div>
           <div>
             <label>
               <input

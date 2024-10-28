@@ -2,7 +2,6 @@
   padding: 20px;
   color: white;
   min-height: 100vh;
-  background-color: #f5f5f5;
 }
 
 .favorites-container h1 {
@@ -10,6 +9,12 @@
   margin-bottom: 20px;
   font-size: 2em;
   color: rgb(214, 60, 85);
+}
+
+.favorites-container h3{
+  color: rgb(214, 60, 85);
+  margin-left: 75%;
+  margin-top: 5px;
 }
 
 .favorites-list {
@@ -21,7 +26,6 @@
 
 .favorite-room {
   background-color: rgba(214, 212, 212, 0.9);
-  border-radius: 10px;
   overflow: hidden;
   width: 300px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);

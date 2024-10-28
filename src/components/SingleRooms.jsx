@@ -12,7 +12,7 @@ import {
 import { auth, db } from "../firebase/firebase";
 import { addFavoriteSuite, getFavorites } from "../firebase/auth";
 import "./superiorRooms.css";
-import NavBar from "./NavBar";
+import NavBar from "./Navbar";
 
 export default function SingleRooms() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
