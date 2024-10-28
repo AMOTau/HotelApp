@@ -81,10 +81,10 @@ const handleCheckOutChange = (e) => {
             ))}
           </ul><br/><br/>
           <p className="price2">
-            <span className="perNight">Price per night: R {room.price}</span>
+            <span className="perNight">Price per night: <strong>R {room.price}</strong></span>
             <br />
             <br />
-            <span className="total">Total Price: R {totalPrice}</span>
+            <span className="total">Total Price: <strong>R {totalPrice}</strong></span>
           </p>
         </div>
       </div>
