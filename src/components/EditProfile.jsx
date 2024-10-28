@@ -4,6 +4,7 @@ import { useAuth } from "../context/authContext";
 import { getFirestore, doc, updateDoc } from "firebase/firestore";
 import "./editProfile.css";
 import NavBar from "./Navbar";
+import { FaRegUserCircle } from "react-icons/fa";
 
 export default function EditProfile() {
   const { currentUser } = useAuth();
@@ -36,6 +37,9 @@ export default function EditProfile() {
     <div>
       <NavBar />
       <div className="editProfileContainer">
+        <div className="iconWrapper">
+          <FaRegUserCircle size={60} />
+        </div>
         <h1>Edit Profile</h1>
         <label>Names:</label>
         <input
@@ -43,10 +47,10 @@ export default function EditProfile() {
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <button onClick={handleSaveProfile}>Save</button>
-        <button onClick={handleBack} style={{ marginTop: "10px" }}>
-          Back
-        </button>
+        <div className="buttonContainer">
+          <button onClick={handleSaveProfile}>Save</button>
+          <button onClick={handleBack}>Back</button>
+        </div>
       </div>
     </div>
   );
