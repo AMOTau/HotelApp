@@ -32,6 +32,7 @@ export default function SingleRooms() {
     businessCenterAccess: false,
   });
   const [priceRange, setPriceRange] = useState({ min: 0, max: 10000 });
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -126,6 +127,14 @@ export default function SingleRooms() {
     });
   };
 
+  const toggleSidebar = () => {
+    setSidebarOpen(!sidebarOpen);
+  };
+
+  const closeSidebar = () => {
+    setSidebarOpen(false);
+  };
+
   const filteredRooms = userDoubleRooms.filter((room) => {
     const matchesSearch = room.description
       .toLowerCase()
@@ -184,7 +193,13 @@ export default function SingleRooms() {
     <div>
       <NavBar />
       <div className="superior_rooms_wrapper">
-        <div className="filter_sidebar">
+        <div className="hamburger" onClick={toggleSidebar}>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+        <div className={`overlay ${sidebarOpen ? "open" : ""}`} onClick={closeSidebar}></div>
+        <div className={`filter_sidebar ${sidebarOpen ? "open" : ""}`}>
           <h3>Filter By:</h3>
           <h4>Bedroom</h4>
           <div>
@@ -275,117 +290,118 @@ export default function SingleRooms() {
                 name="bottledWaterCoffee"
                 checked={filters.bottledWaterCoffee}
                 onChange={handleFilterChange}
-              />
-              Bottled Water and Coffee
-            </label>
+                />
+                Bottled Water and Coffee
+              </label>
+            </div>
+            <h4>Internet</h4>
+            <div>
+              <label>
+                <input
+                  type="checkbox"
+                  name="highSpeedInternet"
+                  checked={filters.highSpeedInternet}
+                  onChange={handleFilterChange}
+                />
+                High-speed Internet
+              </label>
+            </div>
+            <h4>Business</h4>
+            <div>
+              <label>
+                <input
+                  type="checkbox"
+                  name="businessCenterAccess"
+                  checked={filters.businessCenterAccess}
+                  onChange={handleFilterChange}
+                />
+                Access to Business Center
+              </label>
+            </div>
+  
+            <h4>Price Range</h4>
+            <div>
+              <label>
+                Min Price:
+                <input
+                  type="number"
+                  name="min"
+                  value={priceRange.min}
+                  onChange={handlePriceChange}
+                  min="0"
+                />
+              </label>
+            </div>
+  
+            <div>
+              <label>
+                Max Price:
+                <input
+                  type="number"
+                  name="max"
+                  value={priceRange.max}
+                  onChange={handlePriceChange}
+                  min="0"
+                />
+              </label>
+            </div>
           </div>
-          <h4>Internet</h4>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="highSpeedInternet"
-                checked={filters.highSpeedInternet}
-                onChange={handleFilterChange}
-              />
-              High-speed Internet
-            </label>
-          </div>
-          <h4>Business</h4>
-          <div>
-            <label>
-              <input
-                type="checkbox"
-                name="businessCenterAccess"
-                checked={filters.businessCenterAccess}
-                onChange={handleFilterChange}
-              />
-              Access to Business Center
-            </label>
-          </div>
-
-          <h4>Price Range</h4>
-          <div>
-            <label>
-              Min Price:
-              <input
-                type="number"
-                name="min"
-                value={priceRange.min}
-                onChange={handlePriceChange}
-                min="0"
-              />
-            </label>
-          </div>
-
-          <div>
-          <label>
-              Max Price:
-              <input
-                type="number"
-                name="max"
-                value={priceRange.max}
-                onChange={handlePriceChange}
-                min="0"
-              />
-            </label>
-          </div>
-        </div>
-
-        <div className="superior_rooms_container">
-          <h1>Single Suites</h1>
-          <input
-            type="text"
-            placeholder="Search room description..."
-            value={searchQuery}
-            onChange={handleSearch}
-            className="search-bar"
-          />
-          <div>
-            {filteredRooms.map((double_room, index) => (
-              <div key={double_room.id} className={`superior${index + 1}`}>
-                <div className="image">
-                  <span onClick={() => handleFavorite(double_room.id)}>
-                    {favorites.includes(double_room.id) ? (
-                      <FaHeart color="pink" />
-                    ) : (
-                      <FaRegHeart />
-                    )}
-                  </span>
-                  <img src={double_room.main_image} alt={double_room.name} />
-                </div>
-                <div className="suitesss">
-                  <h2>{double_room.name}</h2>
-                  {double_room.description.split("\n").map((line, index) => (
-                    <p key={index}>{line}</p>
-                  ))}
-
-                  <div className="text-wrapper">
-                    <p className="price">
-                      R{double_room.price}
-                      <br />
-                      <span className="perNight">per night</span>
-                    </p>
-                    <p
-                      className="available"
-                      style={{ color: double_room.available ? "green" : "red" }}
-                    >
-                      {double_room.available ? "Available" : "Unavailable"}
-                    </p>
+  
+          <div className="superior_rooms_container">
+            <h1>Single Suites</h1>
+            <input
+              type="text"
+              placeholder="Search room description..."
+              value={searchQuery}
+              onChange={handleSearch}
+              className="search-bar"
+            />
+            <div>
+              {filteredRooms.map((double_room, index) => (
+                <div key={double_room.id} className={`superior${index + 1}`}>
+                  <div className="image">
+                    <span onClick={() => handleFavorite(double_room.id)}>
+                      {favorites.includes(double_room.id) ? (
+                        <FaHeart color="pink" />
+                      ) : (
+                        <FaRegHeart />
+                      )}
+                    </span>
+                    <img src={double_room.main_image} alt={double_room.name} />
                   </div>
-
-                  <button
-                    disabled={!double_room.available}
-                    onClick={() => handleReserve(double_room)}
-                  >
-                    Reserve
-                  </button>
+                  <div className="suitesss">
+                    <h2>{double_room.name}</h2>
+                    {double_room.description.split("\n").map((line, index) => (
+                      <p key={index}>{line}</p>
+                    ))}
+  
+                    <div className="text-wrapper">
+                      <p className="price">
+                        R{double_room.price}
+                        <br />
+                        <span className="perNight">per night</span>
+                      </p>
+                      <p
+                        className="available"
+                        style={{ color: double_room.available ? "green" : "red" }}
+                      >
+                        {double_room.available ? "Available" : "Unavailable"}
+                      </p>
+                    </div>
+  
+                    <button
+                      disabled={!double_room.available}
+                      onClick={() => handleReserve(double_room)}
+                    >
+                      Reserve
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  );
-}
+    );
+  }
+  
