@@ -5,7 +5,7 @@ import { getDoc, doc } from 'firebase/firestore';
 import './roomDetails.css';
 
 export default function RoomDetails() {
-  const { roomId, roomType } = useParams();  // Getting roomId and roomType from URL params
+  const { roomId, roomType } = useParams(); 
   const [roomDetails, setRoomDetails] = useState(null);
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function RoomDetails() {
       <h1>{roomDetails.name}</h1>
       <img src={roomDetails.main_image} alt={roomDetails.name} />
       <p>{roomDetails.description}</p>
-      <p>Price: ${roomDetails.price}</p>
+      <p>Price: R{roomDetails.price}</p>
       <p>Capacity: {roomDetails.capacity} people</p>
       <p>Amenities: {roomDetails.amenities.join(', ')}</p>
     </div>

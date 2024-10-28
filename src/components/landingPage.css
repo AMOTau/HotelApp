@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap");
 
 .nav {
   display: flex;
@@ -44,8 +44,8 @@
   position: relative;
   height: 100vh;
   overflow: hidden;
-  display: flex; 
-  align-items: center; 
+  display: flex;
+  align-items: center;
 }
 
 .landing-pic-container::before {
@@ -55,26 +55,25 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5); 
+  background: rgba(0, 0, 0, 0.5);
   z-index: 1;
 }
 
 .landing-pic-container h1 {
   font-size: 3em;
-  top: 20%; 
+  top: 20%;
   color: rgb(214, 60, 85);
-  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
 .landing-pic-container h1,
 .landing-pic-container .slogan,
 .landing-pic-container .stars {
-  position: absolute; 
-  left: 10%; 
+  position: absolute;
+  left: 10%;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
   z-index: 2;
 }
-
 
 .lImage {
   width: 100%;
@@ -86,19 +85,19 @@
   font-size: 2em;
   top: 30%;
   color: white;
-  font-family: 'Dancing Script', cursive; 
+  font-family: "Dancing Script", cursive;
 }
 
 .landing-pic-container .stars {
   top: 35%;
   color: rgb(214, 60, 85);
-  left: 15%; 
+  left: 15%;
 }
 
 .box {
-  position: absolute; 
-  top: 20%; 
-  right: 5%; 
+  position: absolute;
+  top: 20%;
+  right: 5%;
   background: rgba(0, 0, 0, 0.5);
   padding: 20px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
@@ -107,16 +106,15 @@
   color: rgb(214, 60, 85);
 }
 
-.box h2{
+.box h2 {
   text-align: center;
-  
 }
 
 .innerBox {
   margin-bottom: 15px;
 }
 
-.innerBox label{
+.innerBox label {
   color: white;
 }
 
@@ -131,7 +129,7 @@ label {
   padding: 10px;
   border-bottom: 1px solid #686767;
   font-size: 1em;
-  background-color:transparent;
+  background-color: transparent;
   border-top: 0;
   border-left: 0;
   border-right: 0;
@@ -143,7 +141,7 @@ label {
   padding: 10px;
   border-bottom: 1px solid #686767;
   font-size: 1em;
-  background-color:transparent;
+  background-color: transparent;
   border-top: 0;
   border-left: 0;
   border-right: 0;
@@ -170,7 +168,7 @@ label {
 
 .why_us h2 {
   font-size: 2.5em;
-  font-family: 'Italiana', serif;
+  font-family: "Italiana", serif;
   color: #333;
   margin-bottom: 30px;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
@@ -188,7 +186,6 @@ label {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-around;
-
 }
 
 .cardie {
@@ -217,7 +214,7 @@ label {
 .cardie .landing_icon {
   font-size: 2.5em;
   margin-bottom: 15px;
-  color: #d63c55; 
+  color: #d63c55;
 }
 
 .cardie p {
@@ -225,7 +222,6 @@ label {
   margin: 0;
   color: #555;
 }
-
 
 @media (max-width: 768px) {
   .nav h1 {
@@ -242,10 +238,9 @@ label {
   }
 
   .box {
-    width: 90vw;
+    width: 30vw;
     top: 15%;
-    right: 5%;
-    left: 5%;
+    left: 65%;
   }
 
   .box h2 {
@@ -259,7 +254,7 @@ label {
   }
 
   .landing-pic-container {
-    height: 90vh; 
+    height: 90vh;
   }
 
   .landing-pic-container h1 {
@@ -323,10 +318,19 @@ label {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 425px) {
+  .landing-pic-container {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
   .box {
-    width: 100%;
+    width: 70%;
     padding: 10px;
+    margin-left: 10%;
   }
 
   .innerBox input,
@@ -343,8 +347,25 @@ label {
     font-size: 1.1em;
   }
 
+  .landing-pic-container h1 {
+    position: absolute;
+    left: 25%;
+    top: 10%;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    z-index: 2;
+  }
+
+  .landing-pic-container .slogan{
+    position: absolute;
+    left: 27%;
+    top: 15%;
+  }
+
   .landing-pic-container .stars {
     font-size: 0.8em;
+    position: absolute;
+    left: 42%;
+    top: 20%;
   }
 
   .why_us_div .cardie .landing_icon {
