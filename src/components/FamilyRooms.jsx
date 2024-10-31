@@ -102,9 +102,9 @@ export default function FamilyRooms() {
       navigate("/signIn", { state: { room } });
     } else {
       navigate("/bookingDetails", { state: { room } });
-
+  
       try {
-        const roomRef = doc(db, "family", room.id);
+        const roomRef = doc(db, "superior", room.id);
         await updateDoc(roomRef, {
           available: false,
         });
@@ -113,6 +113,7 @@ export default function FamilyRooms() {
       }
     }
   };
+  
 
   const handleSearch = (event) => {
     setSearchQuery(event.target.value);

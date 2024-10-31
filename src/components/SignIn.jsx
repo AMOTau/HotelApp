@@ -18,62 +18,52 @@ export default function SignIn() {
 
   const validateEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return "Please enter a valid email address.";
-    }
-    return null;
+    return emailRegex.test(email) ? null : "Please enter a valid email address.";
   };
 
   const validatePassword = (password) => {
-    if (password.length < 8) {
-      return "Password should be at least 8 characters long.";
-    }
-    return null;
+    return password.length >= 8 ? null : "Password should be at least 8 characters long.";
   };
 
   const handleEmailChange = (e) => {
     const newEmail = e.target.value;
     setEmail(newEmail);
-    const error = validateEmail(newEmail);
-    setEmailError(error);
+    setEmailError(validateEmail(newEmail));
   };
 
   const handlePasswordChange = (e) => {
     const newPassword = e.target.value;
     setPassword(newPassword);
-    const error = validatePassword(newPassword);
-    setPasswordError(error);
+    setPasswordError(validatePassword(newPassword));
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    console.log("Submit triggered"); // Log for debugging
+    e.preventDefault(); 
+    console.log("Submit triggered");
 
-    if (isSigningIn) return;
+    if (isSigningIn || emailError || passwordError) return;
 
     setIsSigningIn(true);
-    
+
     try {
-        await doSignInWithEmailAndPassword(email, password);
+      await doSignInWithEmailAndPassword(email, password);
 
-        // Check the room state before navigating
-        console.log("Room state:", room);
-        if (room && Object.keys(room).length > 0) {
-            console.log("Room found, navigating to bookingDetails...");
-            navigate("/bookingDetails", { state: { room } });
-        } else {
-            console.log("No room selected, navigating to suites...");
-            navigate("/suites");
-        }
+      console.log("Room state:", room);
+      if (room && Object.keys(room).length > 0) {
+        console.log("Room found, navigating to bookingDetails...");
+        navigate("/bookingDetails", { state: { room } });
+      } else {
+        console.log("No room selected, navigating to suites...");
+        navigate("/suites");
+      }
     } catch (error) {
-        console.error("Sign-in error:", error);
-        setErrorMessage(getFriendlyErrorMessage(error.code));
+      console.error("Sign-in error:", error);
+      setErrorMessage(getFriendlyErrorMessage(error.code));
     } finally {
-        setIsSigningIn(false);
+      setIsSigningIn(false);
     }
-};
+  };
 
-  
   const getFriendlyErrorMessage = (errorCode) => {
     switch (errorCode) {
       case 'auth/invalid-email':
@@ -94,46 +84,48 @@ export default function SignIn() {
   return (
     <div className="signInContainer">
       <h1>Sign In</h1>
-      <input
-        type="text"
-        placeholder="Username (email)"
-        value={email}
-        onChange={handleEmailChange}
-        className="inputField"
-      />
-      {emailError && <p className="error">{emailError}</p>}
-      <br />
-      <br />
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={handlePasswordChange}
-        className="inputField"
-      />
-      {passwordError && <p className="error">{passwordError}</p>}
-      <br />
-      <br />
-      <br />
-      <Link to="/reset">Forgot Password</Link>
-      <br />
-      <br />
-      <button onClick={handleSubmit} className="signUpButton" disabled={isSigningIn}>
-        {isSigningIn ? (
-          <>
-            <span className="loadingIndicator" /> Signing In...
-          </>
-        ) : (
-          "Sign-In"
-        )}
-      </button>
-      <br />
-      {isSigningIn && <p className="loading">Loading...</p>}
-      <br />
-      {errorMessage && <p className="error">{errorMessage}</p>}
-      <p>
-        Don't have an account? <Link to="/signUp" state={{ room }}>Sign up</Link>
-      </p>
+      <form onSubmit={handleSubmit}> 
+        <input
+          type="text"
+          placeholder="Username (email)"
+          value={email}
+          onChange={handleEmailChange}
+          className="inputField"
+        />
+        {emailError && <p className="error">{emailError}</p>}
+        <br />
+        <br />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={handlePasswordChange}
+          className="inputField"
+        />
+        {passwordError && <p className="error">{passwordError}</p>}
+        <br />
+        <br />
+        <br />
+        <Link to="/reset">Forgot Password</Link>
+        <br />
+        <br />
+        <button type="submit" className="signUpButton" disabled={isSigningIn}>
+          {isSigningIn ? (
+            <>
+              <span className="loadingIndicator" /> Signing In...
+            </>
+          ) : (
+            "Sign-In"
+          )}
+        </button>
+        <br />
+        {isSigningIn && <p className="loading">Loading...</p>}
+        <br />
+        {errorMessage && <p className="error">{errorMessage}</p>}
+        <p>
+          Don't have an account? <Link to="/signUp" state={{ room }}>Sign up</Link>
+        </p>
+      </form>
     </div>
   );
 }

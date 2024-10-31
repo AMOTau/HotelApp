@@ -102,7 +102,7 @@ export default function SuperiorRooms() {
       navigate("/signIn", { state: { room } });
     } else {
       navigate("/bookingDetails", { state: { room } });
-
+  
       try {
         const roomRef = doc(db, "superior", room.id);
         await updateDoc(roomRef, {
@@ -113,6 +113,7 @@ export default function SuperiorRooms() {
       }
     }
   };
+  
 
   const handleSearch = (event) => {
     setSearchQuery(event.target.value);
