@@ -127,7 +127,7 @@ export default function SignUp() {
         className="inputField"
       />
       <br />
-      <br />
+      <br />    
       <input
         type="text"
         placeholder="Email"

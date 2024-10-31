@@ -66,6 +66,11 @@
   text-align: right;
 }
 
+.perNight{
+  font-size: 1rem;
+  text-align: right;
+}
+
 .available {
   color: rgb(214, 60, 85);
   text-align: right;
