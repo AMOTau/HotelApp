@@ -3,7 +3,6 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { doSignInWithEmailAndPassword } from "../firebase/auth";
 import { useAuth } from "../context/authContext";
 import "./signIn.css";
-import logo from "../assets/logo.png";
 
 export default function SignIn() {
   const { userLoggedIn } = useAuth();
@@ -48,28 +47,33 @@ export default function SignIn() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!isSigningIn) {
-      setIsSigningIn(true);
-      try {
-        console.log("Attempting to sign in...");
+    console.log("Submit triggered"); // Log for debugging
+
+    if (isSigningIn) return;
+
+    setIsSigningIn(true);
+    
+    try {
         await doSignInWithEmailAndPassword(email, password);
-        
-        if (room) {
-          console.log("Sign-in successful, navigating to bookingDetails...");
-          navigate("/bookingDetails", { state: { room } });  
+
+        // Check the room state before navigating
+        console.log("Room state:", room);
+        if (room && Object.keys(room).length > 0) {
+            console.log("Room found, navigating to bookingDetails...");
+            navigate("/bookingDetails", { state: { room } });
         } else {
-          console.log("Sign-in successful, navigating to suites...");
-          navigate("/suites");
+            console.log("No room selected, navigating to suites...");
+            navigate("/suites");
         }
-      } catch (error) {
+    } catch (error) {
         console.error("Sign-in error:", error);
         setErrorMessage(getFriendlyErrorMessage(error.code));
-      } finally {
+    } finally {
         setIsSigningIn(false);
-      }
     }
-  };
+};
 
+  
   const getFriendlyErrorMessage = (errorCode) => {
     switch (errorCode) {
       case 'auth/invalid-email':
@@ -114,11 +118,21 @@ export default function SignIn() {
       <Link to="/reset">Forgot Password</Link>
       <br />
       <br />
-      <button onClick={handleSubmit} className="signUpButton">Sign-In</button>
+      <button onClick={handleSubmit} className="signUpButton" disabled={isSigningIn}>
+        {isSigningIn ? (
+          <>
+            <span className="loadingIndicator" /> Signing In...
+          </>
+        ) : (
+          "Sign-In"
+        )}
+      </button>
+      <br />
+      {isSigningIn && <p className="loading">Loading...</p>}
       <br />
       {errorMessage && <p className="error">{errorMessage}</p>}
       <p>
-        Don't have an account? <Link to="/signUp">Sign up</Link>
+        Don't have an account? <Link to="/signUp" state={{ room }}>Sign up</Link>
       </p>
     </div>
   );
