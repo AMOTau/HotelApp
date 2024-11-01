@@ -326,6 +326,14 @@ label {
     align-items: center;
   }
 
+  .nav {
+    margin-left: -27%;
+  }
+
+  .nav .nav-link{
+    margin-right: 3%;
+  }
+
   .box {
     width: 70%;
     padding: 10px;

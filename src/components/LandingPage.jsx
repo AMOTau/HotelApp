@@ -80,7 +80,6 @@ export default function LandingPage() {
           <p>The Bliss Hotel</p>
         </div>
         <button className="hamburger" onClick={toggleMenu}>
-          {/* ☰ */}
         </button>
         <div className={`nav-links ${menuOpen ? "open" : ""}`} id="navss">
           <a href="/suites" className="nav-link">Suites</a>

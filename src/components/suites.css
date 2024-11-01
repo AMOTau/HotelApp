@@ -110,6 +110,7 @@
 @media (max-width: 425px) {
   .roomText {
     font-size: 0.9rem;
+    right: 10%;
   }
 
   .stars {
@@ -120,6 +121,7 @@
 @media (max-width: 375px) {
   .roomText {
     font-size: 0.8rem;
+    right: 10%;
   }
 
   .stars {
@@ -130,6 +132,7 @@
 @media (max-width: 320px) {
   .roomText {
     font-size: 0.7rem;
+    right: 10%;
   }
 
   .stars {
