@@ -13,7 +13,7 @@ export default function NavBar() {
   const handleSignOut = async () => {
     try {
       await doSignOut();
-      navigate("/signIn");
+      navigate("/");
     } catch (error) {
       console.error("Error signing out:", error);
     }
