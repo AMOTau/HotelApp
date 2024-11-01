@@ -1,43 +1,40 @@
 .aboutContainer {
   color: white;
   padding: 40px;
-  background-color: #2c2c2c;
-  border: 1px solid white;
+  background-color: rgba(214, 212, 212, 0.9);
+  border: 1px solid #302f2f;
   margin: 40px auto;
-  
   max-width: 800px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .back_arrow {
-  color: white;
+  color: rgb(214, 60, 85);
   font-size: 2rem;
   margin: 2%;
 }
 
-
 .aboutContainer h1 {
-  color: #d4af37;
+  color: rgb(214, 60, 85);
   text-align: center;
   font-size: 2.5rem;
   margin-bottom: 30px;
-  
 }
 
 .aboutContainer h2 {
-  color: #d4af37;
+  color: rgb(214, 60, 85);
   margin-top: 30px;
   font-size: 2rem;
-  
 }
 
 .aboutContainer p, .aboutContainer b {
   font-size: 1.1rem;
   line-height: 1.8;
+  color: #333; 
 }
 
 .aboutContainer b {
-  color: #d4af37;
+  color: rgb(214, 60, 85); 
 }
 
 .aboutContainer br {

@@ -73,7 +73,6 @@ export default function AccountHolder() {
   const onApprove = async (data, actions) => {
     return actions.order.capture().then(async (details) => {
       try {
-        // Merge handleFinish functionality here
         dispatch(setBookingDetails({
           checkInDate: localCheckInDate,
           checkOutDate: localCheckOutDate,

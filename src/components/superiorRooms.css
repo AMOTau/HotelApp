@@ -1,6 +1,8 @@
 .superior_rooms_container {
-  color: white;
+  color: black;
   padding: 2%;
+  width: 80vw;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
 .superior_rooms_container img {
@@ -8,20 +10,33 @@
   height: 30vh;
 }
 
+.superior_rooms_container h1 {
+  color: rgb(214, 60, 85);
+  margin-bottom: 20px;
+  font-size: 2rem; 
+}
+
 .superior_rooms_container h2 {
-  color: gold;
+  color: rgb(214, 60, 85);
+  margin: 10px 0; 
 }
 
 .superior_rooms_container button {
   border: none;
-  background-color: gold;
+  background-color: rgb(214, 60, 85);
+  color: white; 
   width: 100px;
-  height: 30px;
+  height: 40px; 
   cursor: pointer;
   position: absolute;
   top: 70%;
-  right: 0px;
+  right: 0;
   margin-top: 15px;
+  transition: background-color 0.3s; 
+}
+
+.superior_rooms_container button:hover {
+  background-color: rgb(180, 50, 70); 
 }
 
 .superior_rooms_container button:disabled {
@@ -41,75 +56,136 @@
 
 .suitesss .text-wrapper {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between; 
   align-items: flex-start;
-  flex-direction: column;
   margin-top: 10px;
-}
-
-.suitesss p {
-  margin-bottom: 0px; 
 }
 
 .price {
   font-size: 1.5rem;
   text-align: right;
-  margin-left: 63%; 
-  position: absolute;
-  top: 40%;
+}
+
+.perNight{
+  font-size: 1rem;
+  text-align: right;
 }
 
 .available {
-  color: gold;
+  color: rgb(214, 60, 85);
   text-align: right;
-  margin-left: 62%; 
-  position: absolute;
-  top:3%;
+  margin-right: 2%;
 }
 
 .superior1, .superior2, .superior3, .double1, .double2, .double3, .family1, .family2, .family3, .single1, .single2, .single3 {
-  background-color: #012f24;
+  background-color: #fff; 
   margin-bottom: 25px;
   padding: 1%;
   min-height: 20vh;
   display: flex;
   flex-direction: row;
   align-items: center;
-  position: relative;
+  position: relative; 
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
 }
 
 .search-bar {
-  width: 20%;
-  height: 3vh;
-  margin-bottom: 3%;
+  width: 30%;
+  height: 40px; 
+  padding: 0 10px; 
+  border: 1px solid #ccc; 
+  margin-bottom: 20px; 
+  margin-top: -70px;
+}
+
+.filter_sidebar h4 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  color: #333;
+  border-bottom: 1px solid #ccc; 
+  padding-bottom: 5px;
 }
 
 .image {
   width: 30%;
   height: auto;
+  position: relative; 
+}
+
+.superior_rooms_wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.hamburger {
+  display: none;
+  cursor: pointer;
+  font-size: 2rem;
+  margin: 10px;
+}
+
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background-color: #333;
+  margin: 5px;
+  transition: 0.4s;
+}
+
+.filter_sidebar {
+  background-color: #ffff;
+  padding: 15px;
+  width: 20%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+}
+
+.filter_sidebar h3 {
+  margin-bottom: 15px;
+}
+
+.filter_sidebar label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.8rem; 
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.overlay.open {
+  display: block;
 }
 
 @media (max-width: 1200px) {
   .price {
     font-size: 1.3rem;
-    margin-left: 50%; 
   }
 
   .superior_rooms_container button {
     width: 80px;
-    height: 25px;
+    height: 30px;
   }
 }
 
 @media (max-width: 768px) {
   .suitesss {
     width: 100%; 
-    padding-left: 0;
+    padding-left: 5;
   }
 
   .price {
     font-size: 1.2rem;
-    margin-left: 40%; 
   }
 
   .available {
@@ -118,35 +194,63 @@
 
   .superior_rooms_container button {
     width: 70px;
-    height: 25px;
+    height: 30px;
+    padding-bottom: 4%;
+    padding-left: 2%;
   }
 
   .image {
     width: 50%; 
   }
+
+  .filter_sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100%;
+    background-color: #fff;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+
+  .filter_sidebar.open {
+    left: 0;
+  }
+
+  .hamburger {
+    display: block;
+  }
 }
 
 @media (max-width: 480px) {
-  .suitesss {
-    width: 100%; 
-    padding-left: 0;
-  }
-
-  .price {
-    font-size: 1rem;
-    margin-left: 30%; 
-  }
-
-  .available {
-    margin-left: 30%; 
-  }
-
-  .superior_rooms_container button {
-    width: 60px;
-    height: 20px;
+  .superior1, .superior2, .superior3, .double1, .double2, .double3, .family1, .family2, .family3, .single1, .single2, .single3 {
+    flex-direction: column; 
+    align-items: flex-start; 
   }
 
   .image {
     width: 100%; 
+    height: auto; 
+  }
+
+  .suitesss {
+    width: 100%; 
+    padding-left: 0;
+    margin-top: 10px; 
+  }
+
+  .price, .available {
+    text-align: left; 
+    margin-left: 0; 
+  }
+
+  .superior_rooms_container button {
+    width: 100%; 
+    height: 40px; 
+    margin-top: 10px; 
+    position: static; 
   }
 }
+

@@ -1,11 +1,13 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { doCreateUserWithEmailAndPassword } from "../firebase/auth";
 import "./signUp.css";
 import { db } from "../firebase/firebase";
 import { addDoc, collection } from "firebase/firestore";
 
 export default function SignUp() {
+  const location = useLocation();
+  const { room } = location.state || {};
   const [names, setNames] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -59,6 +61,7 @@ export default function SignUp() {
       setConfirmPasswordError("");
     }
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
   
@@ -87,7 +90,7 @@ export default function SignUp() {
         const added = await addDoc(dbRef, { Names: names, Email: email });
   
         if (added) {
-          navigate("/signIn");
+          navigate("/signIn", { state: { room } });
         } 
       } catch (error) {
         switch (error.code) {
@@ -124,10 +127,10 @@ export default function SignUp() {
         className="inputField"
       />
       <br />
-      <br />
+      <br />    
       <input
         type="text"
-        placeholder="Username (email)"
+        placeholder="Email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         className="inputField"
@@ -154,10 +157,7 @@ export default function SignUp() {
       {confirmPasswordError && <p className="error">{confirmPasswordError}</p>}
       <br />
       <br />
-      <br />
-      <button onClick={handleSubmit} className="signUpButton" disabled={isLoading}>
-        Sign-Up
-      </button>
+      <button onClick={handleSubmit} className="signUpButton">Sign Up</button>
       <br />
       {errorMessage && <p className="error">{errorMessage}</p>}
       <p>
@@ -165,5 +165,4 @@ export default function SignUp() {
       </p>
     </div>
   );
-  
 }

@@ -18,60 +18,32 @@ export default function SuitesEdit() {
       <p className='paragraph'>
         Whether you're here for a romantic getaway, a family vacation, or a business trip, each suite is crafted to provide an unparalleled experience of luxury and relaxation.
       </p>
-      <div className="rooms">
-        <div className="room">
-          <Link to="/familyEdit">
-            <img src={family_room} className="images" alt="Deluxe Family Room" />
-            <p className='roomText'>Deluxe Family Suite</p>
-            <div className="stars">
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-            </div>
-          </Link>
+      <div className="suiteses">
+          <div className="sui deluxe">
+            <Link to="/familyEdit">
+              <img src={family_room} className="images" alt="Deluxe Family Room" />
+            </Link>
+            <p className='roomText'>Deluxe Family Suite<span>Spacious and perfect for families, offering extra comfort.</span></p>
+          </div>
+          <div className="sui double">
+            <Link to="/doubleEdit">
+              <img src={double_suite} className="images" alt="Double Suite Room" />
+            </Link>
+            <p className='roomText'>Double Suite<span> Ideal for couples, featuring elegant decor and a cozy ambiance.</span></p>
+          </div>
+          <div className="sui single">
+            <Link to="/superiorEdit">
+              <img src={superior_suite} className="images" alt="Single Room" />
+            </Link>
+            <p className='roomText'>Superior Suite<span>A luxurious option with premium furnishings and stunning views.</span></p>
+          </div>
+          <div className="sui superior">
+            <Link to="/singleEdit">
+              <img src={single_suite} className="images" alt="Superior Room" />
+            </Link>
+            <p className='roomText'>Single Suite<span> Compact yet comfortable, designed for solo travelers seeking tranquility.</span></p>
+          </div>
         </div>
-        <div className="room">
-          <Link to="/doubleEdit">
-            <img src={double_suite} className="images" alt="Double Suite Room" />
-            <p className='roomText'>Double Suite</p>
-            <div className="stars">
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-            </div>
-          </Link>
-        </div>
-        <div className="room">
-          <Link to="/superiorEdit">
-            <img src={superior_suite} className="images" alt="Superior Suite" />
-            <p className='roomText'>Superior Suite</p>
-            <div className="stars">
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-            </div>
-          </Link>
-        </div>
-        <div className="room">
-          <Link to="/singleEdit">
-            <img src={single_suite} className="images" alt="Single Suite" />
-            <p className='roomText'>Single Suite</p>
-            <div className="stars">
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-              <IoStarSharp />
-            </div>
-          </Link>
-        </div>
-      </div>
     </div>
     </div>
   );

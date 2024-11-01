@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from 'react-redux';
 import { setBookingDetails } from '../redux/bookingSlice';
-import CustomModal from './Modal'; 
-import NavBar from './NavBar'; 
+import Sidebar from './SideBar';
+import NavBar from './NavBar';
 import "./bookingDetails.css";
 
 export default function BookingDetails() {
@@ -15,7 +15,7 @@ export default function BookingDetails() {
   const [checkOutDate, setCheckOutDate] = useState(initialCheckOutDate || '');
   const [nights, setNights] = useState(1);
   const [totalPrice, setTotalPrice] = useState(room ? room.price : 0);
-  const [isModalOpen, setIsModalOpen] = useState(false); 
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -39,14 +39,14 @@ export default function BookingDetails() {
     setCheckInDate(selectedDate);
 
     if (checkOutDate && new Date(checkOutDate) < new Date(selectedDate)) {
-        setCheckOutDate('');
+      setCheckOutDate('');
     }
-};
+  };
 
-const handleCheckOutChange = (e) => {
+  const handleCheckOutChange = (e) => {
     const selectedDate = e.target.value;
     setCheckOutDate(selectedDate);
-};
+  };
 
   if (!room) {
     return <div>No room selected</div>;
@@ -61,52 +61,62 @@ const handleCheckOutChange = (e) => {
       nights,
       totalPrice,
     }));
-    setIsModalOpen(true);
+    setIsSidebarOpen(true); 
+  };
+
+  const handleOpenSidebar = () => {
+    setIsSidebarOpen(true);
+  };
+
+  const handleCloseSidebar = () => {
+    setIsSidebarOpen(false);
   };
 
   const today = new Date().toISOString().split('T')[0];
 
   return (
     <div>
-      <NavBar /> 
-    <div className="bookingDetailsContainer">
-      <div className="bookingDetailsContent">
-        <img src={room.main_image} alt={room.name} />
-        <div className="bookingDetails">
-          <h1>Experience Elevated Comfort</h1>
-          <h3>{room.name}</h3>
-          <ul>
-            {room.description.split("\n").map((line, index) => (
-              <li key={index}>{line}</li>
-            ))}
-          </ul>
-          <p className="price2">
-            <span className="perNight">Price per night: R {room.price}</span>
-            <br />
-            <br />
-            <span className="total">Total Price: R {totalPrice}</span>
-          </p>
+      <NavBar />
+      <div className={`overlay ${isSidebarOpen ? 'open' : ''}`} onClick={handleCloseSidebar}></div>
+      <div className="bookingDetailsContainer">
+        <div className="bookingDetailsContent">
+          <img src={room.main_image} alt={room.name} />
+          <div className="bookingDetails">
+            <h2>{room.name}</h2><br/>
+            <ul>
+              {room.description.split("\n").map((line, index) => (
+                <li key={index}>{line}</li>
+              ))}
+            </ul><br/><br/>
+            <p className="price2">
+              <span className="perNight">Price per night: <strong>R {room.price}</strong></span>
+              <br />
+              <br />
+              <span className="total">Total Price: <strong>R {totalPrice}</strong></span>
+            </p>
+          </div>
         </div>
+        <div className="form">
+          <label>Check-in:</label>
+          <input type="date" value={checkInDate} onChange={handleCheckInChange} min={today} />
+          <label>Check-out:</label>
+          <input type="date" value={checkOutDate} onChange={handleCheckOutChange} min={checkInDate} />
+          <label>Nights:</label>
+          <input type="number" value={nights} readOnly />
+          <label>Occupants:</label>
+          <input type="number" defaultValue={visitors} />
+        </div>
+        <div className="bookingBottom">
+          <p>Book now and elevate your stay with us!</p>
+          <button onClick={handleSubmit}>Book Now</button>
+        </div>
+
+        <Sidebar
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
+        >
+        </Sidebar>
       </div>
-      <div className="form">
-        <label>Check-in:</label>
-        <input type="date" value={checkInDate} onChange={handleCheckInChange} min={today} /><br/><br/>
-        <label>Check-out:</label>
-        <input type="date" value={checkOutDate} onChange={handleCheckOutChange} min={checkInDate} /><br/><br/>
-        <label>Nights:</label>
-        <input type="number" value={nights} readOnly /><br/><br/>
-        <label>Occupants:</label>
-        <input type="number" defaultValue={visitors} />
-      </div>
-      <div className="bookingBottom">
-        <p>Book now and elevate your stay with us!</p>
-        <button onClick={handleSubmit}>Book Now</button>
-      </div>
-      <CustomModal
-        isOpen={isModalOpen}
-        onRequestClose={() => setIsModalOpen(false)}
-      />
-    </div>
     </div>
   );
 }

@@ -1,75 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
+
 .reviewsList {
-    max-width: 600px;
-    margin: 20px auto;
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 15px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: 'Dancing Script', cursive;
+}
+
+.reviewsList h2 {
+  text-align: center;
+  color: black; 
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.reviewsList ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.reviewsList li {
+  padding: 20px;
+  margin-bottom: 20px;
+  background-color: #f9f9f9; 
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.reviewsList li:hover {
+  transform: translateY(-3px); 
+}
+
+.reviewsList p {
+  margin: 10px 0;
+  color: #333;
+  font-size: 18px;
+}
+
+.reviewsList p strong {
+  color: rgb(214, 60, 85); 
+}
+
+.reviewsList p small {
+  color: #666;
+}
+
+.reviewsList .stars {
+  color: rgb(214, 60, 85); 
+  font-size: 24px;
+}
+
+.backButton {
+  background-color: rgb(214, 60, 85); 
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: block;
+  margin: 0 auto 20px auto; 
+}
+
+.backButton:hover {
+  background-color: rgb(124, 4, 24); 
+  color: rgb(214, 60, 85); 
+}
+
+@media (max-width: 768px) {
+  .reviewsList {
     padding: 20px;
-    border: 1px solid #333;
-    border-radius: 10px;
-    background-color: #fff;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   }
-  
+
   .reviewsList h2 {
-    text-align: center;
-    color: #333;
     font-size: 24px;
-    margin-bottom: 20px;
-    font-weight: bold;
   }
-  
-  .reviewsList ul {
-    list-style-type: none;
-    padding: 0;
-  }
-  
+
   .reviewsList li {
     padding: 15px;
-    margin-bottom: 15px;
-    border-bottom: 1px solid #ccc;
-    background-color: #f5f5f5;
-    border-radius: 8px;
   }
-  
-  .reviewsList li:last-child {
-    border-bottom: none;
-  }
-  
+
   .reviewsList p {
-    margin: 5px 0;
-    color: #333;
     font-size: 16px;
   }
-  
-  .reviewsList p strong {
-    color: #000;
-  }
-  
-  .reviewsList p small {
-    color: #666;
-  }
-  
+
   .reviewsList .stars {
-    color: #ffd700;
-    font-size: 20px;
-    margin-right: 85%;
+    font-size: 22px;
   }
-  
+
   .backButton {
-    background-color: #333; 
-    color: #ffd700;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
     font-size: 16px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    display: block;
-    margin-bottom: 20px;
-    margin-left: auto;
-    margin-right: auto;
+    padding: 10px 20px;
   }
-  
-  .backButton:hover {
-    background-color: #ffd700; 
-    color: #333; 
-  }
-  
+}
