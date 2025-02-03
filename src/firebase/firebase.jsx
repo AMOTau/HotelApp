@@ -1,15 +1,15 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getFirestore , doc, getDoc } from "firebase/firestore";
+import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBReN7Zkwf-hb-4-F9ALBdlJjRQQrQ4Iaw",
-  authDomain: "hotel-app-16a2f.firebaseapp.com",
-  projectId: "hotel-app-16a2f",
-  storageBucket: "hotel-app-16a2f.appspot.com",
-  messagingSenderId: "136068539805",
-  appId: "1:136068539805:web:16e0e4a7287746a327bb74",
-  measurementId: "G-GG42LCMH7D"
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_FIREBASE_APP_ID,
+  measurementId: process.env.REACT_APP_FIREBASE_MEASUREMENT_ID,
 };
 
 const app = initializeApp(firebaseConfig);
