@@ -222,54 +222,40 @@ label {
   color: #555;
 }
 
-@media (max-width: 768px) {
-  .nav h1 {
-    font-size: 1.5rem;
+@media screen and (max-width: 768px) {
+  .nav {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 20px;
   }
 
-  .nav .logo img {
-    width: 80px;
+  .hamburger {
+    display: block;
+    font-size: 2rem;
+    color: white;
   }
 
-  .nav .nav-link {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 7vh;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    width: 100%;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-link {
+    display: block;
     margin: 10px 0;
-    font-size: 1.2em;
-  }
-
-  .box {
-    width: 30vw;
-    top: 15%;
-    left: 65%;
-  }
-
-  .box h2 {
-    font-size: 1.5em;
-  }
-
-  .innerBox input,
-  .innerBox select,
-  .box button {
-    font-size: 0.9em;
-  }
-
-  .landing-pic-container {
-    height: 90vh;
-  }
-
-  .landing-pic-container h1 {
-    font-size: 2.5em;
-  }
-
-  .slogan {
-    font-size: 1.5em;
-  }
-
-  .landing-pic-container .stars {
-    font-size: 1.2em;
-  }
-
-  .why_us_div .cardie .landing_icon {
-    font-size: 2em;
+    color: white;
+    text-decoration: none;
   }
 }
 
@@ -327,13 +313,10 @@ label {
   }
 
   .nav {
-    margin-left: -27%;
+    margin-left: -18%;
   }
 
-  .nav .nav-link{
-    margin-right: 3%;
-  }
-
+  
   .box {
     width: 70%;
     padding: 10px;
@@ -382,5 +365,10 @@ label {
   .box button {
     font-size: 0.9em;
     padding: 8px;
+  }
+
+  .hamburger{
+    position: absolute;
+    right: -18%;
   }
 }

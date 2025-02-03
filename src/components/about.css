@@ -1,42 +1,74 @@
 .aboutContainer {
-  color: white;
-  padding: 40px;
   background-color: rgba(214, 212, 212, 0.9);
-  border: 1px solid #302f2f;
+  color: #333;
+  padding: 50px 40px;
   margin: 40px auto;
-  max-width: 800px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-.back_arrow {
-  color: rgb(214, 60, 85);
-  font-size: 2rem;
-  margin: 2%;
+  max-width: 850px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  border: 1px solid #302f2f;
+  font-family: 'Arial', sans-serif;
 }
 
 .aboutContainer h1 {
   color: rgb(214, 60, 85);
   text-align: center;
-  font-size: 2.5rem;
+  font-size: 2.8rem;
+  font-weight: 600;
   margin-bottom: 30px;
+  text-transform: uppercase;
 }
 
 .aboutContainer h2 {
   color: rgb(214, 60, 85);
-  margin-top: 30px;
-  font-size: 2rem;
+  font-size: 2.2rem;
+  margin-top: 40px;
+  font-weight: 500;
 }
 
 .aboutContainer p, .aboutContainer b {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: #333; 
+  color: #555;
+  margin-bottom: 20px;
 }
 
 .aboutContainer b {
-  color: rgb(214, 60, 85); 
+  color: rgb(214, 60, 85);
+  font-weight: 600;
 }
 
 .aboutContainer br {
-  margin-bottom: 15px;
+  margin-bottom: 18px;
+}
+
+.back_arrow {
+  color: rgb(214, 60, 85);
+  font-size: 2.5rem;
+  margin: 0 0 20px 0;
+  display: inline-block;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+  .aboutContainer {
+    padding: 30px 20px;
+    max-width: 95%;
+  }
+
+  .aboutContainer h1 {
+    font-size: 2.4rem;
+  }
+
+  .aboutContainer h2 {
+    font-size: 2rem;
+  }
+  
+  .aboutContainer p, .aboutContainer b {
+    font-size: 1rem;
+  }
+
+  .back_arrow {
+    font-size: 2rem;
+  }
 }

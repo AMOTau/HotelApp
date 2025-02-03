@@ -27,6 +27,7 @@ import { MdOutlineCleaningServices } from "react-icons/md";
 import FeaturedReview from "./FeaturedReview";
 import AmenitiesSlider from "./AmenitiesSlider"; 
 import Contact from "./Contact"; 
+import { MdMenu, MdClose } from "react-icons/md";
 
 export default function LandingPage() {
   const dispatch = useDispatch();
@@ -80,15 +81,15 @@ export default function LandingPage() {
           <p>The Bliss Hotel</p>
         </div>
         <button className="hamburger" onClick={toggleMenu}>
+          {menuOpen ? <MdClose /> : <MdMenu />}
         </button>
-        <div className={`nav-links ${menuOpen ? "open" : ""}`} id="navss">
-          <a href="/suites" className="nav-link">Suites</a>
-          <a href="/about" className="nav-link">About</a>
-          <a href="#contact-section" className="nav-link">Contact</a> 
-          <a href="/signIn" className="nav-link">Sign In</a>
+        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+          <a href="/suites" className="nav-link" onClick={() => setMenuOpen(false)}>Suites</a>
+          <a href="/about" className="nav-link" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#contact-section" className="nav-link" onClick={() => setMenuOpen(false)}>Contact</a> 
+          <a href="/signIn" className="nav-link" onClick={() => setMenuOpen(false)}>Sign In</a>
         </div>
       </nav>
-
       <div className="landing-pic-container">
         <img src={landingPic} className="lImage" alt="Landing" />
         <h1>The Bliss Hotel</h1>

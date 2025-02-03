@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./contact.css";
 import logo from "../assets/logo.png"; // Assuming you want to use logo somewhere
 import { FaFacebookF, FaTwitter, FaInstagram, FaWhatsapp } from "react-icons/fa"; // Using react-icons for logos
+import NavBar from "./NavBar";
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", message: "" });
@@ -18,7 +19,8 @@ export default function Contact() {
   };
 
   return (
-    <><div className="head">
+    <>
+    <div className="head">
     <h1>Contact Us</h1>
     <p>Need help, have a question, need more information? Just drop us a line. <br/>We are here for you!</p>
   </div>

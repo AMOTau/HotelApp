@@ -29,10 +29,6 @@ export default function EditProfile() {
     }
   };
 
-  const handleBack = () => {
-    navigate(-1);
-  };
-
   return (
     <div>
       <NavBar />
@@ -49,7 +45,7 @@ export default function EditProfile() {
         />
         <div className="buttonContainer">
           <button onClick={handleSaveProfile}>Save</button>
-          <button onClick={handleBack}>Back</button>
+       
         </div>
       </div>
     </div>

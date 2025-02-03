@@ -1,84 +1,122 @@
 .editProfileContainer {
-  max-width: 500px;
+  max-width: 480px;
   margin: 6% auto;
-  padding: 20px;
-  background-color: rgba(214, 212, 212, 0.9);
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  position: relative;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
   text-align: center;
-  border-top-left-radius: 50%;
-  border-top-right-radius: 50%;
-  height: 300px;
+  position: relative;
+  height: auto;
+  transition: all 0.3s ease-in-out;
 }
 
 .iconWrapper {
   position: absolute;
-  top: -40px;
+  top: -45px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: rgba(214, 212, 212, 0.9);
+  background: rgba(255, 255, 255, 0.95);
   border-radius: 50%;
-  padding: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 75px;
 }
 
 .editProfileContainer h1 {
-  margin-top: 40px;
-  color: rgb(214, 60, 85);
-  margin-bottom: 20px;
+  margin-top: 50px;
+  color: #d63c55;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 25px;
 }
 
 .editProfileContainer label {
   display: block;
-  font-weight: bold;
-  margin-bottom: 5px;
-  color: #333;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #444;
+  text-align: left;
 }
 
 .editProfileContainer input {
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   margin-bottom: 20px;
-  border: 1px solid #302f2f;
-  border-radius: 4px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
   box-sizing: border-box;
-  background-color: rgba(243, 237, 237, 0.9);
+  background: #f9f9f9;
+  font-size: 14px;
+  transition: 0.3s ease-in-out;
+}
+
+.editProfileContainer input:focus {
+  border-color: #d63c55;
+  outline: none;
+  background: #fff;
 }
 
 .buttonContainer {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+  margin-top: 10px;
 }
 
 .editProfileContainer button {
   width: 48%;
-  padding: 10px;
-  background-color: rgb(214, 60, 85);
+  padding: 12px;
+  background: #d63c55;
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 16px;
+  font-weight: 600;
+  transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
 }
 
 .editProfileContainer button:hover {
-  background-color: #d63c55;
+  background: #c53047;
+  transform: translateY(-2px);
 }
 
+.editProfileContainer button:active {
+  transform: translateY(0);
+}
 
 @media (max-width: 600px) {
   .editProfileContainer {
-    padding: 15px;
-    margin: 5%;
+    padding: 20px;
+    margin: 8%;
+    width: 70%;
   }
 
   .editProfileContainer h1 {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 
   .editProfileContainer button {
     font-size: 14px;
+    padding: 10px;
+  }
+
+  .iconWrapper {
+    width: 65px;
+    height: 65px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 425px) {
+  .editProfileContainer {
+    margin-left: 15%;
+    margin-top: 150px;
   }
 }
