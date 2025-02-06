@@ -13,6 +13,7 @@ import { auth, db } from "../firebase/firebase";
 import { addFavoriteSuite, getFavorites } from "../firebase/auth";
 import "./superiorRooms.css";
 import NavBar from "./NavBar";
+import { BsThreeDotsVertical } from "react-icons/bs";
 
 export default function FamilyRooms() {
   const [userFamilyRooms, setUserFamilyRooms] = useState([]);
@@ -102,7 +103,7 @@ export default function FamilyRooms() {
       navigate("/signIn", { state: { room } });
     } else {
       navigate("/bookingDetails", { state: { room } });
-  
+
       try {
         const roomRef = doc(db, "superior", room.id);
         await updateDoc(roomRef, {
@@ -113,7 +114,7 @@ export default function FamilyRooms() {
       }
     }
   };
-  
+
 
   const handleSearch = (event) => {
     setSearchQuery(event.target.value);
@@ -233,10 +234,8 @@ export default function FamilyRooms() {
     <div>
       <NavBar />
       <div className="superior_rooms_wrapper">
-        <div className="hamburger" onClick={toggleSidebar}>
-          <div></div>
-          <div></div>
-          <div></div>
+        <div className="three-dots-menu" onClick={toggleSidebar}>
+          <BsThreeDotsVertical size={24} />
         </div>
         <div
           className={`overlay ${sidebarOpen ? "open" : ""}`}

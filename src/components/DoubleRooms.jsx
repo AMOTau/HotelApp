@@ -13,6 +13,7 @@ import { auth, db } from "../firebase/firebase";
 import { addFavoriteSuite, getFavorites } from "../firebase/auth";
 import "./superiorRooms.css";
 import NavBar from "./NavBar";
+import { BsThreeDotsVertical } from "react-icons/bs";
 
 export default function DoubleRooms() {
   const [userDoubleRooms, setUserDoubleRooms] = useState([]);
@@ -220,10 +221,8 @@ export default function DoubleRooms() {
     <div>
       <NavBar />
       <div className="superior_rooms_wrapper">
-        <div className="hamburger" onClick={toggleSidebar}>
-          <div></div>
-          <div></div>
-          <div></div>
+        <div className="three-dots-menu" onClick={toggleSidebar}>
+          <BsThreeDotsVertical size={24} />
         </div>
         <div
           className={`overlay ${sidebarOpen ? "open" : ""}`}

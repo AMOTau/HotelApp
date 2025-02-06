@@ -21,6 +21,10 @@
   margin: 10px 0; 
 }
 
+.three-dots-menu{
+  display: none;
+}
+
 .superior_rooms_container button {
   border: none;
   background-color: rgb(214, 60, 85);
@@ -213,6 +217,10 @@
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
     transition: left 0.3s ease;
     z-index: 1000;
+  }
+
+  .three-dots-menu{
+    display: block;
   }
 
   .filter_sidebar.open {
